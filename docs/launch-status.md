@@ -12,6 +12,22 @@ Production, including the live AI guide, is available at https://vijayportfolio-
 - Live quality review passed 32/32 cases after fixes and targeted reruns, with 11 independent critical repeats. Real Redis concurrency/expiry/rollover/failure checks passed. Protected cloud preview exercised generation, sources, sample/project navigation, stop/retry/reset and session exhaustion. A separate deployed disable-switch drill returned offline/503 while its homepage remained available; production traffic was not interrupted.
 - Public production health returns available=true. An actual browser question generated source-supported fictional Skills content, linked to the Megatron case, and suggested /projects/megatron#demo-skills. Selecting it opened that route, selected Skills and closed the guide. Inspected the answer at 880px desktop and 390x844 mobile emulation; no horizontal overflow or captured console errors. Escape restored launcher focus. The UI reported five remaining questions after one request, consistent with the six-question session cap. Private credentials matched no client/static output.
 
+## Guide panel redesign — 2026-12-06
+
+What changed:
+- **Panel:** the guide is a native dialog styled as a 440px side panel on desktop and a bottom sheet on phones, with an online/offline status dot and the current case study name.
+- **Suggestions:** they depend on the page (home questions, or questions about the open case study). Case-study links stay available when the guide is offline.
+- **Answers:** a typing caret while streaming and a "thinking" indicator before the first words. Known `[source]` markers are hidden until sources arrive, then render as numbered citation links (the parser has a failing-then-passing test). Each answer has numbered source chips, action pills, Copy, and Regenerate on the latest answer.
+- **Composer:** send and stop share one button, with the remaining-question count, Reset and the privacy note below.
+- **Race fix:** the dialog's queued close event no longer stops a question asked right after reopening.
+- **Cleanup:** the old guide CSS is removed.
+
+Verification:
+- **Local checks:** 36 tests, lint, types, build and HTTP smoke passed.
+- **Mocked conversation:** in Chromium at 1440px, with `/api/chat` mocked in the page (local AI is off), I covered streaming, citations, sources, actions, Regenerate, Stop and Retry in light and dark. The "Explore sample skills" action opened `/projects/megatron#demo-skills` with Skills selected and closed the guide. Focus moves to Close on open.
+- **Phone:** the 390px bottom sheet checked through DevTools emulation.
+- **Not confirmed:** the Copy result in the automated tab, since clipboard access needs page focus.
+
 ## Redesign foundation and home page — 2026-12-06
 
 What changed:

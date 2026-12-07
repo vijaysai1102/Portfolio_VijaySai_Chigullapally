@@ -1,3 +1,4 @@
+import { citationSegments } from '../src/lib/guide-display';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -257,6 +258,16 @@ test('credential details render beneath the title', () => {
   const html = renderToStaticMarkup(createElement(CredentialSection, { title: 'Education', entries: [{ title: 'Fixture degree', issuer: 'Fixture school', status: 'Graduated', details: 'Fixture focus area.' }] }));
   assert.match(html, /Fixture focus area/);
   assert.match(html, /Graduated/);
+});
+test('answer citations become numbered references only for supplied sources', () => {
+  const sources = [{ id: 'megatron', title: 'Megatron', url: '/projects/megatron' }, { id: 'living-campus', title: 'Living Campus', url: '/projects/living-campus' }];
+  assert.deepEqual(citationSegments('Built it [megatron]. Also [unknown] and [Living Campus]. Again [megatron]', sources), [
+    { kind: 'text', text: 'Built it ' }, { kind: 'cite', number: 1, source: sources[0] },
+    { kind: 'text', text: '. Also [unknown] and ' }, { kind: 'cite', number: 2, source: sources[1] },
+    { kind: 'text', text: '. Again ' }, { kind: 'cite', number: 1, source: sources[0] },
+  ]);
+  assert.deepEqual(citationSegments('No markers here.', sources), [{ kind: 'text', text: 'No markers here.' }]);
+  assert.deepEqual(citationSegments('Cited [megatron] before sources arrive', []), [{ kind: 'text', text: 'Cited [megatron] before sources arrive' }]);
 });
 test('demo selection rejects unknown views and search has a deterministic empty state', () => {
   assert.equal(isDemoView('https://outside.example'), false);
