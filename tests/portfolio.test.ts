@@ -1,3 +1,4 @@
+import { ROLE_LENSES, parseLens, projectsForLens } from '../src/lib/role-lens';
 import { MAX_JOB_DESCRIPTION_CHARS, parseMatchRequest } from '../src/lib/match-contract';
 import { matchPrompt, parseMatchReport } from '../src/lib/match';
 import { citationSegments } from '../src/lib/guide-display';
@@ -5,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseProject } from '../src/content/model';
-import { profile, projects } from '../src/content/portfolio';
+import { additionalWork, profile, projects } from '../src/content/portfolio';
 import { demoViewFromHash, filterDemo, isDemoView } from '../src/lib/demo';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -355,4 +356,18 @@ test('job match reports reject unreadable output and cap their size', () => {
   for await (const event of streamGemini({ apiKey: 'test-key', model: 'test-model', system: 's', messages: [{ role: 'user', text: 'q' }], json: true, maxOutputTokens: 1800 }, fetcher)) void event;
   assert.equal(body.generationConfig?.responseMimeType, 'application/json');
   assert.equal(body.generationConfig?.maxOutputTokens, 1800);
+});test('role lens parses only known roles and keeps every project in a stable order', () => {
+  assert.equal(parseLens('ml'), 'ml');
+  assert.equal(parseLens('FULLSTACK'), 'fullstack');
+  assert.equal(parseLens('javascript:alert(1)'), undefined);
+  assert.equal(parseLens(null), undefined);
+  assert.deepEqual(ROLE_LENSES.map(lens => lens.id), ['ml', 'ai', 'fullstack']);
+  const all = [...projects, ...additionalWork];
+  for (const lens of ROLE_LENSES) {
+    const matches = projectsForLens(all, lens.id);
+    assert.ok(matches.length >= 2, `${lens.id} highlights at least two projects`);
+    assert.ok(matches.every(project => project.roles?.includes(lens.id)));
+  }
+  assert.ok(all.every(project => project.roles?.length), 'every project declares its roles');
+  assert.throws(() => parseProject({ ...validProject, roles: ['ml', 'marketing'] }), /role/i);
 });

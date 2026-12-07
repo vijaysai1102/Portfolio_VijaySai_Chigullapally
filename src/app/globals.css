@@ -57,6 +57,14 @@
   @media (prefers-reduced-motion: reduce) { body { transition: none; } }
 }
 
+/* Role lens: highlight cards tagged for the chosen role and quiet the rest; driven by data attributes from WorkLens. */
+@layer components {
+  [data-lens] [data-roles] { transition: opacity .3s, filter .3s, outline-color .3s; }
+  [data-lens=ml] [data-roles]:not([data-roles~=ml]), [data-lens=ai] [data-roles]:not([data-roles~=ai]), [data-lens=fullstack] [data-roles]:not([data-roles~=fullstack]) { opacity: .38; filter: grayscale(.7); }
+  [data-lens=ml] [data-roles~=ml], [data-lens=ai] [data-roles~=ai], [data-lens=fullstack] [data-roles~=fullstack] { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { [data-lens] [data-roles] { transition: none; } }
+}
+
 /* Theme bridge: maps hard-coded cream colors in legacy guide/case styles onto theme tokens until those
    surfaces are redesigned. Sits above the legacy layer so both light and dark themes stay legible. */
 @layer components {

@@ -2,8 +2,8 @@
 import Link from 'next/link';
 
 /** Card link with a pointer-following accent glow (magic-card pattern); the glow is decorative only. */
-export function SpotlightCard({ href, id, className = '', children }: { href: string; id?: string; className?: string; children: React.ReactNode }) {
-  return <Link id={id} href={href}
+export function SpotlightCard({ href, id, roles, className = '', children }: { href: string; id?: string; roles?: readonly string[]; className?: string; children: React.ReactNode }) {
+  return <Link id={id} href={href} data-roles={roles?.join(' ')}
     onPointerMove={event => {
       const bounds = event.currentTarget.getBoundingClientRect();
       event.currentTarget.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
