@@ -12,8 +12,29 @@
     "smoke": "node scripts/Smoke-Portfolio.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
-  "engines": { "node": ">=22.0.0" },
-  "dependencies": { "next": "16.4.6", "react": "19.3.1", "react-dom": "19.3.1" },
-  "devDependencies": { "typescript": "~5.9.3", "@types/node": "^22.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "eslint": "9.39.5", "eslint-config-next": "16.4.6", "tsx": "^4.20.0" },
-  "overrides": { "@typescript-eslint/typescript-estree": { "minimatch": "11.0.1" } }
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "geist": "1.9.2",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.1"
+    }
+  }
 }

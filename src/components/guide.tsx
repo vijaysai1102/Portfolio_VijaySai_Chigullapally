@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { MAX_MESSAGE_CHARS } from '@/lib/chat-contract';
 import { projects } from '@/content/portfolio';
+import { GUIDE_ASK_EVENT, guideQuestion } from '@/lib/guide-bridge';
 import { useGuide } from './use-guide';
 import { useDemoView } from './use-demo-view';
 
@@ -13,7 +14,8 @@ export function Guide() {
   const log = useRef<HTMLDivElement>(null);
   const healthRequest = useRef<AbortController | null>(null);
   const nearBottom = useRef(true);
-  const [open, setOpen] = useState(false);
+  const pendingQuestion = useRef<string | undefined>(undefined);
+  const launchFromEvent = useRef<(question?: string) => void>(() => {});
   const [availability, setAvailability] = useState<'checking' | 'online' | 'offline' | 'error'>('checking');
   const [draft, setDraft] = useState('');
   const guide = useGuide();
@@ -35,10 +37,26 @@ export function Guide() {
       const response = await fetch('/api/chat', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]), cache: 'no-store' });
       if (!response.ok) throw new Error('Guide unavailable');
       const status = await response.json();
-      if (!controller.signal.aborted) setAvailability(status.available === true ? 'online' : 'offline');
+      if (controller.signal.aborted) return;
+      const available = status.available === true;
+      setAvailability(available ? 'online' : 'offline');
+      const question = pendingQuestion.current;
+      pendingQuestion.current = undefined;
+      if (available && question && !guide.busy) { nearBottom.current = true; void guide.send(question, context); }
     } catch { if (!controller.signal.aborted) setAvailability('error'); }
   }
-  function launch() { dialog.current?.showModal(); setOpen(true); void checkAvailability(); }
+  function launch(question?: string) {
+    if (question && dialog.current?.open && online) { send(question); return; }
+    pendingQuestion.current = question;
+    if (!dialog.current?.open) dialog.current?.showModal();
+    void checkAvailability();
+  }
+  useEffect(() => { launchFromEvent.current = launch; });
+  useEffect(() => {
+    const onAsk = (event: Event) => launchFromEvent.current(guideQuestion(event));
+    window.addEventListener(GUIDE_ASK_EVENT, onAsk);
+    return () => window.removeEventListener(GUIDE_ASK_EVENT, onAsk);
+  }, []);
   function close() { dialog.current?.close(); }
   function send(text = draft) {
     if (!canSend || guide.busy || !text.trim()) return;
@@ -46,8 +64,8 @@ export function Guide() {
     void guide.send(text, context);
     setDraft('');
   }
-  return <><button className="guide-launcher" aria-haspopup="dialog" aria-expanded={open} onClick={launch}><span className="guide-symbol" aria-hidden="true">✳</span><span>Ask the guide</span><span aria-hidden="true">↗</span></button>
-    <dialog ref={dialog} className="guide-dialog" aria-labelledby={titleId} onClose={() => { setOpen(false); healthRequest.current?.abort(); guide.stop(); }}>
+  return <>
+    <dialog ref={dialog} className="guide-dialog" aria-labelledby={titleId} onClose={() => { healthRequest.current?.abort(); guide.stop(); }}>
       <header className="guide-header"><div className="guide-avatar" aria-hidden="true">✳</div><div><h2 id={titleId}>The studio guide</h2><span>Vijay’s AI portfolio guide</span></div><button className="guide-close" onClick={close} aria-label="Close guide">×</button></header>
       <div className="guide-status" role="status">{guide.busy ? 'Finding an answer in the portfolio…' : availability === 'checking' ? 'Checking guide availability…' : online ? 'Ready to explore the work.' : 'The AI guide is currently offline.'}</div>
       <div ref={log} className="guide-messages" role="log" aria-label="Portfolio conversation" aria-live="polite" aria-relevant="additions" onScroll={() => { if (log.current) nearBottom.current = log.current.scrollHeight - log.current.scrollTop - log.current.clientHeight < 80; }}>

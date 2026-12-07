@@ -31,6 +31,8 @@ This repository will contain Vijay Sai Chigullapally's personal portfolio. Follo
 
 - The app uses Next.js App Router, React, TypeScript and npm. Use `npm.cmd ci`, `npm.cmd run dev`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run build` on Windows. `npm.cmd run check` runs the four checks sequentially. Source areas: `src/app` (routes), `src/components` (UI), `src/content` (public facts), `src/lib` (validated logic). Tests use Node test through tsx. Server secrets stay in ignored `.env.local`; AI defaults off. Generated context is synchronized after each ticket. Chat on 2026-11-14 authorizes sequential implementation and a verified commit/push to main for each ticket without another approval gate; personal facts await chat inputs. Browser verification limitations must be recorded before pushing.
 
+- Styling uses Tailwind CSS v4 utilities over theme tokens defined in `src/app/globals.css`: a cream light theme (default) and a dark theme switched by `<html data-theme>`, with a lime accent. The pre-redesign studio CSS lives in the `legacy` cascade layer, below Tailwind utilities, and still styles case pages, the guide dialog and the Megatron sample until those are redesigned. Add new UI with utilities and tokens, not new legacy classes. Tailwind preflight is intentionally not imported, so reset elements explicitly in new components. Fonts come from the `geist` package. Components from shadcn-style registries (Magic UI, Aceternity, ShitUI, 21st.dev) are allowed; adapt them to the tokens and reduced-motion rules.
+
 - Keep functions focused and modules decoupled. Validate boundary inputs, use descriptive names and early returns, and handle specific errors visibly. Prefer pure functions and small local state.
 - Extract non-obvious configuration into named constants or environment variables. Comments explain reasons that names and structure cannot express.
 - Use the `test-driven-development` skill for meaningful application logic or synchronization behavior. A regression test should reproduce an observable failure. Prose, simple styling, constants, and reversible configuration do not need tests that merely copy their implementation.
@@ -79,12 +81,13 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `c1b32c50431040c4ba4eb38b82a92f61b219dade912749ebb52090cf3d677094`.
+Content fingerprint (SHA-256, text line endings normalized): `658715762d6d5bc0d3587491c1b0d88bc1e6f8dfdc5127a036b747b52a97c06d`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
 - `next.config.ts`
 - `package.json`
+- `postcss.config.mjs`
 - `scripts/Smoke-Portfolio.mjs`
 - `src/app/api/chat/route.ts`
 - `src/app/globals.css`
@@ -96,28 +99,38 @@ Content fingerprint (SHA-256, text line endings normalized): `c1b32c50431040c4ba
 - `src/app/share/route.tsx`
 - `src/app/sitemap.ts`
 - `src/components/about.tsx`
-- `src/components/additional-work.tsx`
+- `src/components/ask-panel.tsx`
+- `src/components/contact-guide-button.tsx`
 - `src/components/contact.tsx`
 - `src/components/credentials.tsx`
 - `src/components/experience.tsx`
 - `src/components/footer.tsx`
 - `src/components/guide.tsx`
+- `src/components/halftone-portrait.tsx`
 - `src/components/header.tsx`
 - `src/components/hero.tsx`
 - `src/components/megatron-demo.tsx`
+- `src/components/orbit-portrait.tsx`
 - `src/components/primitives.tsx`
 - `src/components/project-art.tsx`
+- `src/components/section-heading.tsx`
+- `src/components/spotlight-card.tsx`
+- `src/components/stat-ticker.tsx`
+- `src/components/stats.tsx`
+- `src/components/timeline-rail.tsx`
 - `src/components/use-demo-view.ts`
 - `src/components/use-guide.ts`
 - `src/components/work.tsx`
 - `src/content/model.ts`
 - `src/content/portfolio.ts`
+- `src/content/portrait-halftone.ts`
 - `src/lib/chat-contract.ts`
 - `src/lib/contact.ts`
 - `src/lib/conversation.ts`
 - `src/lib/demo.ts`
 - `src/lib/grounding.ts`
 - `src/lib/guide-actions.ts`
+- `src/lib/guide-bridge.ts`
 - `src/lib/guide-display.ts`
 - `src/lib/guide-stream.ts`
 - `src/lib/knowledge.ts`
@@ -126,6 +139,7 @@ Content fingerprint (SHA-256, text line endings normalized): `c1b32c50431040c4ba
 - `src/lib/server/site.ts`
 - `src/lib/server/sse.ts`
 - `src/lib/server/usage.ts`
+- `src/lib/theme.ts`
 - `tests/portfolio.test.ts`
 - `tsconfig.json`
 - `vercel.json`

@@ -22,12 +22,13 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `c1b32c50431040c4ba4eb38b82a92f61b219dade912749ebb52090cf3d677094`.
+Content fingerprint (SHA-256, text line endings normalized): `658715762d6d5bc0d3587491c1b0d88bc1e6f8dfdc5127a036b747b52a97c06d`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
 - `next.config.ts`
 - `package.json`
+- `postcss.config.mjs`
 - `scripts/Smoke-Portfolio.mjs`
 - `src/app/api/chat/route.ts`
 - `src/app/globals.css`
@@ -39,28 +40,38 @@ Content fingerprint (SHA-256, text line endings normalized): `c1b32c50431040c4ba
 - `src/app/share/route.tsx`
 - `src/app/sitemap.ts`
 - `src/components/about.tsx`
-- `src/components/additional-work.tsx`
+- `src/components/ask-panel.tsx`
+- `src/components/contact-guide-button.tsx`
 - `src/components/contact.tsx`
 - `src/components/credentials.tsx`
 - `src/components/experience.tsx`
 - `src/components/footer.tsx`
 - `src/components/guide.tsx`
+- `src/components/halftone-portrait.tsx`
 - `src/components/header.tsx`
 - `src/components/hero.tsx`
 - `src/components/megatron-demo.tsx`
+- `src/components/orbit-portrait.tsx`
 - `src/components/primitives.tsx`
 - `src/components/project-art.tsx`
+- `src/components/section-heading.tsx`
+- `src/components/spotlight-card.tsx`
+- `src/components/stat-ticker.tsx`
+- `src/components/stats.tsx`
+- `src/components/timeline-rail.tsx`
 - `src/components/use-demo-view.ts`
 - `src/components/use-guide.ts`
 - `src/components/work.tsx`
 - `src/content/model.ts`
 - `src/content/portfolio.ts`
+- `src/content/portrait-halftone.ts`
 - `src/lib/chat-contract.ts`
 - `src/lib/contact.ts`
 - `src/lib/conversation.ts`
 - `src/lib/demo.ts`
 - `src/lib/grounding.ts`
 - `src/lib/guide-actions.ts`
+- `src/lib/guide-bridge.ts`
 - `src/lib/guide-display.ts`
 - `src/lib/guide-stream.ts`
 - `src/lib/knowledge.ts`
@@ -69,6 +80,7 @@ Content fingerprint (SHA-256, text line endings normalized): `c1b32c50431040c4ba
 - `src/lib/server/site.ts`
 - `src/lib/server/sse.ts`
 - `src/lib/server/usage.ts`
+- `src/lib/theme.ts`
 - `tests/portfolio.test.ts`
 - `tsconfig.json`
 - `vercel.json`

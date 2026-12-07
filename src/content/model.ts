@@ -1,8 +1,9 @@
 export type Project = {
   id: string; title: string; category: string; summary: string;
   stack: string[]; source: string; website?: string; sections: { heading: string; body: string }[];
+  metric?: { value: string; label: string }; role?: string;
 };
-export type Experience = { organization: string; title: string; period?: string; description: string; url?: string };
+export type Experience = { organization: string; title: string; period?: string; location?: string; highlights: string[]; url?: string };
 export type Credential = { title: string; issuer?: string; date?: string; gpa?: string; url?: string };
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Content must be an object');
@@ -30,6 +31,8 @@ export function parseProject(value: unknown): Project {
     id, title: text(input.title, 'title'), category: text(input.category, 'category'),
     summary: text(input.summary, 'summary'), source: publicUrl(input.source),
     ...(input.website === undefined ? {} : { website: publicUrl(input.website) }),
+    ...(input.role === undefined ? {} : { role: text(input.role, 'role') }),
+    ...(input.metric === undefined ? {} : { metric: { value: text(record(input.metric).value, 'metric value'), label: text(record(input.metric).label, 'metric label') } }),
     stack: input.stack.map(item => text(item, 'stack item')),
     sections: input.sections.map(item => {
       const section = record(item);

@@ -38,7 +38,7 @@ try {
   assert.match(html, /Vijay Sai Chigullapally/);
   assert.equal(/Ã¢|â€|Â·/.test(html), false, 'public text must preserve UTF-8 punctuation on Windows');
   assert.equal(html.includes('Synthetic fixture organization'), false, 'development fixture must not be public');
-  assert.equal(html.includes('id="experience"'), false, 'empty experience must be omitted');
+  assert.ok(html.includes('id="experience"') && html.includes('NovaChat AI'), 'supplied experience is published');
   assert.ok(html.includes('Ask the guide'), 'guide launcher is present');
   const linkTags = [...html.matchAll(/<link\b[^>]*>/g)].map(match => match[0]);
   const fonts = linkTags.filter(tag => tag.includes('as="font"')).map(tag => /href="([^"]+)"/.exec(tag)?.[1]);
@@ -93,7 +93,7 @@ try {
       assert.ok(projectHtml.includes('https://github.com/vijaysai1102/Living-Campus'), 'Living Campus source resolves to the reviewed repository');
       assert.ok(projectHtml.includes('https://vijaysai1102-ai-npc-agent-app-fjs6j1.streamlit.app/'), 'Living Campus app link is published');
     }
-    if (slug === 'megatron') assert.ok(projectHtml.includes('https://megatron-site.vercel.app/'), 'Existing product website remains available');
+    if (slug === 'megatron') assert.ok(projectHtml.includes('https://getmegatron.app/'), 'Existing product website remains available');
   }
   console.log('PASS production homepage HTTP journey');
 } finally {

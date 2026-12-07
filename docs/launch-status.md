@@ -12,6 +12,24 @@ Production, including the live AI guide, is available at https://vijayportfolio-
 - Live quality review passed 32/32 cases after fixes and targeted reruns, with 11 independent critical repeats. Real Redis concurrency/expiry/rollover/failure checks passed. Protected cloud preview exercised generation, sources, sample/project navigation, stop/retry/reset and session exhaustion. A separate deployed disable-switch drill returned offline/503 while its homepage remained available; production traffic was not interrupted.
 - Public production health returns available=true. An actual browser question generated source-supported fictional Skills content, linked to the Megatron case, and suggested /projects/megatron#demo-skills. Selecting it opened that route, selected Skills and closed the guide. Inspected the answer at 880px desktop and 390x844 mobile emulation; no horizontal overflow or captured console errors. Escape restored launcher focus. The UI reported five remaining questions after one request, consistent with the six-question session cap. Private credentials matched no client/static output.
 
+## Redesign foundation and home page — 2026-12-06
+
+What changed:
+- **Stack and theme:** Tailwind CSS v4 (no preflight), Geist fonts, a cream light theme with a dark theme and lime accent, and a theme toggle that never flashes the wrong theme on load.
+- **Navigation:** an island-style nav with "Ask AI" (⌘K / Ctrl+K). The old floating guide launcher is removed.
+- **Hero:** the original orbit diagram now frames a halftone portrait drawn on canvas from sampled dot levels; the photo is not shipped. Beside it, a prompt panel with rotating placeholders and suggestions opens the existing grounded guide.
+- **Home sections:** a stats strip, a bento grid of 7 projects plus PingBack, an experience timeline with NovaChat, UNT and Saras entries, the approach and education, and contact.
+- **Guide:** knowledge now covers authorship, experience, LinkedIn and the three new projects.
+- **Bug fix:** a plural "certifications" question bypassed the unknown-fact answer. A failing-then-passing test covers it.
+
+Verification:
+- **Local checks:** lint, types, 33 tests, production build and HTTP smoke passed on Windows (Node 22.23.2).
+- **Browser:** Chromium at 1440px in light and dark covered the home, the guide dialog (offline state locally) and the Megatron case.
+- **Phone:** device emulation at 390px over the DevTools protocol showed no horizontal overflow in either theme.
+- **Keyboard and motion:** Escape returns focus to the button that opened the guide. Reduced motion stops the halftone animation, the counters and the placeholder rotation in code, but this was not re-run in an emulated browser.
+
+Not verified: a live Gemini answer through the new hero prompt (local AI flags are off), physical devices, screen readers, and the deployed revision before push. Case pages, the guide dialog and the Megatron sample keep their earlier design through a temporary theme bridge until their redesign.
+
 ## Living Campus addition — 2026-11-15
 
 Added a fourth selected-work card, source-reviewed case, labeled conceptual artwork, repository/app links, related-project destinations, guide quick link/context/retrieval/actions and sitemap discovery. Source provenance is recorded in content-evidence.md at upstream 3e74ec9034a1d6df7b0750c948af5002e42f8222. The app link returned HTTP 200; upstream gameplay was not reproduced. Optional project website URLs now use the same HTTPS validation as repository links; Megatron's existing destination and label are preserved.

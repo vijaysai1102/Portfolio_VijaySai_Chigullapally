@@ -1,7 +1,31 @@
 import { profile } from '@/content/portfolio';
-import { Eyebrow } from './primitives';
 import { ExperienceSection } from './experience';
 import { CredentialSection } from './credentials';
+import { SectionHeading } from './section-heading';
+
+const APPROACH = [
+  ['01', 'Understand the problem.', 'Make room for the context, the constraints, and the people using the result.'],
+  ['02', 'Build a useful version.', 'Connect the pieces with clear boundaries and a reason for each decision.'],
+  ['03', 'Check what actually works.', 'Look at the evidence. Keep the limitations visible. Refine from there.'],
+] as const;
+
 export function About() {
-  return <section id="about" className="section rule"><div className="about-grid"><div><Eyebrow>02 / The approach</Eyebrow><h2>Curiosity, with<br /><em>a practical side.</em></h2><p className="about-intro">Good software starts with a question worth asking. The interesting part is following it all the way to something useful.</p><a className="text-link" href={profile.github}>More on GitHub <span aria-hidden="true">↗</span></a></div><div className="approach-list">{[['01', 'Understand the problem.', 'Make room for the context, the constraints, and the people using the result.'], ['02', 'Build a useful version.', 'Connect the pieces with clear boundaries and a reason for each decision.'], ['03', 'Check what actually works.', 'Look at the evidence. Keep the limitations visible. Refine from there.']].map(([number, title, body]) => <div className="approach-item" key={number}><span>{number}</span><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></div><ExperienceSection entries={profile.experience} />{Boolean(profile.education.length || profile.certifications.length) && <div className="credentials-grid"><CredentialSection title="Education" entries={profile.education} /><CredentialSection title="Certifications" entries={profile.certifications} /></div>}</section>;
+  return <>
+    <section id="experience" className="scroll-mt-24 pt-28">
+      <SectionHeading eyebrow="02 / Experience" title="Where the work happened." aside="Production AI systems, machine learning research, and the data plumbing in between." />
+      <ExperienceSection entries={profile.experience} />
+    </section>
+    <section id="about" className="scroll-mt-24 pt-28">
+      <SectionHeading eyebrow="03 / The approach" title={<>Curiosity, with <em className="font-serif font-normal text-accent-text">a practical side.</em></>} />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <ol className="m-0 grid list-none gap-0 rounded-2xl border border-border bg-surface p-0 shadow-soft">
+          {APPROACH.map(([number, title, body]) => <li key={number} className="grid grid-cols-[44px_1fr] gap-2 border-t border-border p-6 first:border-t-0">
+            <span className="font-mono text-[12px] text-accent-text">{number}</span>
+            <div><h3 className="m-0 text-[18px] font-semibold tracking-[-0.015em] text-fg">{title}</h3><p className="m-0 mt-1.5 text-[14.5px] leading-relaxed text-muted">{body}</p></div>
+          </li>)}
+        </ol>
+        <div className="credentials-card rounded-2xl border border-border bg-surface p-6 shadow-soft"><CredentialSection title="Education" entries={profile.education} /><CredentialSection title="Certifications" entries={profile.certifications} /></div>
+      </div>
+    </section>
+  </>;
 }

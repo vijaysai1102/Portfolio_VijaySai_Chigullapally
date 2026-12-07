@@ -1,5 +1,14 @@
 # Content evidence and update process
 
+## Profile, experience and redesign facts — supplied and approved in chat, 2026-12-06
+
+- **Role and positioning:** Vijay is an AI Full Stack Engineer at NovaChat AI (remote, since October 2026). He is open to ML, AI and full-stack roles. LinkedIn: the supplied profile URL.
+- **Experience:** the UNT Research Assistant and Saras Analytics entries are taken from his resume text, with its figures kept as written.
+- **NovaChat figures:** the PRs, creators, messages, runs, review coverage and alert numbers are aggregate counts as of 2026-12-06. Vijay approved publishing them and naming Fanvue. NovaChat internals (prompts, architecture, schemas, code, customer data) are confidential and must never be published here. Revenue is not claimed because purchase attribution was not available.
+- **Authorship:** Megatron is mostly Vijay's work: 193 of 335 commits (about 58%), with one co-contributor. The getmegatron.app landing site is entirely his: 59 of 66 commits. Release counts (10) and asset downloads (320) come from GitHub releases. The other listed projects are personal repositories on his GitHub.
+- **New projects:** PneumoNet, Silver Predictor and New-grad Job Scanner. Their summaries and figures come from each repository's README (for example, PneumoNet's 92–93% accuracy and 98.2% recall). None was rerun for this site. PingBack's npm package name comes from its README.
+- **Portrait:** the site shows a halftone rendering of a cropped photo Vijay supplied. Only the sampled dot levels (`src/content/portrait-halftone.ts`) ship; the photo itself is not committed or published.
+
 ## Education — supplied and approved in chat, 2026-11-16
 
 Vijay supplied University of North Texas, a master's in Computer Science and Engineering, August 2024 to May 2026, and GPA 4. The approved public entry uses “Master’s in Computer Science and Engineering,” “August 2024 – May 2026,” and “GPA: 4.0.” No GPA denominator, formal degree abbreviation, coursework, honors or personal journey was supplied or inferred. The shared education record feeds the visible section and profile evidence for the AI guide. The guide's evidence labels these as recorded study dates; current enrollment status is not supplied, so “is pursuing” must not be inferred. Experience, certifications, biography, portrait, email, resume and personal project-contribution details still await supplied content.

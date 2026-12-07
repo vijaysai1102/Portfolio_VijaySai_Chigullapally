@@ -122,7 +122,7 @@ test('shared retrieval language stays on the current project until an explicit t
   assert.equal(conversationInput([{ role: 'user', text: 'Explain RAG' }]).currentProject, 'f1-rag');
 });
 test('grounding keeps unknown facts local and only resolves registered source IDs', () => {
-  const unknown = answerPlan({ messages: [{ role: 'user', text: 'What is his employment history?' }] });
+  const unknown = answerPlan({ messages: [{ role: 'user', text: 'Which certifications does he hold?' }] });
   assert.ok(unknown.localAnswer);
   const weather = selectEvidence('weather');
   assert.deepEqual(citedSources('[weatherscope] [invented] https://outside.example', weather).map(source => source.id), ['weatherscope']);
@@ -167,18 +167,26 @@ test('provider decodes text stream and reports quota without exposing credential
 test('knowledge selects project evidence and refuses missing personal facts', () => {
   assert.equal(selectEvidence('weather forecasting')[0]?.id, 'weatherscope');
   assert.equal(selectEvidence('why that approach?', 'megatron')[0]?.id, 'megatron');
-  assert.deepEqual(selectEvidence('Where was Vijay employed?', 'megatron'), []);
+  const employment = selectEvidence('Where was Vijay employed?', 'megatron');
+  assert.equal(employment[0]?.id, 'profile');
+  assert.match(employment[0].text, /AI Full Stack Engineer at NovaChat AI/);
+  assert.match(employment[0].text, /Saras Analytics/);
   assert.equal(JSON.stringify(selectEvidence('all projects')).includes('privateNotes'), false);
 });
 test('guide quality covers known identity and refuses career paraphrases despite project context', () => {
   assert.equal(answerPlan({ messages: [{ role: 'user', text: 'What is Vijay’s name?' }] }).evidence[0]?.id, 'profile');
-  assert.ok(answerPlan({ messages: [{ role: 'user', text: 'Where has he worked?' }], currentProject: 'megatron' }).localAnswer);
+  const career = answerPlan({ messages: [{ role: 'user', text: 'Where has he worked?' }], currentProject: 'megatron' });
+  assert.equal(career.localAnswer, undefined);
+  assert.equal(career.evidence[0]?.id, 'profile');
 });
-test('guide refuses unsupported personal authorship and lists every public project', () => {
-  for (const question of ['Did Vijay build every part of Megatron alone?', 'What were his personal contributions to WeatherScope?', 'Who owns the F1 agent?']) {
-    assert.ok(answerPlan({ messages: [{ role: 'user', text: question }], currentProject: 'megatron' }).localAnswer, `Unsupported authorship must remain an explicit unknown: ${question}`);
-  }
-  assert.deepEqual(selectEvidence('What projects can I explore here?').map(entry => entry.id), ['megatron', 'weatherscope', 'f1-rag', 'living-campus', 'pingback']);
+test('guide answers supplied authorship from evidence and lists every public project', () => {
+  const megatron = answerPlan({ messages: [{ role: 'user', text: 'Did Vijay build every part of Megatron alone?' }], currentProject: 'megatron' });
+  assert.equal(megatron.localAnswer, undefined);
+  assert.match(megatron.evidence.find(entry => entry.id === 'megatron')?.text ?? '', /co-contributor/);
+  const f1 = answerPlan({ messages: [{ role: 'user', text: 'Who built the F1 agent?' }] });
+  assert.match(f1.evidence.find(entry => entry.id === 'f1-rag')?.text ?? '', /Vijay designed and built/);
+  assert.deepEqual(selectEvidence('What projects can I explore here?').map(entry => entry.id), ['megatron', 'weatherscope', 'f1-rag', 'living-campus', 'pneumonet', 'silver-predictor', 'newgrad-job-scanner', 'pingback']);
+  assert.equal(selectEvidence('How accurate is the pneumonia classifier?')[0]?.id, 'pneumonet');
   assert.equal(selectEvidence('How does Megatron inspect skills?')[0]?.id, 'megatron');
 });
 test('guide can explain the existing sample explorer without an active demo view', () => {
@@ -227,10 +235,13 @@ test('education and GPA questions use approved profile evidence even on a projec
   assert.equal(selectEvidence('Explain the Megatron case study.')[0]?.id, 'megatron');
   assert.equal(selectEvidence('What does Living Campus study?')[0]?.id, 'living-campus');
 });
-test('experience omits empty data and renders a future supplied entry', () => {
+test('experience omits empty data and renders every supplied highlight', () => {
   assert.equal(renderToStaticMarkup(createElement(ExperienceSection, { entries: [] })), '');
-  const fixture = { organization: 'Synthetic fixture organization', title: 'Fixture role', description: 'Development-only example.' };
-  assert.match(renderToStaticMarkup(createElement(ExperienceSection, { entries: [fixture] })), /Synthetic fixture organization/);
+  const fixture = { organization: 'Synthetic fixture organization', title: 'Fixture role', period: 'Jan 2020 – Feb 2021', highlights: ['First development-only highlight.', 'Second development-only highlight.'] };
+  const html = renderToStaticMarkup(createElement(ExperienceSection, { entries: [fixture] }));
+  assert.match(html, /Synthetic fixture organization/);
+  assert.match(html, /First development-only highlight/);
+  assert.match(html, /Second development-only highlight/);
 });
 test('demo selection rejects unknown views and search has a deterministic empty state', () => {
   assert.equal(isDemoView('https://outside.example'), false);
@@ -255,8 +266,9 @@ test('content rejects malformed IDs, missing fields and unsafe destinations', ()
 test('public projection excludes private notes and keeps empty sections valid', () => {
   assert.deepEqual(parseProject({ ...validProject, privateNotes: 'never publish' }), validProject);
 });
-test('published profile contains no inferred employment and stable unique project IDs', () => {
-  assert.deepEqual(profile.experience, []);
+test('published profile lists supplied employment newest first and stable unique project IDs', () => {
+  assert.deepEqual(profile.experience.map(entry => entry.organization), ['NovaChat AI', 'University of North Texas', 'Saras Analytics', 'Saras Analytics']);
+  assert.ok(profile.experience.every(entry => entry.highlights.length > 0));
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
 });
 test('client environment example never exposes a public provider key', () => {

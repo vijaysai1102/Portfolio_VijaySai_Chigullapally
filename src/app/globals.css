@@ -1,5 +1,76 @@
+/* Cascade order: legacy studio styles sit below Tailwind utilities so new components can override them
+   while unrestyled pages (case studies, guide, demo) keep working during the redesign. */
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-:root{--paper:#f5f3ee;--ink:#20221f;--muted:#62665d;--olive:#456436;--line:#d9dcd2;--soft:#e7eadd;--dark:#191d19;--white:#f2f5ea;--radius:12px;--measure:1180px}
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Replaces Tailwind's breakpoint container with the studio's centered measure that case pages rely on. */
+@utility container {
+  width: min(1180px, calc(100% - 64px));
+  margin-inline: auto;
+  @media (max-width: 700px) { width: calc(100% - 40px); }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f5f3ee; --bg-2: #efece4; --surface: #fbfaf6; --surface-2: #ebe9e1;
+  --fg: #20221f; --fg-muted: #5c6057; --fg-faint: #6b6e64;
+  --border: rgb(32 34 31 / 0.11); --border-strong: rgb(32 34 31 / 0.2); --dot: rgb(32 34 31 / 0.14);
+  --accent: #c5f82a; --accent-ink: #141a03; --accent-text: #3f6212; --accent-soft: rgb(132 204 22 / 0.14);
+  --shadow-soft: 0 1px 2px rgb(32 34 31 / 0.05), 0 16px 40px -24px rgb(32 34 31 / 0.25);
+  --font-body: var(--font-geist-sans); --font-heading: var(--font-geist-sans);
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0c0d0b; --bg-2: #111310; --surface: #141612; --surface-2: #1c1f1a;
+  --fg: #f2f4ec; --fg-muted: #a3a89b; --fg-faint: #8a8f82;
+  --border: rgb(255 255 255 / 0.08); --border-strong: rgb(255 255 255 / 0.16); --dot: rgb(255 255 255 / 0.1);
+  --accent: #c5f82a; --accent-ink: #0b0f02; --accent-text: #c5f82a; --accent-soft: rgb(197 248 42 / 0.12);
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-bg-2: var(--bg-2); --color-surface: var(--surface); --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg); --color-muted: var(--fg-muted); --color-faint: var(--fg-faint);
+  --color-border: var(--border); --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-accent-text: var(--accent-text); --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --shadow-soft: var(--shadow-soft);
+}
+
+@layer base {
+  /* Minimal reset for new components; legacy-layer rules still restyle older buttons. */
+  button { background: transparent; border: 0; padding: 0; color: inherit; }
+  body { transition: background-color 0.3s, color 0.3s; }
+  .dot-grid { background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 22px 22px; }
+  @keyframes beam-spin { to { --beam-angle: 360deg; } }
+  @property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes live-pulse { 70% { box-shadow: 0 0 0 7px rgb(34 197 94 / 0); } 100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); } }
+  @keyframes placeholder-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+}
+
+/* Theme bridge: maps hard-coded cream colors in legacy guide/case styles onto theme tokens until those
+   surfaces are redesigned. Sits above the legacy layer so both light and dark themes stay legible. */
+@layer components {
+  .guide-dialog { background: var(--surface); border-color: var(--border-strong); }
+  .guide-status { background: var(--bg-2); }
+  .guide-avatar { border-color: var(--border-strong); }
+  .guide-turn.user { background: var(--surface-2); }
+  .guide-form textarea { background: var(--bg); color: var(--fg); }
+  .guide-form textarea:disabled { background: var(--bg-2); color: var(--fg-muted); }
+  .guide-turn .guide-actions a { border-color: var(--border-strong); }
+  .evidence-note { background: var(--surface-2); }
+  [data-theme=dark] .guide-error { background: #2a2416; border-color: #5c4a28; }
+  [data-theme=dark] .guide-error p, [data-theme=dark] .guide-error button { color: #e8d3a6; }
+}
+
+@layer legacy {
+:root{--paper:var(--bg);--ink:var(--fg);--muted:var(--fg-muted);--olive:var(--accent-text);--line:var(--border-strong);--soft:var(--surface-2);--dark:#151713;--white:#f2f5ea;--radius:12px;--measure:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body),Arial,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-underline-offset:5px}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--olive);outline-offset:5px}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:var(--font-heading),Arial,sans-serif}h2{font-size:clamp(30px,4vw,48px);font-weight:550;letter-spacing:-2px;line-height:1.15}h3{font-size:24px;font-weight:600;letter-spacing:-.7px}p{line-height:1.75;color:var(--muted)}em{font-family:Georgia,serif;font-weight:400}svg{display:block;max-width:100%}::selection{background:#dce5c9}.container{width:min(var(--measure),calc(100% - 64px));margin-inline:auto}.section{padding-block:90px}.eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:2px;color:var(--olive);margin-bottom:24px}.eyebrow::before{content:'';width:22px;height:1px;background:currentColor}.action{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:25px;padding:14px 22px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:13px;font-weight:500;transition:background .2s,transform .2s}.action:hover{background:var(--olive);border-color:var(--olive)}.action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.action.secondary:hover{border-color:var(--ink)}.arrow{display:inline-block;transition:transform .2s}.action:hover .arrow,.text-link:hover .arrow{transform:translate(3px,-3px)}.text-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;font-weight:500;text-decoration:none}.text-link:hover{text-decoration:underline}.tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:100px;padding:6px 11px;font-size:11px;color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:7px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}.section-heading h2{margin-bottom:0}.section-heading p{font-size:14px;max-width:290px;margin-bottom:3px}.rule{border-top:1px solid var(--line)}.empty-page{padding-block:100px;min-height:65vh}.empty-page h1{font-size:clamp(40px,7vw,72px);letter-spacing:-3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:700px){.container{width:calc(100% - 40px)}.section{padding-block:60px}.section-heading{display:block}.section-heading p{margin-top:20px}h2{letter-spacing:-1.1px}.action{min-height:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -36,3 +107,4 @@
 @media(max-width:700px){.campus-art{padding:22px}.campus-art .art-chart-key{flex-wrap:wrap;row-gap:8px}.campus-art .art-chart-key small{margin-left:0}.case-art .campus-art{padding:24px 15px}}
 @keyframes studio-arrival{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.hero-copy,.hero-figure{animation:studio-arrival .65s ease-out both}.hero-figure{animation-delay:.08s}.guide-privacy{font-size:10px;line-height:1.65}.guide-form-actions>span{font-size:10px}.footer-right a{min-height:44px}button:disabled{cursor:not-allowed}.case-index nav a{padding-block:5px}.case-section p{max-width:66ch}
 @media(max-width:700px){.demo-toolbar button,.guide-turn nav a{min-height:44px}.guide-turn nav a{display:inline-flex;align-items:center}.demo-main input{min-height:44px;font-size:16px}.guide-privacy{font-size:10px}.guide-status{font-size:11px}.guide-form-actions>span{font-size:10px}.case-index nav a{min-height:44px;display:flex;align-items:center}.case-index nav{gap:0}.case-heading .tag{font-size:10px}}
+}
