@@ -22,7 +22,7 @@ export function About() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className={card}>
           <p className="m-0 text-[17px] leading-relaxed text-fg">{profile.bio}</p>
-          <dl className="m-0 mt-6 grid gap-4">
+          <dl className="m-0 mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
             {profile.skills.map(skill => <div key={skill.group}>
               <dt className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-faint">{skill.group}</dt>
               <dd className="m-0 mt-2 flex flex-wrap gap-1.5">{skill.items.map(item => <span key={item} className="rounded-md border border-border bg-bg-2 px-2 py-1 text-[12.5px] text-muted">{item}</span>)}</dd>

@@ -122,6 +122,36 @@ After recovering the usage-limited session, deployed the same source to Producti
 
 These production checks complement the full earlier review; they do not claim another 32-case run, a new full accessibility/performance audit, physical mobile testing or manual screen-reader verification. No production quota exhaustion or destructive rollback was performed. See launch-status.md for recovery and remaining inputs.
 
+## Accuracy rework — 2026-12-06
+
+Vijay reported inaccurate guide answers. Probing the retrieval step against recruiter questions found four causes:
+
+- **Refusals:** answerable questions were refused locally because no keyword matched. Examples: "What languages does he know?", "Does he know Kafka?", "What is Mass Messages?", "Tell me about his ML research".
+- **Misrouting:** "What skills does Vijay have?" went to Megatron, because "skills" was tied to its Claude Code skills. Human Review questions got project records only, and "Compare NovaChat with Megatron" dropped Megatron.
+- **Truncation:** each record was cut at 4,000 characters. The profile (5,438) lost its certifications and email, and Megatron (4,372) lost part of its sample-explorer data.
+- **Stale policy:** the prompt dated from before personal facts were approved, so the model hedged on published authorship.
+
+**Fix:**
+
+- **Whole corpus:** the model now receives every record, untruncated, with the most relevant first. That is about 24.5K characters, the same corpus the fit check already sends.
+- **Local refusal:** kept only for unpublished topics (salary, résumé, portrait).
+- **Routing:** skills and technology questions go to the profile. Project records state their category and role focus.
+- **Highlights:** the home-page figures come from shared content, so 6.3× is citable.
+- **Grouped citations:** `[a, b]` resolves in both the source gate and the numbered-citation renderer.
+- **Prompt rewrite:** direct answers; exact names and titles; no self-computed counts or figures; no fit verdicts (the fit tool is referenced instead); a technology is tied to a project or role only when that record names it; Westbrook is fictional.
+- **Tests:** six regressions failed first and now pass, for 48 tests in total.
+
+**Live review:** 22 owner-run synthetic cases ran against `gemini-3.5-flash-lite` by calling the provider directly, because the local Redis expired on 2026-11-18. The first run found four failures:
+
+- grouped citations;
+- "nine" certifications listed beside ten;
+- a fit verdict;
+- Java attributed to Saras Analytics and Python to Megatron, triggered by an over-broad attribution instruction.
+
+All four were fixed and the affected cases rerun. The lite model still occasionally paraphrases titles: "Master of Science" for the approved "Master's", and once "AI Full Engineer".
+
+A five-case comparison on `gemini-3.5-flash` kept exact titles, but two answers were cut off mid-sentence. Its thinking tokens count against `DEFAULT_MAX_OUTPUT_TOKENS` (1000) in gemini.ts. Switching models therefore needs a `thinkingConfig` budget or a higher limit, not just a `GEMINI_MODEL` change. Raw answers are private under `.agent-guidance/guide-accuracy-results.json`, and the runner is `.agent-guidance/guide-accuracy-eval.mts`.
+
 ## Living Campus addition — targeted review, 2026-11-15
 
 Ran six real Gemini checks through the local production HTTP API with the existing isolated preview Redis and approved testing allowance. All six were manually acceptable; this is a targeted addition, not another run of the original 32-case set.

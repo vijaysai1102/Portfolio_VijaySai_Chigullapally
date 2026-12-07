@@ -6,14 +6,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseProject } from '../src/content/model';
-import { additionalWork, profile, projects } from '../src/content/portfolio';
+import { additionalWork, homeHighlights, profile, projects } from '../src/content/portfolio';
 import { demoViewFromHash, filterDemo, isDemoView } from '../src/lib/demo';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ExperienceSection } from '../src/components/experience';
 import { CredentialSection } from '../src/components/credentials';
 import { emailHref, resumeHref } from '../src/lib/contact';
-import { selectEvidence } from '../src/lib/knowledge';
+import { knowledge, selectEvidence } from '../src/lib/knowledge';
 import { parseChatRequest } from '../src/lib/chat-contract';
 import { streamGemini } from '../src/lib/server/gemini';
 import { readChatRequest } from '../src/lib/server/request';
@@ -256,6 +256,48 @@ test('supplied certifications, graduation and contact answer from profile eviden
   assert.match(graduation.evidence[0]?.text ?? '', /Graduated/);
   assert.match(graduation.evidence[0]?.text ?? '', /Mahatma Gandhi Institute of Technology/);
   assert.match(selectEvidence('What is his email?')[0]?.text ?? '', /vijaysaichigullapally1@gmail\.com/);
+});
+test('skill and technology questions answer from the profile instead of Megatron or a refusal', () => {
+  for (const question of ['What skills does Vijay have?', 'What languages does he know?', 'Does he know Kafka?', 'What is his tech stack?', 'Tell me about his machine learning research']) {
+    const conversation = conversationInput([{ role: 'user', text: question }]);
+    assert.notEqual(conversation.currentProject, 'megatron', question);
+    const plan = answerPlan(conversation);
+    assert.equal(plan.localAnswer, undefined, question);
+    assert.equal(plan.evidence[0]?.id, 'profile', question);
+  }
+  assert.equal(conversationInput([{ role: 'user', text: 'How does Megatron lint skills?' }]).currentProject, 'megatron');
+  assert.equal(conversationInput([{ role: 'user', text: 'Show the sample Skills view' }]).currentProject, 'megatron');
+});
+test('the guide receives every approved record in full, most relevant first', () => {
+  const plan = answerPlan({ messages: [{ role: 'user', text: 'What is Mass Messages?' }] });
+  assert.equal(plan.localAnswer, undefined);
+  assert.deepEqual(new Set(plan.evidence.map(entry => entry.id)), new Set(knowledge.map(entry => entry.id)));
+  for (const entry of knowledge) assert.ok(plan.system.includes(JSON.stringify(entry.text)), `${entry.id} must reach the model untruncated`);
+  assert.equal(plan.evidence[0]?.id, 'profile');
+});
+test('questions spanning employment and a project put both sources first', () => {
+  const comparison = answerPlan({ messages: [{ role: 'user', text: 'Compare his NovaChat work with Megatron' }] });
+  assert.deepEqual(comparison.evidence.slice(0, 2).map(entry => entry.id).sort(), ['megatron', 'profile']);
+  assert.equal(answerPlan({ messages: [{ role: 'user', text: 'How did he build the Human Review console?' }] }).evidence[0]?.id, 'profile');
+});
+test('home-page highlight figures are citable from profile evidence', () => {
+  const plan = answerPlan({ messages: [{ role: 'user', text: 'How much better does Human Review convert?' }] });
+  assert.deepEqual(citedSources('Paid messages from Human Review convert 6.3× better [profile].', plan.evidence).map(source => source.id), ['profile']);
+  assert.equal(homeHighlights.length > 0, true);
+  for (const highlight of homeHighlights) assert.match(knowledge.find(entry => entry.id === 'profile')?.text ?? '', new RegExp(highlight.label));
+});
+test('grouped citations such as [pneumonet, profile] resolve to each source', () => {
+  const evidence = knowledge;
+  assert.deepEqual(citedSources('PyTorch appears in both [pneumonet, profile].', evidence).map(source => source.id).sort(), ['pneumonet', 'profile']);
+  assert.deepEqual(citedSources('Unknown group [pneumonet, invented].', evidence).map(source => source.id), ['pneumonet']);
+  const sources = [{ id: 'pneumonet', title: 'PneumoNet', url: '/x' }, { id: 'profile', title: 'About Vijay', url: '/#about' }];
+  assert.deepEqual(citationSegments('Both [pneumonet, profile].', sources), [
+    { kind: 'text', text: 'Both ' }, { kind: 'cite', number: 1, source: sources[0] }, { kind: 'cite', number: 2, source: sources[1] }, { kind: 'text', text: '.' },
+  ]);
+  assert.deepEqual(citationSegments('Mixed [pneumonet, invented].', sources), [{ kind: 'text', text: 'Mixed [pneumonet, invented].' }]);
+});
+test('project records state their category and the roles they support', () => {
+  assert.match(knowledge.find(entry => entry.id === 'pneumonet')?.text ?? '', /Category: Machine learning\. Relevant to: Machine learning roles\./);
 });
 test('credential details render beneath the title', () => {
   const html = renderToStaticMarkup(createElement(CredentialSection, { title: 'Education', entries: [{ title: 'Fixture degree', issuer: 'Fixture school', status: 'Graduated', details: 'Fixture focus area.' }] }));

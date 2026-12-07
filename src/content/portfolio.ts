@@ -52,15 +52,26 @@ export const profile = {
   location: 'United States · on-site, hybrid or remote',
   bio: 'I build end-to-end intelligent systems: agentic AI and autonomous LLM workflows, deep learning models, and the data pipelines and product surfaces that keep them reliable in production. Today that means shipping AI features at NovaChat AI; before that, neural-network optimization research at UNT and high-volume e-commerce backends at Saras Analytics.',
   skills: [
-    { group: 'AI & LLMs', items: ['LLM agents', 'RAG', 'LangChain', 'Gemini', 'Groq', 'Model Context Protocol'] },
-    { group: 'Machine learning', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'Quantization & pruning', 'MLOps'] },
-    { group: 'Data engineering', items: ['Spark', 'Kafka', 'Snowflake', 'BigQuery', 'Airflow', 'dbt', 'SQL'] },
-    { group: 'Full stack', items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'Electron', 'Postgres', 'Redis', 'Docker'] },
+    { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Java', 'C++', 'R'] },
+    { group: 'AI & LLMs', items: ['LLM agents', 'RAG', 'LangChain', 'Model Context Protocol', 'Prompt engineering', 'NLP', 'Gemini', 'Groq'] },
+    { group: 'Machine learning', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Quantization & pruning'] },
+    { group: 'Data engineering', items: ['Apache Spark', 'Kafka', 'Airflow', 'dbt', 'ETL/ELT pipelines'] },
+    { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Snowflake', 'BigQuery', 'Supabase', 'Redis'] },
+    { group: 'Full stack', items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'Flask', 'REST APIs', 'Electron'] },
+    { group: 'Cloud & DevOps', items: ['AWS', 'GCP', 'Azure', 'Docker', 'GitHub Actions', 'CI/CD', 'Linux'] },
+    { group: 'Visualization', items: ['Tableau', 'Power BI', 'Plotly', 'Matplotlib', 'Streamlit'] },
   ],
   resume: undefined as string | undefined,
   email: 'vijaysaichigullapally1@gmail.com' as string | undefined,
   portrait: undefined as { src: string; alt: string } | undefined,
 };
+/** Shown in the home-page strip and given to the guide, so a figure the visitor sees is one the guide can cite. */
+export const homeHighlights: readonly { value: number; decimals: number; suffix?: string; label: string; source: string }[] = [
+  { value: 6.3, decimals: 1, suffix: '×', label: 'higher paid-message conversion', source: 'NovaChat · Human Review vs AI-only' },
+  { value: 2.9, decimals: 1, suffix: 'M', label: 'AI-written messages delivered', source: 'NovaChat · Mass Messages' },
+  { value: 98.2, decimals: 1, suffix: '%', label: 'recall on chest X-rays', source: 'PneumoNet · ResNet50' },
+  { value: 4.0, decimals: 1, label: 'GPA, MS Computer Science', source: 'University of North Texas' },
+];
 export const projects = [
   { id: 'megatron', title: 'Megatron', roles: ['fullstack', 'ai'], category: 'Developer tools', summary: 'A local-first control center for Claude Code skills, plugins, and usage.', stack: ['Electron', 'React', 'TypeScript', 'SQLite'], source: 'https://github.com/Megatron-HQ/Megatron', website: 'https://getmegatron.app/', metric: { value: '320', label: 'release downloads across 10 releases' }, role: 'Vijay designed and built most of Megatron (about 58% of its commits, with one co-contributor) and built its landing site, getmegatron.app, entirely himself. It has shipped 10 releases, v0.1.0 to v0.6.1, with 320 release downloads. Megatron parses Claude Code session transcripts to estimate token use per tool and flag unused MCP schema context, and its scanner lints skills across global, project and plugin sources with an embedded SQLite cache. The getmegatron.app site embeds the real React renderer in an isolated iframe with session-only sample data and origin-validated messaging, backed by cross-platform CI with 66 documented regression tests, 125 responsive screenshots and pixel-identical comparisons across 30 reference captures.', sections: [
     { heading: 'Why I built it', body: 'I use Claude Code every day, and my setup kept growing: skills in global folders, skills inside project repositories, more arriving with plugins, and usage history scattered across session transcripts. I wanted one place to see what I had, what was broken, and what it was costing me in context and tokens. Megatron is that place, and it is local-first, so nothing I index leaves my machine.' },

@@ -16,7 +16,7 @@ The portfolio is live at https://vijayportfolio-eight.vercel.app (Vercel project
 | Fit check | job-match.tsx; src/lib/match-contract.ts, match.ts; src/app/api/chat/match/route.ts |
 | Role lens | src/lib/role-lens.ts, work-lens.tsx, project `roles` in portfolio.ts |
 | Server | src/app/api/chat/route.ts; src/lib/server/ai.ts, gemini.ts, request.ts, usage.ts, sse.ts |
-| Verification | tests/portfolio.test.ts (42 tests), scripts/Smoke-Portfolio.mjs, .github/workflows/portfolio.yml |
+| Verification | tests/portfolio.test.ts (48 tests), scripts/Smoke-Portfolio.mjs, .github/workflows/portfolio.yml |
 
 ## Design language
 
@@ -34,6 +34,9 @@ The portfolio is live at https://vijayportfolio-eight.vercel.app (Vercel project
 ## AI features and limits
 
 - **Guide:** a grounded answer streams in, `[source]` markers become numbered citations, and the panel offers source chips, allowlisted navigation actions, Copy and Regenerate.
+  - **Corpus:** since 2026-12-06 every answer gets the whole approved corpus, untruncated. `selectEvidence` only orders it and names the likely records; `unpublishedTopic` keeps the local refusal for unpublished facts.
+  - **Adding content:** add it to portfolio.ts (or `homeHighlights` for stat figures) and the guide and fit check see it automatically.
+  - **Accuracy check:** re-run `.agent-guidance/guide-accuracy-eval.mts` after content or prompt changes. See ai-evaluation.md, "Accuracy rework".
 - **Fit check:** the pasted posting is treated as untrusted data. Gemini runs in JSON mode, and the output is validated: only known statuses and sources survive, unsupported claims become gaps, and there is no score.
 - **Shared limits:** both features share the session cookie under `/api/chat` and the fail-closed Upstash reservation (25/day, 250/month, 6/session). Model: gemini-3.5-flash-lite. AI flags are on in Production and off in Preview and locally. Policy is in ai-policy.md and usage-controls.md.
 
@@ -69,6 +72,7 @@ Don't run dev and build concurrently against `.next`. If the dev server shows hy
 ## Next candidates
 
 - **Résumé:** a link once Vijay supplies the updated résumé.
+- **Guide model:** `gemini-3.5-flash` keeps exact titles better than flash-lite, but it needs a `thinkingConfig` budget in gemini.ts first, or its answers truncate. Only switch if Vijay approves the cost.
 - **Megatron sample:** restyle the explorer with tokens.
 - **Assistive tech:** physical-device and screen-reader checks.
 - **Domain:** a custom domain if Vijay buys one (any purchase needs his confirmation).

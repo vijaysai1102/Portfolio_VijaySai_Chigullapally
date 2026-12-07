@@ -3,7 +3,8 @@ import type { DemoView } from './demo';
 function topic(text: string, context?: string): string | undefined {
   const candidates: [string, RegExp][] = [
     ['living-campus', /\b(living[- ]campus|campus|npcs?)\b/i],
-    ['megatron', /\b(megatron|skills?|plugins?)\b/i],
+    // "skills" alone usually means Vijay's skills; only Megatron, its plugins or its sample explorer views set this topic.
+    ['megatron', /\b(megatron|plugins?|claude code)\b|\bsample\b.*\b(skills|usage|overview)\b|\b(skills|usage|overview) view\b/i],
     ['weatherscope', /\b(weatherscope|weather|forecasting|precipitation)\b/i],
     ['f1-rag', /\b(f1|formula|regulations?)\b/i],
     ['pingback', /\b(pingback|notifications?)\b/i],
