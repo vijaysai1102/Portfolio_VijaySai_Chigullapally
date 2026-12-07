@@ -12,6 +12,19 @@ Production, including the live AI guide, is available at https://vijayportfolio-
 - Live quality review passed 32/32 cases after fixes and targeted reruns, with 11 independent critical repeats. Real Redis concurrency/expiry/rollover/failure checks passed. Protected cloud preview exercised generation, sources, sample/project navigation, stop/retry/reset and session exhaustion. A separate deployed disable-switch drill returned offline/503 while its homepage remained available; production traffic was not interrupted.
 - Public production health returns available=true. An actual browser question generated source-supported fictional Skills content, linked to the Megatron case, and suggested /projects/megatron#demo-skills. Selecting it opened that route, selected Skills and closed the guide. Inspected the answer at 880px desktop and 390x844 mobile emulation; no horizontal overflow or captured console errors. Escape restored launcher focus. The UI reported five remaining questions after one request, consistent with the six-question session cap. Private credentials matched no client/static output.
 
+## Job-description match — 2026-12-06
+
+What changed:
+- **Entry points:** "Match a job description" in the hero and "Check fit against a role" in Contact open a fit-check dialog.
+- **Flow:** the visitor pastes a posting, and `/api/chat/match` returns a summary plus up to ten requirements, each marked Evidenced, Related or Not shown here, with evidence sentences and source links. The rules are in ai-policy.md.
+- **Shared server code:** the server reuses the guide's origin check, JSON body reader (now shared), release flags (now `aiConfigured`) and usage reservation. The Gemini adapter gained an optional JSON mode and output-size limits.
+
+Verification:
+- **Tests:** 41 pass, including new failing-then-passing tests for request validation, prompt handling of untrusted input, report validation and Gemini JSON mode.
+- **Local endpoint:** returned 503 with AI off, 400 for a too-short posting and 403 cross-origin.
+- **Mocked interface:** in Chromium at 1440px, with the API mocked in the page, I covered loading, results, sources and actions. The 390px dark bottom sheet with its offline state was checked through DevTools emulation.
+- **Production:** a live comparison is checked after deploy.
+
 ## Case studies in Vijay's voice — 2026-12-06
 
 What changed:

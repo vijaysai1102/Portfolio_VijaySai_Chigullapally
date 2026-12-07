@@ -81,7 +81,7 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `eabb32bf7972741f7f91b3d8c7ae7780812895dfe049028d71dca853c2fa66ae`.
+Content fingerprint (SHA-256, text line endings normalized): `dd8b8871ff80a48e7ef9558670611d8c66af3905872d60489bd5bcc4e10054e0`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
@@ -89,6 +89,7 @@ Content fingerprint (SHA-256, text line endings normalized): `eabb32bf7972741f7f
 - `package.json`
 - `postcss.config.mjs`
 - `scripts/Smoke-Portfolio.mjs`
+- `src/app/api/chat/match/route.ts`
 - `src/app/api/chat/route.ts`
 - `src/app/globals.css`
 - `src/app/layout.tsx`
@@ -110,6 +111,7 @@ Content fingerprint (SHA-256, text line endings normalized): `eabb32bf7972741f7f
 - `src/components/halftone-portrait.tsx`
 - `src/components/header.tsx`
 - `src/components/hero.tsx`
+- `src/components/job-match.tsx`
 - `src/components/megatron-demo.tsx`
 - `src/components/orbit-portrait.tsx`
 - `src/components/primitives.tsx`
@@ -135,6 +137,9 @@ Content fingerprint (SHA-256, text line endings normalized): `eabb32bf7972741f7f
 - `src/lib/guide-display.ts`
 - `src/lib/guide-stream.ts`
 - `src/lib/knowledge.ts`
+- `src/lib/match-contract.ts`
+- `src/lib/match.ts`
+- `src/lib/server/ai.ts`
 - `src/lib/server/gemini.ts`
 - `src/lib/server/request.ts`
 - `src/lib/server/site.ts`

@@ -5,6 +5,7 @@ import './globals.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Guide } from '@/components/guide';
+import { JobMatch } from '@/components/job-match';
 import { pageMetadata } from '@/lib/server/site';
 import { themeBootScript } from '@/lib/theme';
 
@@ -16,6 +17,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" data-theme="light" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: themeBootScript }} /></head>
-    <body className="font-sans"><Header />{children}<Footer /><Guide /></body>
+    <body className="font-sans"><Header />{children}<Footer /><Guide /><JobMatch /></body>
   </html>;
 }

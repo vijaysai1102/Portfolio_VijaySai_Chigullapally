@@ -12,3 +12,10 @@ export function guideQuestion(event: Event): string | undefined {
   const detail = (event as CustomEvent<GuideAskDetail>).detail;
   return typeof detail?.question === 'string' && detail.question.trim() ? detail.question.trim() : undefined;
 }
+
+export const JOB_MATCH_EVENT = 'portfolio:job-match';
+
+/** Opens the job-description fit check from anywhere on the page. */
+export function openJobMatch() {
+  window.dispatchEvent(new CustomEvent(JOB_MATCH_EVENT));
+}

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useId, useState } from 'react';
 import { MAX_MESSAGE_CHARS } from '@/lib/chat-contract';
-import { askGuide } from '@/lib/guide-bridge';
+import { askGuide, openJobMatch } from '@/lib/guide-bridge';
 
 const ROTATING_PLACEHOLDERS = [
   'Ask what Vijay built at NovaChat…',
@@ -48,9 +48,13 @@ export function AskPanel() {
       </button>
     </form>
     <div className="flex flex-wrap gap-2 px-3 pb-3">
-      {SUGGESTIONS.map((suggestion, index) => <button key={suggestion.label} type="button" onClick={() => submit(suggestion.question)}
-        className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] transition ${index === 0 ? 'border-accent-text/40 bg-accent-soft text-accent-text hover:border-accent-text' : 'border-border bg-bg-2 text-muted hover:border-border-strong hover:text-fg'}`}>
-        {index === 0 && <span aria-hidden="true">✦</span>}{suggestion.label}
+      <button type="button" aria-haspopup="dialog" onClick={openJobMatch}
+        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-accent-text/40 bg-accent-soft px-3 text-[13px] text-accent-text transition hover:border-accent-text">
+        <span aria-hidden="true">✦</span>Match a job description
+      </button>
+      {SUGGESTIONS.map(suggestion => <button key={suggestion.label} type="button" onClick={() => submit(suggestion.question)}
+        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-bg-2 px-3 text-[13px] text-muted transition hover:border-border-strong hover:text-fg">
+        {suggestion.label}
       </button>)}
     </div>
     <p className="m-0 border-t border-border px-4 py-2.5 font-mono text-[11.5px] leading-normal text-faint">Grounded in this site’s evidence · answers cite their sources · powered by Gemini</p>

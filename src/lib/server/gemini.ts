@@ -2,13 +2,15 @@ import type { ChatMessage } from '../chat-contract';
 import { ChatError } from '../chat-contract';
 import { sseData } from './sse';
 export type ProviderEvent = { type: 'token'; text: string } | { type: 'usage'; tokens: number };
-export type Generation = { apiKey: string; model: string; system: string; messages: ChatMessage[]; signal?: AbortSignal };
+export type Generation = { apiKey: string; model: string; system: string; messages: ChatMessage[]; signal?: AbortSignal; json?: boolean; maxOutputTokens?: number; maxTextChars?: number };
+const DEFAULT_MAX_OUTPUT_TOKENS = 1000;
+const DEFAULT_MAX_TEXT_CHARS = 6000;
 export async function* streamGemini(input: Generation, fetcher: typeof fetch = fetch): AsyncGenerator<ProviderEvent> {
   if (!/^[a-z0-9][a-z0-9.-]{0,99}$/.test(input.model) || !input.apiKey) throw new ChatError(503, 'The guide is not configured');
   const signal = AbortSignal.any([AbortSignal.timeout(20000), ...(input.signal ? [input.signal] : [])]);
   const response = await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(input.model)}:streamGenerateContent?alt=sse`, {
     method: 'POST', signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': input.apiKey },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: input.system }] }, contents: input.messages.map(message => ({ role: message.role === 'assistant' ? 'model' : 'user', parts: [{ text: message.text }] })), generationConfig: { maxOutputTokens: 1000, temperature: 0.2 } }),
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: input.system }] }, contents: input.messages.map(message => ({ role: message.role === 'assistant' ? 'model' : 'user', parts: [{ text: message.text }] })), generationConfig: { maxOutputTokens: input.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS, temperature: 0.2, ...(input.json ? { responseMimeType: 'application/json' } : {}) } }),
   });
   if (response.status === 429) throw new ChatError(429, 'The guide reached its provider quota. Please try later.');
   if (!response.ok || !response.body) throw new ChatError(502, 'The AI provider is unavailable. Please try later.');
@@ -22,7 +24,7 @@ export async function* streamGemini(input: Generation, fetcher: typeof fetch = f
     for (const part of candidate?.content?.parts ?? []) {
       if (typeof part.text !== 'string' || part.thought) continue;
       textLength += part.text.length;
-      if (textLength > 6000) throw new ChatError(502, 'The guide response exceeded its length limit');
+      if (textLength > (input.maxTextChars ?? DEFAULT_MAX_TEXT_CHARS)) throw new ChatError(502, 'The guide response exceeded its length limit');
       yield { type: 'token', text: part.text };
     }
     const tokens = event.usageMetadata?.totalTokenCount;

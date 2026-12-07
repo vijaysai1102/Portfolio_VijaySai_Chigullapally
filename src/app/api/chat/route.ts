@@ -4,11 +4,12 @@ import { readChatRequest } from '@/lib/server/request';
 import { answerPlan, citedSources } from '@/lib/grounding';
 import { conversationInput } from '@/lib/conversation';
 import { actionsFromAnswer, guideAction } from '@/lib/guide-actions';
-import { reserveUsage, usageConfig, usageConfigured, usageSession } from '@/lib/server/usage';
+import { reserveUsage, usageConfig, usageSession } from '@/lib/server/usage';
+import { aiConfigured, aiErrorMessage } from '@/lib/server/ai';
 export const runtime = 'nodejs';
 export const maxDuration = 30;
-const configured = () => process.env.AI_ENABLED === 'true' && process.env.AI_RELEASE_APPROVED === 'true' && Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL) && usageConfigured();
-const errorMessage = (error: unknown) => error instanceof ChatError ? error.message : error instanceof Error && error.name === 'TimeoutError' ? 'The guide took too long. Please try again.' : 'The guide is unavailable. Please try again later.';
+const configured = aiConfigured;
+const errorMessage = aiErrorMessage;
 export function GET() { return Response.json({ available: configured() }, { headers: { 'Cache-Control': 'no-store' } }); }
 export async function POST(request: Request) {
   try {

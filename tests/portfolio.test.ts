@@ -1,3 +1,5 @@
+import { MAX_JOB_DESCRIPTION_CHARS, parseMatchRequest } from '../src/lib/match-contract';
+import { matchPrompt, parseMatchReport } from '../src/lib/match';
 import { citationSegments } from '../src/lib/guide-display';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -300,4 +302,56 @@ test('published profile lists supplied employment newest first and stable unique
 test('client environment example never exposes a public provider key', () => {
   const environment = readFileSync('.env.example', 'utf8');
   assert.equal(environment.includes('NEXT_PUBLIC_GEMINI'), false);
+});
+
+const longJob = 'We need an engineer who builds LLM features end to end with TypeScript, Python and PyTorch. '.repeat(3);
+test('job match requests require a bounded job description', () => {
+  assert.equal(parseMatchRequest({ jobDescription: `  ${longJob}  ` }).jobDescription, longJob.trim());
+  assert.throws(() => parseMatchRequest({ jobDescription: 'Too short' }), /longer/i);
+  assert.throws(() => parseMatchRequest({ jobDescription: 'x'.repeat(MAX_JOB_DESCRIPTION_CHARS + 1) }), /characters/i);
+  assert.throws(() => parseMatchRequest({ jobDescription: 42 }), /job description/i);
+  assert.throws(() => parseMatchRequest(null), /job description/i);
+});
+test('job match prompt treats the posting as data and includes every evidence source', () => {
+  const prompt = matchPrompt(longJob);
+  assert.match(prompt.system, /\[megatron\]/);
+  assert.match(prompt.system, /\[profile\]/);
+  assert.match(prompt.system, /untrusted/i);
+  assert.ok(prompt.user.includes(longJob.trim()));
+});
+test('job match reports keep only evidenced claims and known sources', () => {
+  const raw = '```json\n' + JSON.stringify({
+    summary: 'Strong overlap on LLM product work.',
+    requirements: [
+      { requirement: 'Ships LLM features end to end', status: 'strong', evidence: 'Built Mass Messages V1 at NovaChat.', sources: ['profile', 'invented'] },
+      { requirement: 'Kubernetes in production', status: 'strong', evidence: 'Claimed without a source.', sources: ['made-up'] },
+      { requirement: 'PyTorch', status: 'partial', evidence: 'Research assistant work.', sources: ['profile'] },
+      { requirement: 'Go', status: 'gap', evidence: 'Not shown on this site.', sources: [] },
+      { requirement: 'Unknown status', status: 'excellent', evidence: 'x', sources: ['profile'] },
+    ],
+  }) + '\n```';
+  const report = parseMatchReport(raw);
+  assert.equal(report.summary, 'Strong overlap on LLM product work.');
+  assert.deepEqual(report.requirements.map(item => [item.requirement, item.status, item.sources.map(source => source.id)]), [
+    ['Ships LLM features end to end', 'strong', ['profile']],
+    ['Kubernetes in production', 'gap', []],
+    ['PyTorch', 'partial', ['profile']],
+    ['Go', 'gap', []],
+  ]);
+  assert.equal(report.requirements[0].sources[0].url, '/#about');
+});
+test('job match reports reject unreadable output and cap their size', () => {
+  assert.throws(() => parseMatchReport('not json at all'), /could not/i);
+  assert.throws(() => parseMatchReport(JSON.stringify({ summary: 'x', requirements: [] })), /could not/i);
+  const many = Array.from({ length: 20 }, (_, index) => ({ requirement: `Requirement ${index}`, status: 'gap', evidence: 'Not shown.', sources: [] }));
+  assert.equal(parseMatchReport(JSON.stringify({ summary: 'Many.', requirements: many })).requirements.length, 10);
+});test('Gemini JSON mode requests a JSON response with the requested output budget', async () => {
+  let body: { generationConfig?: { responseMimeType?: string; maxOutputTokens?: number } } = {};
+  const fetcher = (async (_url: string, init: RequestInit) => {
+    body = JSON.parse(String(init.body));
+    return new Response('data: {"candidates":[{"content":{"parts":[{"text":"{}"}]}}]}\n\n');
+  }) as unknown as typeof fetch;
+  for await (const event of streamGemini({ apiKey: 'test-key', model: 'test-model', system: 's', messages: [{ role: 'user', text: 'q' }], json: true, maxOutputTokens: 1800 }, fetcher)) void event;
+  assert.equal(body.generationConfig?.responseMimeType, 'application/json');
+  assert.equal(body.generationConfig?.maxOutputTokens, 1800);
 });
