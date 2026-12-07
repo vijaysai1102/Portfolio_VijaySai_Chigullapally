@@ -1,6 +1,6 @@
 import { profile } from '@/content/portfolio';
 import { emailHref, resumeHref } from '@/lib/contact';
-import { ContactGuideButton } from './contact-guide-button';
+import { AskGuideButton } from './ask-guide-button';
 
 const button = 'inline-flex h-11 items-center gap-2 rounded-xl border px-[18px] text-[14px] font-medium no-underline transition hover:-translate-y-px';
 
@@ -17,7 +17,7 @@ export function Contact() {
       <a className={`${button} ${profile.email ? 'border-border-strong text-fg' : 'border-fg bg-fg text-bg'}`} href={profile.linkedin}>LinkedIn ↗</a>
       <a className={`${button} border-border-strong text-fg`} href={profile.github}>GitHub ↗</a>
       {profile.resume && <a className={`${button} border-border-strong text-fg`} href={resumeHref(profile.resume)}>Résumé</a>}
-      <ContactGuideButton className={`${button} border-accent-text/40 bg-accent-soft text-accent-text`} />
+      <AskGuideButton className={`${button} border-accent-text/40 bg-accent-soft text-accent-text`} />
     </div>
   </section>;
 }

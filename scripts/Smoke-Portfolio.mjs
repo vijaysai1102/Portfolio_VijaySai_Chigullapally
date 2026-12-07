@@ -87,7 +87,8 @@ try {
     const project = await fetch(`${origin}/projects/${slug}`);
     assert.equal(project.status, 200, `${slug} route`);
     const projectHtml = await project.text();
-    assert.match(projectHtml, /About the evidence/);
+    assert.match(projectHtml, />Sources</, `${slug}: case study cites its sources`);
+    assert.match(projectHtml, /In this case study/, `${slug}: case study has contents`);
     checkDocument(projectHtml, `/projects/${slug}`);
     if (slug === 'living-campus') {
       assert.ok(projectHtml.includes('https://github.com/vijaysai1102/Living-Campus'), 'Living Campus source resolves to the reviewed repository');

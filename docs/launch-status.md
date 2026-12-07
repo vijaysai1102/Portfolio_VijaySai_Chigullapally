@@ -12,6 +12,18 @@ Production, including the live AI guide, is available at https://vijayportfolio-
 - Live quality review passed 32/32 cases after fixes and targeted reruns, with 11 independent critical repeats. Real Redis concurrency/expiry/rollover/failure checks passed. Protected cloud preview exercised generation, sources, sample/project navigation, stop/retry/reset and session exhaustion. A separate deployed disable-switch drill returned offline/503 while its homepage remained available; production traffic was not interrupted.
 - Public production health returns available=true. An actual browser question generated source-supported fictional Skills content, linked to the Megatron case, and suggested /projects/megatron#demo-skills. Selecting it opened that route, selected Skills and closed the guide. Inspected the answer at 880px desktop and 390x844 mobile emulation; no horizontal overflow or captured console errors. Escape restored launcher focus. The UI reported five remaining questions after one request, consistent with the six-question session cap. Private credentials matched no client/static output.
 
+## Case studies in Vijay's voice — 2026-12-06
+
+What changed:
+- **Copy:** all four case studies are rewritten in the first person from supplied and reviewed facts: repository behavior, README and report figures, and his LinkedIn project descriptions. Each covers why he built it, how it works, the decisions, and results with honest limits.
+- **Page design:** a hero with a key-figure and stack card; the original illustrations; a sticky numbered contents list; and a Sources card (repository, WeatherScope report, live app) replacing the "not reproduced here" note. An "Ask the guide" button sends a project question, and three related projects appear as cards.
+- **Cleanup:** the old case-page CSS is removed.
+- **Chart fix:** the WeatherScope illustration's chained `T` curves overshot the chart frame (also visible on the live site). They now use a midpoint-smoothed path.
+
+Verification:
+- **Local checks:** 36 tests, lint, types and build passed. Smoke now asserts that every case page has a Sources block and a contents list.
+- **Browser:** Chromium at 1440px covered Living Campus, WeatherScope and Megatron, including the sample explorer in dark mode. DevTools emulation at 390px showed no horizontal overflow on F1 (light) or Megatron (dark).
+
 ## Guide panel redesign — 2026-12-06
 
 What changed:
