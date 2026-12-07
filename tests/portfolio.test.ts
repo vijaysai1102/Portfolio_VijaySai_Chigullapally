@@ -317,6 +317,7 @@ test('job match prompt treats the posting as data and includes every evidence so
   assert.match(prompt.system, /\[megatron\]/);
   assert.match(prompt.system, /\[profile\]/);
   assert.match(prompt.system, /untrusted/i);
+  assert.match(prompt.system, /Do not give an overall verdict/);
   assert.ok(prompt.user.includes(longJob.trim()));
 });
 test('job match reports keep only evidenced claims and known sources', () => {

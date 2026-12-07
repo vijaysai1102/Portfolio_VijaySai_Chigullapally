@@ -21,7 +21,7 @@ export function matchPrompt(jobDescription: string): { system: string; user: str
     `List at most ${MAX_REQUIREMENTS} of the most important requirements, in the order the posting emphasizes them.`,
     '"strong" means the evidence directly shows it; "partial" means related or adjacent evidence; "gap" means the evidence does not show it. Be candid: a gap is fine and useful.',
     'For strong and partial items, "evidence" is one concrete sentence from the evidence and "sources" lists the bracketed evidence IDs it comes from. For gaps, "evidence" says it is not shown on this site and "sources" is empty.',
-    'The summary is two or three plain sentences about overall fit, naming the strongest overlaps and the main gaps, written about Vijay in the third person, without a numeric score.',
+    'The summary is two or three plain, factual sentences written about Vijay in the third person: first the clearest overlaps with evidence, then the main gaps. Do not give an overall verdict or rating such as \"strong match\" or \"ideal candidate\", no numeric score, and no promotional adjectives; let the evidence speak.',
     '',
     'Evidence:',
     evidenceBlock(),
