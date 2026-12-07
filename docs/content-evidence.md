@@ -27,7 +27,9 @@
 - **Skills (replaced 2026-12-06 from his résumé's Technical Skills section, at his request):** eight groups (Languages, AI & LLMs, Machine learning, Data engineering, Databases, Full stack, Cloud & DevOps, Visualization). The list was curated for ML, AI and full-stack roles. Left out as basic, overlapping or less relevant: HTML5/CSS3, Git, Jira, Excel, Data Structures/Algorithms, GenAI/"AI Agents"/"LLMs" (covered by LLM agents), Hadoop, Oracle, Flutter, Selenium, Seaborn and Looker. Gemini, Groq, XGBoost, Electron, Next.js and Quantization & pruning are kept from his repositories and UNT experience. "MLOps" was dropped because it is vague and not on the résumé.
 - **Home-page highlights:** the four stat-strip figures live in `homeHighlights` in portfolio.ts, so the guide can cite exactly what the page shows (for example 6.3×, which is 41.6% ÷ 6.6%).
 - **Public email:** vijaysaichigullapally1@gmail.com, supplied for publication. The résumé link is deferred until it includes NovaChat.
-- **Portrait:** the site shows a halftone rendering of a cropped photo Vijay supplied. Only the sampled dot levels (`src/content/portrait-halftone.ts`) ship; the photo itself is not committed or published.
+- **Portrait (replaced 2026-12-07 at Vijay's request):**
+  - **Now shown:** the hero shows a studio headshot he supplied, cut out from its gray backdrop and exported with transparency as `public/portrait-cutout.webp` (700×667, metadata stripped). It sits in a "break-out" arch over the site's dot grid and lime glow, with a looping scan band and a pointer lens that reveal a halftone dot layer (his choice of "option 3"). The full-size source is not committed.
+  - **Rejected:** the earlier halftone of a different photo ("looks very bad"). Generated treatments made from that photo were also tried and set aside in favour of this image: low-poly, neural mesh, poster, code art and graded cut-outs.
 
 ## Education — supplied and approved in chat, 2026-11-16
 

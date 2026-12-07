@@ -81,7 +81,7 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `34b66bfefaee3e12b3d30b691c56e7adab47cfd1d261a24da212258c3a2f82c2`.
+Content fingerprint (SHA-256, text line endings normalized): `8c0a0e70b6c02f7c143d65b68046434b96d0e25a8a494848884cef91c8514f5f`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
@@ -108,7 +108,6 @@ Content fingerprint (SHA-256, text line endings normalized): `34b66bfefaee3e12b3
 - `src/components/footer.tsx`
 - `src/components/guide-turn.tsx`
 - `src/components/guide.tsx`
-- `src/components/halftone-portrait.tsx`
 - `src/components/header.tsx`
 - `src/components/hero.tsx`
 - `src/components/job-match.tsx`
@@ -118,6 +117,7 @@ Content fingerprint (SHA-256, text line endings normalized): `34b66bfefaee3e12b3
 - `src/components/pneumonet-embed.tsx`
 - `src/components/primitives.tsx`
 - `src/components/project-art.tsx`
+- `src/components/scanned-portrait.tsx`
 - `src/components/section-heading.tsx`
 - `src/components/spotlight-card.tsx`
 - `src/components/stat-ticker.tsx`
@@ -129,7 +129,6 @@ Content fingerprint (SHA-256, text line endings normalized): `34b66bfefaee3e12b3
 - `src/components/work.tsx`
 - `src/content/model.ts`
 - `src/content/portfolio.ts`
-- `src/content/portrait-halftone.ts`
 - `src/lib/chat-contract.ts`
 - `src/lib/contact.ts`
 - `src/lib/conversation.ts`
@@ -142,6 +141,7 @@ Content fingerprint (SHA-256, text line endings normalized): `34b66bfefaee3e12b3
 - `src/lib/knowledge.ts`
 - `src/lib/match-contract.ts`
 - `src/lib/match.ts`
+- `src/lib/portrait-scan.ts`
 - `src/lib/role-lens.ts`
 - `src/lib/server/ai.ts`
 - `src/lib/server/gemini.ts`

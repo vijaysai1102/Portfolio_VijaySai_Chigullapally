@@ -1,5 +1,5 @@
 import { profile } from '@/content/portfolio';
-import { HalftonePortrait } from './halftone-portrait';
+import { ScannedPortrait } from './scanned-portrait';
 
 const ORBIT_LABELS = [
   { number: '01', text: 'Models', position: 'left-[2%] top-[17%]' },
@@ -7,10 +7,14 @@ const ORBIT_LABELS = [
   { number: '03', text: 'Interfaces', position: 'left-[4%] bottom-[13%]' },
 ] as const;
 
+/** The portrait box is 114% of the arch height (≤ 361px tall, about 380px wide), so it never needs more than ~380 CSS pixels. */
+const PORTRAIT_SIZES = '(min-width: 1024px) 380px, 80vw';
+
 const labelClass = 'absolute z-10 inline-flex items-center gap-2 rounded-lg border border-border bg-surface/85 px-2.5 py-1.5 text-[12.5px] text-fg shadow-soft backdrop-blur';
 
-/** The original studio's orbital diagram, now framing a halftone portrait rendered from the photo. */
+/** The original studio's orbital diagram around a break-out arch: the cut-out portrait rises past the arch's curved top. */
 export function OrbitPortrait() {
+  const { portrait } = profile;
   return <figure className="relative m-0 aspect-square w-full max-w-[480px] justify-self-center lg:justify-self-end">
     <svg viewBox="0 0 480 480" aria-hidden="true" className="absolute inset-0 size-full text-border-strong">
       <defs><pattern id="orbit-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="var(--dot)" /></pattern></defs>
@@ -24,9 +28,15 @@ export function OrbitPortrait() {
         <circle cx="67" cy="340" r="5" fill="var(--accent-text)" />
       </g>
     </svg>
-    <div className="absolute left-1/2 top-1/2 h-[66%] w-[54%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-t-full rounded-b-[28px] border border-border bg-surface-2 shadow-soft">
-      <div className="dot-grid absolute inset-0 opacity-40" aria-hidden="true" />
-      <div className="absolute inset-x-[4%] bottom-0 top-[8%]"><HalftonePortrait label={`Halftone portrait of ${profile.name}`} /></div>
+    <div className="absolute left-[23%] top-[17%] h-[66%] w-[54%]">
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-full rounded-b-[28px] border border-border bg-surface-2 shadow-soft">
+        <div className="absolute inset-0 bg-[radial-gradient(var(--dot)_1px,transparent_1px)] bg-[length:14px_14px] opacity-80" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,var(--portrait-glow),transparent_62%)]" />
+      </div>
+      {/* Clipped at the sides and bottom only, so the head can rise above the arch. */}
+      <div className="absolute inset-0 z-[1] [clip-path:inset(-40%_0_0_0_round_0_0_28px_28px)]">
+        {portrait && <ScannedPortrait src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} sizes={PORTRAIT_SIZES} />}
+      </div>
     </div>
     {ORBIT_LABELS.map(label => <span key={label.number} className={`${labelClass} ${label.position}`} aria-hidden="true"><span className="font-mono text-[11px] text-accent-text">{label.number}</span>{label.text}</span>)}
     <figcaption className="absolute bottom-[1%] right-[4%] z-10 rounded-xl border border-border bg-surface/90 px-3 py-2 text-right shadow-soft backdrop-blur">

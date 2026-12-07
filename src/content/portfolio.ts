@@ -63,7 +63,9 @@ export const profile = {
   ],
   resume: undefined as string | undefined,
   email: 'vijaysaichigullapally1@gmail.com' as string | undefined,
-  portrait: undefined as { src: string; alt: string } | undefined,
+  // A transparent cut-out of the supplied studio headshot; its intrinsic size reserves the frame before it loads.
+  // Give a replacement image a new file name: the image optimizer and CDN cache by URL and would keep serving the old one.
+  portrait: { src: '/portrait-cutout.webp', alt: 'Portrait of Vijay Sai Chigullapally', width: 700, height: 667 } as { src: string; alt: string; width: number; height: number } | undefined,
 };
 /** Shown in the home-page strip and given to the guide, so a figure the visitor sees is one the guide can cite. */
 export const homeHighlights: readonly { value: number; decimals: number; suffix?: string; label: string; source: string }[] = [

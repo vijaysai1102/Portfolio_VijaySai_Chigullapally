@@ -12,6 +12,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ExperienceSection } from '../src/components/experience';
 import { CredentialSection } from '../src/components/credentials';
+import { OrbitPortrait } from '../src/components/orbit-portrait';
+import { dotVisible, photoMask, samplePortraitDots, scanLineY } from '../src/lib/portrait-scan';
 import { emailHref, resumeHref } from '../src/lib/contact';
 import { knowledge, selectEvidence } from '../src/lib/knowledge';
 import { parseChatRequest } from '../src/lib/chat-contract';
@@ -298,6 +300,35 @@ test('grouped citations such as [pneumonet, profile] resolve to each source', ()
 });
 test('project records state their category and the roles they support', () => {
   assert.match(knowledge.find(entry => entry.id === 'pneumonet')?.text ?? '', /Category: Machine learning\. Relevant to: Machine learning roles\./);
+});
+test('portrait scan samples dots only where the cut-out is opaque, sized by darkness', () => {
+  // Two pixels: transparent white, then opaque black.
+  const pixels = new Uint8ClampedArray([255, 255, 255, 0, 0, 0, 0, 255]);
+  const dots = samplePortraitDots(pixels, 2, 1);
+  assert.equal(dots.length, 1);
+  assert.deepEqual({ x: dots[0].x, y: dots[0].y, tone: dots[0].tone }, { x: 0.75, y: 0.5, tone: 1 });
+  const light = samplePortraitDots(new Uint8ClampedArray([250, 250, 250, 255]), 1, 1)[0];
+  assert.ok(light.tone > 0 && light.tone < 0.2, 'a near-white opaque pixel keeps a faint minimum dot');
+  assert.throws(() => samplePortraitDots(new Uint8ClampedArray(4), 2, 1), /size/i);
+});
+test('portrait scan line loops through the frame and shows dots only in its band or the lens', () => {
+  assert.equal(scanLineY(0, 7000, 100), -15);
+  assert.equal(scanLineY(3500, 7000, 100), 50);
+  assert.equal(scanLineY(7000, 7000, 100), -15, 'the loop restarts every period');
+  const scene = { lineY: 50, band: 10, pointer: { x: 20, y: 20 }, lensRadius: 5 };
+  assert.equal(dotVisible(80, 52, scene), true, 'inside the band');
+  assert.equal(dotVisible(80, 90, scene), false, 'outside band and lens');
+  assert.equal(dotVisible(22, 21, scene), true, 'inside the lens');
+  assert.match(photoMask(scene), /linear-gradient\(to bottom, #000 40px, transparent 46px, transparent 54px, #000 60px\)/);
+  assert.match(photoMask(scene), /radial-gradient\(circle 5px at 20px 20px, transparent 92%, #000 100%\)/);
+});
+test('the hero portrait is a sized public image', () => {
+  assert.ok(profile.portrait);
+  assert.match(profile.portrait.src, /^\/[\w-]+\.webp$/);
+  assert.ok(profile.portrait.width > 0 && profile.portrait.height > 0);
+  const html = renderToStaticMarkup(createElement(OrbitPortrait));
+  assert.match(html, /alt="Portrait of Vijay Sai Chigullapally"/);
+  assert.match(html, /aria-hidden="true"[^>]*><\/canvas>|<canvas[^>]*aria-hidden="true"/);
 });
 test('credential details render beneath the title', () => {
   const html = renderToStaticMarkup(createElement(CredentialSection, { title: 'Education', entries: [{ title: 'Fixture degree', issuer: 'Fixture school', status: 'Graduated', details: 'Fixture focus area.' }] }));

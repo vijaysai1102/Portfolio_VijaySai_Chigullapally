@@ -9,9 +9,9 @@ The portfolio is live at https://vijayportfolio-eight.vercel.app (Vercel project
 | Area | Main files |
 | --- | --- |
 | Shell, theme, metadata | src/app/layout.tsx, globals.css (tokens + Tailwind + `legacy` layer), src/lib/theme.ts, src/components/header.tsx, footer.tsx |
-| Home | src/app/page.tsx; hero.tsx, orbit-portrait.tsx, halftone-portrait.tsx, ask-panel.tsx, stats.tsx, work.tsx, work-lens.tsx, live-demos.tsx, pneumonet-embed.tsx, about.tsx, experience.tsx, credentials.tsx, contact.tsx |
+| Home | src/app/page.tsx; hero.tsx, orbit-portrait.tsx, scanned-portrait.tsx (public/portrait-cutout.webp; logic in src/lib/portrait-scan.ts), ask-panel.tsx, stats.tsx, work.tsx, work-lens.tsx, live-demos.tsx, pneumonet-embed.tsx, about.tsx, experience.tsx, credentials.tsx, contact.tsx |
 | Case studies | src/app/projects/[slug]/page.tsx, project-art.tsx, megatron-demo.tsx (still legacy-styled) |
-| Content | src/content/portfolio.ts (profile, experience, education, certifications, projects), model.ts (validation), portrait-halftone.ts (dot levels only) |
+| Content | src/content/portfolio.ts (profile, experience, education, certifications, projects), model.ts (validation) |
 | Guide | guide.tsx, guide-turn.tsx, use-guide.ts; src/lib/guide-bridge.ts, guide-display.ts (citations), knowledge.ts, grounding.ts, guide-actions.ts |
 | Fit check | job-match.tsx; src/lib/match-contract.ts, match.ts; src/app/api/chat/match/route.ts |
 | Role lens | src/lib/role-lens.ts, work-lens.tsx, project `roles` in portfolio.ts |
@@ -21,7 +21,10 @@ The portfolio is live at https://vijayportfolio-eight.vercel.app (Vercel project
 ## Design language
 
 - **Themes and type:** cream light theme (`--bg #f5f3ee`) by default and a dark theme via `<html data-theme>`, both with a lime accent. Geist and Geist Mono, with a Georgia italic accent.
-- **Signature elements:** the original orbit diagram (01 Models / 02 Systems / 03 Interfaces), dot grids, eyebrow rules and project illustrations are kept. The hero portrait is a canvas halftone built from sampled dot levels; the photo itself is never shipped.
+- **Signature elements:** the original orbit diagram (01 Models / 02 Systems / 03 Interfaces), dot grids, eyebrow rules and project illustrations are kept. The hero shows Vijay's studio headshot as a transparent cut-out (`profile.portrait`) in a break-out arch: his head rises past the curve over the arch's dot grid and `--portrait-glow`.
+  - **Effects:** a lime scan band loops every 7 s, and a pointer lens reveals a halftone dot layer drawn on a canvas. Both pause off-screen and are off under reduced motion, which shows the still photo.
+  - **Replacing the image:** give the new image a new file name. The Next image optimizer and the CDN cache by URL, and a stale `portrait.webp` was served once during verification.
+  - **History:** he rejected the earlier full-halftone portrait, removed on 2026-12-07.
 - **Patterns:** island nav, spotlight bento cards, a tracing-beam timeline, side-panel/bottom-sheet dialogs. There is one expressive effect per view, and every animation respects reduced motion.
 - **Styling:** use Tailwind utilities and tokens. Old studio CSS remains only for the Megatron sample, case artwork and global element defaults, in the `legacy` layer. Preflight is not imported.
 
