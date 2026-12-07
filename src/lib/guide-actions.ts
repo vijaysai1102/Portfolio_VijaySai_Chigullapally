@@ -4,6 +4,7 @@ export type GuideAction = Readonly<{ id: string; label: string; href: string }>;
 export const guideActions: readonly GuideAction[] = [
   { id: 'work', label: 'Explore all work', href: '/#work' },
   { id: 'about', label: 'Explore the approach', href: '/#about' },
+  { id: 'demos', label: 'Try the live demos', href: '/#demos' },
   { id: 'contact', label: 'Open contact links', href: '/#contact' },
   ...projects.flatMap(project => [
     { id: project.id, label: `Open ${project.title}`, href: `/projects/${project.id}` },

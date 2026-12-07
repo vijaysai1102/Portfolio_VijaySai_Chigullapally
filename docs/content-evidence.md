@@ -15,6 +15,10 @@
   - the B.Tech in Computer Science (Minor in Data Science) from Mahatma Gandhi Institute of Technology, September 2020 – June 2024, GPA 3.8, with the CODE-MGIT club he founded;
   - ten certifications with issuer and date. Credential URLs were not captured, so no links are shown.
 - **Further LinkedIn project facts:** Megatron's demo-site test figures (66 regression tests, 125 screenshots, 30 reference captures), PneumoNet's Spark preprocessing, and Silver Predictor's backtest (52.2% directional accuracy over 556 predictions, MAE $1.08). These are his own reported results and were not reproduced here.
+- **Corrections from live checks (2026-12-06):**
+  - Silver Predictor's published `predictions.json` backtest reports 71% coverage for its 80% interval and a $1.08 MAE that is slightly behind the naive $1.077, so the site now says that instead of the LinkedIn "about 80%".
+  - Living Campus's `config/settings.py` now defaults to a Qwen model on Groq, so the case study no longer says it calls Llama 3.1.
+  - The same file showed the predictor's LLM agents failing because Groq no longer serves `llama-3.1-8b-instant`, leaving it in quant-only mode. That was reported to Vijay; his repository was not changed.
 - **Public email:** vijaysaichigullapally1@gmail.com, supplied for publication. The résumé link is deferred until it includes NovaChat.
 - **Portrait:** the site shows a halftone rendering of a cropped photo Vijay supplied. Only the sampled dot levels (`src/content/portrait-halftone.ts`) ship; the photo itself is not committed or published.
 
