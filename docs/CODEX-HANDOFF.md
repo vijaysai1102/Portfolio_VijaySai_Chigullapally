@@ -57,10 +57,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/Sync-AgentGuid
 
 Don't run dev and build concurrently against `.next`. If the dev server shows hydration mismatches after many edits, restart it; Turbopack can serve stale server output.
 
-## Known issues outside this repository
+## Related repositories (fixed 2026-12-06)
 
-- **Silver Predictor:** its Groq model `llama-3.1-8b-instant` no longer exists, so all five LLM agents are skipped and it runs in quant-only mode. Fix it in vijaysai1102/silver-predictor by choosing a current Groq model.
-- **Living Campus:** it now defaults to a Qwen model on Groq. Check that the Streamlit app still answers.
+- **Silver Predictor (vijaysai1102/silver-predictor, 0f7d373):**
+  - The agents use `openai/gpt-oss-20b` and the orchestrator and reporter use `openai/gpt-oss-120b`, all overridable with `GROQ_*_MODEL`. A retired model fails fast.
+  - The workflow accepts a `dry_run` input. A real-Groq dry run completed in FULL MULTI-AGENT mode, and the published forecast refreshes on the next scheduled weekday run.
+- **Living Campus (vijaysai1102/Living-Campus, d9ae5b7):**
+  - Preview `qwen/qwen3.8-27b` falls back to `openai/gpt-oss-120b`, reasoning is hidden per model family, and `<think>` blocks are stripped.
+  - The live Streamlit app answered in character after the deploy.
 
 ## Next candidates
 

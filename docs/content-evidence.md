@@ -18,7 +18,7 @@
 - **Corrections from live checks (2026-12-06):**
   - Silver Predictor's published `predictions.json` backtest reports 71% coverage for its 80% interval and a $1.08 MAE that is slightly behind the naive $1.077, so the site now says that instead of the LinkedIn "about 80%".
   - Living Campus's `config/settings.py` now defaults to a Qwen model on Groq, so the case study no longer says it calls Llama 3.1.
-  - The same file showed the predictor's LLM agents failing because Groq no longer serves `llama-3.1-8b-instant`, leaving it in quant-only mode. That was reported to Vijay; his repository was not changed.
+  - The same file showed the predictor's LLM agents failing because Groq no longer serves `llama-3.1-8b-instant`, leaving it in quant-only mode. At his request it was fixed in silver-predictor 0f7d373 (gpt-oss models, verified by a real-Groq dry run), and Living Campus gained a production-model fallback in d9ae5b7.
 - **Public email:** vijaysaichigullapally1@gmail.com, supplied for publication. The résumé link is deferred until it includes NovaChat.
 - **Portrait:** the site shows a halftone rendering of a cropped photo Vijay supplied. Only the sampled dot levels (`src/content/portrait-halftone.ts`) ship; the photo itself is not committed or published.
 
