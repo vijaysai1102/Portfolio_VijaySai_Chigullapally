@@ -28,9 +28,11 @@ export const knowledge: Evidence[] = [...projects, ...additionalWork].map(projec
 })).concat([{
   id: 'profile', title: 'About Vijay', url: '/#about', reviewedAt: PROFILE_REVIEWED_AT,
   text: [
-    `Name: ${profile.name}. Role: ${profile.role}. ${profile.availability}. Public GitHub: ${profile.github}. LinkedIn: ${profile.linkedin}.`,
+    `Name: ${profile.name}. Role: ${profile.role}. ${profile.availability}; location and work arrangements: ${profile.location}. Public GitHub: ${profile.github}. LinkedIn: ${profile.linkedin}.`,
+    `In his own words: ${profile.bio}`,
+    `Skills: ${profile.skills.map(skill => `${skill.group}: ${skill.items.join(', ')}`).join('. ')}.`,
     ...profile.experience.map(entry => `Experience: ${entry.title} at ${entry.organization}${entry.period ? ` (${entry.period})` : ''}${entry.location ? `, ${entry.location}` : ''}. ${entry.highlights.join(' ')}`),
-    ...profile.education.map(entry => `Education: ${entry.title}${entry.issuer ? `, ${entry.issuer}` : ''}${entry.date ? `; recorded study dates: ${entry.date}` : ''}${entry.gpa ? `; GPA: ${entry.gpa}` : ''}. Current enrollment status is not supplied by this dated record.`),
+    ...profile.education.map(entry => `Education: ${entry.title}${entry.issuer ? `, ${entry.issuer}` : ''}${entry.date ? `; recorded study dates: ${entry.date}` : ''}${entry.gpa ? `; GPA: ${entry.gpa}` : ''}${entry.status ? `; status: ${entry.status}` : '. Current enrollment status is not supplied by this dated record'}.${entry.details ? ` ${entry.details}` : ''}`),
     ...profile.certifications.map(entry => `Certification: ${entry.title}${entry.issuer ? `, ${entry.issuer}` : ''}${entry.date ? `, ${entry.date}` : ''}.`),
     ...(profile.email ? [`Public email: ${profile.email}.`] : []),
     ...(profile.resume ? [`Public resume: ${profile.resume}.`] : []),

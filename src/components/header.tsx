@@ -8,6 +8,7 @@ import { THEME_STORAGE_KEY, parseTheme, type Theme } from '@/lib/theme';
 const NAV_LINKS = [
   { href: '/#work', label: 'Work', matchesProjects: true },
   { href: '/#experience', label: 'Experience', matchesProjects: false },
+  { href: '/#about', label: 'About', matchesProjects: false },
   { href: '/#contact', label: 'Contact', matchesProjects: false },
 ] as const;
 

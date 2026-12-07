@@ -10,7 +10,7 @@ export function Contact() {
     <div className="relative">
       <p className="m-0 flex items-center gap-3 font-mono text-[11.5px] font-medium uppercase leading-none tracking-[0.1em] text-accent-text before:h-px before:w-6 before:bg-current">04 / Contact</p>
       <h2 className="m-0 mt-4 text-[clamp(34px,4.4vw,56px)] font-semibold leading-none tracking-[-0.04em] text-fg">Hiring for ML, AI,<br />or full-stack? <em className="font-serif font-normal text-accent-text">Let’s talk.</em></h2>
-      <p className="m-0 mt-4 max-w-[460px] text-[15px] leading-relaxed text-muted">{profile.availability}. The fastest way to reach me is LinkedIn, or ask the guide anything first.</p>
+      <p className="m-0 mt-4 max-w-[460px] text-[15px] leading-relaxed text-muted">{profile.availability}. Email is the fastest way to reach me. You can also ask the guide anything first.</p>
     </div>
     <div className="relative flex flex-wrap gap-2.5">
       {profile.email && <a className={`${button} border-fg bg-fg text-bg`} href={emailHref(profile.email)}>Email me</a>}

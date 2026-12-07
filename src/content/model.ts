@@ -4,7 +4,7 @@ export type Project = {
   metric?: { value: string; label: string }; role?: string;
 };
 export type Experience = { organization: string; title: string; period?: string; location?: string; highlights: string[]; url?: string };
-export type Credential = { title: string; issuer?: string; date?: string; gpa?: string; url?: string };
+export type Credential = { title: string; issuer?: string; date?: string; gpa?: string; status?: string; details?: string; url?: string };
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Content must be an object');
   return value as Record<string, unknown>;

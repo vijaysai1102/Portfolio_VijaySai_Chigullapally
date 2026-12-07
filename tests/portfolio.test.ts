@@ -122,7 +122,7 @@ test('shared retrieval language stays on the current project until an explicit t
   assert.equal(conversationInput([{ role: 'user', text: 'Explain RAG' }]).currentProject, 'f1-rag');
 });
 test('grounding keeps unknown facts local and only resolves registered source IDs', () => {
-  const unknown = answerPlan({ messages: [{ role: 'user', text: 'Which certifications does he hold?' }] });
+  const unknown = answerPlan({ messages: [{ role: 'user', text: 'What salary is he expecting?' }] });
   assert.ok(unknown.localAnswer);
   const weather = selectEvidence('weather');
   assert.deepEqual(citedSources('[weatherscope] [invented] https://outside.example', weather).map(source => source.id), ['weatherscope']);
@@ -242,6 +242,21 @@ test('experience omits empty data and renders every supplied highlight', () => {
   assert.match(html, /Synthetic fixture organization/);
   assert.match(html, /First development-only highlight/);
   assert.match(html, /Second development-only highlight/);
+});
+test('supplied certifications, graduation and contact answer from profile evidence', () => {
+  const certifications = answerPlan({ messages: [{ role: 'user', text: 'Which certifications does he hold?' }] });
+  assert.equal(certifications.localAnswer, undefined);
+  assert.equal(certifications.evidence[0]?.id, 'profile');
+  assert.match(certifications.evidence[0].text, /Model Context Protocol \(MCP\): Hands-On with Agentic AI/);
+  const graduation = answerPlan({ messages: [{ role: 'user', text: 'When did he graduate?' }] });
+  assert.match(graduation.evidence[0]?.text ?? '', /Graduated/);
+  assert.match(graduation.evidence[0]?.text ?? '', /Mahatma Gandhi Institute of Technology/);
+  assert.match(selectEvidence('What is his email?')[0]?.text ?? '', /vijaysaichigullapally1@gmail\.com/);
+});
+test('credential details render beneath the title', () => {
+  const html = renderToStaticMarkup(createElement(CredentialSection, { title: 'Education', entries: [{ title: 'Fixture degree', issuer: 'Fixture school', status: 'Graduated', details: 'Fixture focus area.' }] }));
+  assert.match(html, /Fixture focus area/);
+  assert.match(html, /Graduated/);
 });
 test('demo selection rejects unknown views and search has a deterministic empty state', () => {
   assert.equal(isDemoView('https://outside.example'), false);
