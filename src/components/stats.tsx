@@ -1,8 +1,8 @@
 import { StatTicker } from './stat-ticker';
 
 const STATS = [
-  { value: 2.9, decimals: 1, suffix: 'M', label: 'AI-written messages delivered', source: 'NovaChat · Mass Messages V1' },
-  { value: 265, label: 'merged pull requests in 8 weeks', source: 'NovaChat AI' },
+  { value: 6.3, decimals: 1, suffix: '×', label: 'higher paid-message conversion', source: 'NovaChat · Human Review vs AI-only' },
+  { value: 2.9, decimals: 1, suffix: 'M', label: 'AI-written messages delivered', source: 'NovaChat · Mass Messages' },
   { value: 98.2, decimals: 1, suffix: '%', label: 'recall on chest X-rays', source: 'PneumoNet · ResNet50' },
   { value: 4.0, decimals: 1, label: 'GPA, MS Computer Science', source: 'University of North Texas' },
 ] as const;

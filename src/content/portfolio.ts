@@ -8,8 +8,10 @@ export const profile = {
   experience: [
     { organization: 'NovaChat AI', title: 'AI Full Stack Engineer', period: 'Oct 2026 – Present', location: 'Remote', highlights: [
       'Shipped 265 merged pull requests in eight weeks across a Python backend and a TypeScript/Next.js dashboard for an AI chat platform serving 700+ Fanvue creators.',
-      'Built Mass Messages V1 end to end: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages across 4,400+ automated runs and growing from 3 to about 1,460 runs a week in five weeks.',
-      'Built the Human Review console where reviewers supervise AI conversations, with AI-drafted replies, translation and named reviewer accounts, covering 44 creator accounts.',
+      'Built the Human Review console, where reviewers step into AI conversations with AI-drafted replies, translation, saved scripts and timed per-fan AI pauses. Paid messages sent from review convert at 42%, against 6.6% for AI-only offers over the same weeks, at about twice the average price and 12× the revenue per message, across 40+ creator accounts.',
+      'Built Mass Messages end to end: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages across 4,400+ automated runs and growing from 3 to about 1,460 runs a week in five weeks.',
+      'Built Account Analytics on bounded Postgres functions: an hourly earnings sync that keeps a 214K-row sales ledger current with a proven "data through" time for 270+ creator accounts, and a read-only reconcile check that proves the cards, chart and lists agree.',
+      'Rebuilt the Fans page around a new Fanvue fan sync (35K+ subscribers and 95K+ followers across 350+ creator accounts), with the per-fan AI on/off switch working for every fan type; 1,500+ fans now have their own AI setting.',
       'Hardened Telegram alert delivery to a failure rate of about 0.7% across 20.7K creator alerts.',
     ] },
     { organization: 'University of North Texas', title: 'Research Assistant – Machine Learning', period: 'Jan 2025 – May 2026', location: 'Denton, TX', highlights: [

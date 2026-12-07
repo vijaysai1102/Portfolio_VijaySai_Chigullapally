@@ -325,7 +325,7 @@ test('job match reports keep only evidenced claims and known sources', () => {
   const raw = '```json\n' + JSON.stringify({
     summary: 'Strong overlap on LLM product work.',
     requirements: [
-      { requirement: 'Ships LLM features end to end', status: 'strong', evidence: 'Built Mass Messages V1 at NovaChat.', sources: ['profile', 'invented'] },
+      { requirement: 'Ships LLM features end to end', status: 'strong', evidence: 'Built Mass Messages at NovaChat.', sources: ['profile', 'invented'] },
       { requirement: 'Kubernetes in production', status: 'strong', evidence: 'Claimed without a source.', sources: ['made-up'] },
       { requirement: 'PyTorch', status: 'partial', evidence: 'Research assistant work.', sources: ['profile'] },
       { requirement: 'Go', status: 'gap', evidence: 'Not shown on this site.', sources: [] },
