@@ -1,4 +1,4 @@
-﻿# Launch status
+# Launch status
 
 Production, including the live AI guide, is available at https://vijayportfolio-eight.vercel.app. The interrupted release was completed on 2026-11-15 from reviewed source 46ac373eaff287586bdddc2dbc4928e9d27a8b2a. This supersedes historical offline-AI, unavailable-browser and unconnected-deployment entries in ticket-records.md.
 
@@ -11,6 +11,21 @@ Production, including the live AI guide, is available at https://vijayportfolio-
 - Fresh Windows Node 22.23.2 lint, types, all 26 application tests, build, production HTTP smoke and guidance consistency passed at the release source. HTTP smoke required execution outside the restricted network sandbox after Next reported ready but loopback requests timed out inside it. Application CI passed on Windows/macOS/Linux; guidance CI passed on Windows/Linux. The earlier 18 guidance regressions and actual next dev guidance-hash check remain recorded evidence; synchronization code did not change in this release.
 - Live quality review passed 32/32 cases after fixes and targeted reruns, with 11 independent critical repeats. Real Redis concurrency/expiry/rollover/failure checks passed. Protected cloud preview exercised generation, sources, sample/project navigation, stop/retry/reset and session exhaustion. A separate deployed disable-switch drill returned offline/503 while its homepage remained available; production traffic was not interrupted.
 - Public production health returns available=true. An actual browser question generated source-supported fictional Skills content, linked to the Megatron case, and suggested /projects/megatron#demo-skills. Selecting it opened that route, selected Skills and closed the guide. Inspected the answer at 880px desktop and 390x844 mobile emulation; no horizontal overflow or captured console errors. Escape restored launcher focus. The UI reported five remaining questions after one request, consistent with the six-question session cap. Private credentials matched no client/static output.
+
+## Role lens, live demos and accessibility pass — 2026-12-06
+
+What changed:
+- **Role lens:** a `Hiring for` control (ML / AI / Full stack, deep-linkable as `?lens=`) outlines matching projects and desaturates the rest. Grayscale is used instead of opacity so quieted cards keep their contrast.
+- **Try it live:** the PneumoNet Hugging Face Space loads in a sandboxed iframe on request, next to links to the live Megatron, Living Campus and Silver Predictor deployments.
+- **Fit check:** summaries no longer give an overall verdict.
+- **CSS:** unused legacy CSS was pruned (149 selectors, 30 KB to 16 KB).
+- **Content corrections:** Silver Predictor now uses its published backtest figures (71% interval coverage, MAE slightly behind naive), and Living Campus no longer claims Llama 3.1.
+
+Verification:
+- **Local checks:** 42 tests, lint, types, build and smoke passed.
+- **Accessibility:** axe-core 4.14.0 (WCAG 2.1 A/AA) found 0 violations on home, home with a lens, the guide and fit-check dialogs, two case pages and the 404, in light and dark. The first run found lens-dimming, Sources-label and gap-badge contrast failures, and all were fixed. Each state leaves one manual contrast-review item.
+- **Browser:** the PneumoNet Space loaded and showed its upload interface in Chromium. 390px emulation showed no overflow.
+- **Outside this repository:** Silver Predictor's Groq model is retired, so it runs in quant-only mode. This was reported to Vijay and not fixed here.
 
 ## Job-description match — 2026-12-06
 

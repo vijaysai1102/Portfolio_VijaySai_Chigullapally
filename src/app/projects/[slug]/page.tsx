@@ -65,7 +65,7 @@ function CaseBody({ project }: { project: Project }) {
         <p className="m-0 mt-4 text-[17px] leading-[1.75] text-muted">{section.body}</p>
       </section>)}
       <aside className="mt-6 rounded-2xl border border-border bg-surface-2 p-6">
-        <h2 className="m-0 font-mono text-[11.5px] font-medium uppercase tracking-[0.1em] text-faint">Sources</h2>
+        <h2 className="m-0 font-mono text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted">Sources</h2>
         <p className="m-0 mt-3 text-[14.5px] leading-relaxed text-muted">The figures here come from the project’s own repository, reports and release history. Everything is public, so you can check it.</p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
           <a className="text-accent-text no-underline hover:underline" href={project.source}>Repository ↗</a>

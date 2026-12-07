@@ -15,7 +15,7 @@ const STATUS_LABEL: Record<MatchStatus, string> = { strong: 'Evidenced', partial
 const STATUS_STYLE: Record<MatchStatus, string> = {
   strong: 'border-accent-text/40 bg-accent-soft text-accent-text',
   partial: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  gap: 'border-border-strong bg-bg-2 text-faint',
+  gap: 'border-border-strong bg-bg-2 text-muted',
 };
 
 function LoadingSteps() {
