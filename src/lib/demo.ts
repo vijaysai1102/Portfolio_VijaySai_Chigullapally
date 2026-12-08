@@ -1,7 +1,8 @@
 // Fictional sample data for the Megatron explorer. The layout mirrors the real desktop app; no row comes
 // from a real machine, so the names, counts and usage here must never be read as Vijay's own records.
-export const demoViews = ['skills', 'plugins', 'usage'] as const;
+export const demoViews = ['skills', 'plugins', 'mcp', 'usage'] as const;
 export type DemoView = typeof demoViews[number];
+export const DEMO_VIEW_LABELS: Record<DemoView, string> = { skills: 'Skills', plugins: 'Plugins', mcp: 'MCP servers', usage: 'Usage' };
 export const DEFAULT_DEMO_VIEW: DemoView = 'skills';
 // The explorer used to open on an "overview" view; old links and guide answers keep landing on Skills.
 const LEGACY_VIEW_ALIASES: Record<string, DemoView> = { overview: 'skills' };
@@ -72,6 +73,37 @@ export function pluginsInSection(section: PluginSection): SamplePlugin[] {
   return samplePlugins.filter(plugin => section === 'all' || (section === 'User' ? plugin.scope === 'User' : plugin.scope !== 'User'));
 }
 
+export type McpSource = 'User' | 'Project' | 'Plugin' | 'claude.ai' | 'Observed';
+// Connection states use the wording of the app's live check (`claude mcp list`), as shown in its MCP table.
+export type McpConnection = 'Connected' | 'Needs sign-in' | 'Failed' | 'Tools failed' | 'Pending approval' | 'Disabled' | 'Not configured';
+export type SampleMcpServer = { name: string; source: McpSource; transport: 'stdio' | 'http' | 'sse' | '–'; calls: number; connection: McpConnection; status: 'OK' | 'Shadowed' };
+
+export const sampleMcpServers: readonly SampleMcpServer[] = [
+  { name: 'browser-control', source: 'Observed', transport: '–', calls: 1240, connection: 'Connected', status: 'OK' },
+  { name: 'claude.ai Calendar', source: 'claude.ai', transport: '–', calls: 12, connection: 'Needs sign-in', status: 'OK' },
+  { name: 'claude.ai Docs', source: 'claude.ai', transport: '–', calls: 36, connection: 'Connected', status: 'OK' },
+  { name: 'claude.ai Drive', source: 'claude.ai', transport: '–', calls: 4, connection: 'Pending approval', status: 'OK' },
+  { name: 'claude.ai Tracker', source: 'claude.ai', transport: '–', calls: 0, connection: 'Not configured', status: 'OK' },
+  { name: 'docs-search', source: 'User', transport: 'http', calls: 318, connection: 'Connected', status: 'OK' },
+  { name: 'filesystem', source: 'User', transport: 'stdio', calls: 87, connection: 'Tools failed', status: 'OK' },
+  { name: 'postgres', source: 'Project', transport: 'stdio', calls: 142, connection: 'Failed', status: 'OK' },
+  { name: 'docs-search', source: 'Project', transport: 'sse', calls: 0, connection: 'Disabled', status: 'Shadowed' },
+  { name: 'plugin:ui-toolkit:preview', source: 'Plugin', transport: 'stdio', calls: 0, connection: 'Needs sign-in', status: 'OK' },
+];
+
+export const MCP_SECTIONS = [
+  { id: 'all', label: 'All servers' },
+  { id: 'User', label: 'User' },
+  { id: 'Project', label: 'Projects' },
+  { id: 'Plugin', label: 'Plugins' },
+  { id: 'claude.ai', label: 'claude.ai' },
+  { id: 'Observed', label: 'Observed' },
+] as const;
+export type McpSection = typeof MCP_SECTIONS[number]['id'];
+export function mcpServersInSection(section: McpSection): SampleMcpServer[] {
+  return sampleMcpServers.filter(server => section === 'all' || server.source === section);
+}
+
 /** Sums the estimated tokens that valid skills keep resident in every session. */
 export function residentSkillTokens(skills: readonly SampleSkill[] = sampleSkills): number {
   return skills.reduce((total, skill) => total + (skill.status === 'Valid' ? skill.tokens : 0), 0);
@@ -80,7 +112,8 @@ export function residentSkillTokens(skills: readonly SampleSkill[] = sampleSkill
 export const usageRanges = ['24h', '7d', '30d'] as const;
 export type UsageRange = typeof usageRanges[number];
 export const USAGE_RANGE_LABELS: Record<UsageRange, string> = { '24h': '24 hours', '7d': '7 days', '30d': '30 days' };
-export const USAGE_SECTIONS = ['Activity', 'History', 'Tokens', 'Cost', 'Models', 'Skills'] as const;
+// The app's eight usage panels, in its order; only Activity is built in the sample.
+export const USAGE_SECTIONS = ['Activity', 'History', 'Tokens', 'Cost', 'Models', 'Skills', 'MCP servers', 'Resident tax'] as const;
 
 // Prompts per day for the last 30 days (oldest first) and per hour for the last day. Zeros are quiet days.
 const PROMPTS_BY_DAY = [0, 22, 14, 38, 45, 9, 0, 0, 18, 7, 26, 31, 0, 0, 52, 4, 0, 28, 17, 0, 0, 6, 12, 41, 19, 24, 0, 0, 35, 11] as const;
@@ -135,5 +168,6 @@ function heatLevel(day: number, hour: number): number {
 export const demoGuideSummary: Record<DemoView, string> = {
   skills: `Skills view: a table of fictional skills with status, source, description, estimated tokens and uses, filterable by Global, Projects and Plugin. Sample skills: ${sampleSkills.map(skill => skill.name).join(', ')}.`,
   plugins: `Plugins view: a table of fictional Claude Code plugins with repository, version, scope, skill count and enabled status. Sample plugins: ${[...new Set(samplePlugins.map(plugin => plugin.name))].join(', ')}.`,
-  usage: 'Usage view: a fictional Activity panel with active days, sessions and prompts for 24 hours, 7 days or 30 days, a prompts-by-day bar chart and a time-of-day heatmap. History, Tokens, Cost and Models exist in the real app but are not part of the sample.',
+  mcp: `MCP servers view: a table of fictional MCP servers with source (User, Project, Plugin, claude.ai or Observed from tool calls), transport, calls, connection state and status. Sample servers: ${[...new Set(sampleMcpServers.map(server => server.name))].join(', ')}. Checking connections and adding servers are real app actions that the sample does not perform.`,
+  usage: 'Usage view: a fictional Activity panel with active days, sessions and prompts for 24 hours, 7 days or 30 days, a prompts-by-day bar chart and a time-of-day heatmap. History, Tokens, Cost, Models, Skills, MCP servers and Resident tax exist in the real app but are not part of the sample.',
 };

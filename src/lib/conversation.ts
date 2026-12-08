@@ -4,7 +4,7 @@ function topic(text: string, context?: string): string | undefined {
   const candidates: [string, RegExp][] = [
     ['living-campus', /\b(living[- ]campus|campus|npcs?)\b/i],
     // "skills" alone usually means Vijay's skills; only Megatron, its plugins or its sample explorer views set this topic.
-    ['megatron', /\b(megatron|plugins?|claude code)\b|\bsample\b.*\b(skills|usage|overview)\b|\b(skills|plugins|usage|overview) view\b/i],
+    ['megatron', /\b(megatron|plugins?|claude code)\b|\bsample\b.*\b(skills|mcp|usage|overview)\b|\b(skills|plugins|mcp|usage|overview) view\b/i],
     ['weatherscope', /\b(weatherscope|weather|forecasting|precipitation)\b/i],
     ['f1-rag', /\b(f1|formula|regulations?)\b/i],
     ['pingback', /\b(pingback|notifications?)\b/i],

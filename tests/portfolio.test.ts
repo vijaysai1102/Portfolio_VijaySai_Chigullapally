@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseProject } from '../src/content/model';
 import { additionalWork, homeHighlights, profile, projects } from '../src/content/portfolio';
-import { activityHeatmap, demoViewFromHash, filterDemo, HEAT_LEVELS, isDemoView, pluginsInSection, residentSkillTokens, skillsInSection, usageSummary } from '../src/lib/demo';
+import { activityHeatmap, demoViewFromHash, filterDemo, HEAT_LEVELS, isDemoView, mcpServersInSection, pluginsInSection, residentSkillTokens, skillsInSection, usageSummary } from '../src/lib/demo';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ExperienceSection } from '../src/components/experience';
@@ -65,6 +65,7 @@ test('explicit navigation requests select the requested registered destination',
   assert.deepEqual(actionsFromAnswer('[action:highlight-megatron]', 'Show Megatron sample Skills view.').map(action => action.id), ['demo-skills']);
   assert.deepEqual(actionsFromAnswer('[action:work]', 'Open the WeatherScope case study.').map(action => action.id), ['weatherscope']);
   assert.deepEqual(actionsFromAnswer('[action:work]', 'Show Usage', 'megatron').map(action => action.id), ['demo-usage']);
+  assert.deepEqual(actionsFromAnswer('[action:work]', 'Show the sample MCP servers.').map(action => [action.id, action.label]), [['demo-mcp', 'Explore sample MCP servers']]);
   assert.deepEqual(actionsFromAnswer('[action:megatron]', 'Do not open Megatron.').map(action => action.id), []);
   assert.ok(actionsFromAnswer('[action:work]', 'Show sample Overview, Skills and Usage.').length <= 2);
   assert.deepEqual(actionsFromAnswer('[action:work] [action:unknown]', 'What is a local index?').map(action => action.id), ['work']);
@@ -72,6 +73,7 @@ test('explicit navigation requests select the requested registered destination',
 test('demo navigation accepts only documented fragment states', () => {
   assert.equal(demoViewFromHash('#demo-skills'), 'skills');
   assert.equal(demoViewFromHash('#demo-plugins'), 'plugins');
+  assert.equal(demoViewFromHash('#demo-mcp'), 'mcp');
   assert.equal(demoViewFromHash('#demo-usage'), 'usage');
   // The retired Overview view stays reachable from old links and guide answers.
   assert.equal(demoViewFromHash('#demo-overview'), 'skills');
@@ -362,6 +364,9 @@ test('sample explorer sections partition the fictional skills and plugins', () =
   assert.equal(skillCount, skillsInSection('all').length);
   assert.ok(pluginsInSection('Project').every(plugin => plugin.scope !== 'User'));
   assert.equal(pluginsInSection('User').length + pluginsInSection('Project').length, pluginsInSection('all').length);
+  const mcpCount = (['User', 'Project', 'Plugin', 'claude.ai', 'Observed'] as const).reduce((total, section) => total + mcpServersInSection(section).length, 0);
+  assert.equal(mcpCount, mcpServersInSection('all').length);
+  assert.ok(mcpServersInSection('Observed').every(server => server.source === 'Observed'));
   assert.equal(residentSkillTokens([
     { name: 'a', status: 'Valid', sourceKind: 'global', source: 'global', description: '', tokens: 10, uses: 0 },
     { name: 'b', status: 'Invalid', sourceKind: 'global', source: 'global', description: '', tokens: 99, uses: 0 },

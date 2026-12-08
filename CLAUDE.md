@@ -81,7 +81,7 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `db0c7b0b3796ad49ff29e7cf8e69e81599964eb8c14d1c55e6606a4fd7c5db57`.
+Content fingerprint (SHA-256, text line endings normalized): `30f1315de754b42e5e6c3cdc10c2e0603eb0c008400a6f52b5b7a76271690a09`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`

@@ -22,4 +22,15 @@ The card-list illustration did not resemble the product, so visitors got the wro
 
 Verification, 2026-12-08 on the dev server: Chrome at 1536 CSS px covered the alias fragment, all three views, section filter, empty search and Clear search, Reset, range tabs, dark theme, the Expand dialog (focus on Close, Escape, focus returned to Expand) and a clean console. The site's `X-Frame-Options: DENY` blocks iframe checks, so Orca Chromium covered 320, 390 and 768 px: no page-level horizontal overflow; tables and the heatmap scroll inside their panel. Physical-device touch and screen-reader passes were not repeated.
 
+## MCP servers view, 2026-12-08
+
+The first replica followed captures from before Megatron shipped MCP management (documented in its v0.6.1 README and `docs/mcp-servers.md`). Vijay asked for it, so the explorer now has a fourth view, `mcp`, in the app's rail order Skills, Plugins, MCP, Usage. It is checked against the app's `.visual-verify-baselines/mcp-inventory-checked--default.png`.
+
+- The sidebar filters by the app's sources: All servers, User, Projects, Plugins, claude.ai and Observed (servers known only from tool calls). The table shows Name, Source, Transport, Calls, Connection and Status. Connection chips use the app's wording (Connected, Needs sign-in, Failed, Tools failed, Pending approval, Disabled, Not configured); one row is Shadowed, the app's mark for a same-named server that a higher-precedence scope overrides.
+- Check connections and Add server are visible but perform nothing; clicking either shows a "Sample only" notice explaining that the desktop app does this through Claude Code's own CLI. On phones the two buttons share a row without icons.
+- The Usage sidebar now lists the app's eight panels, adding MCP servers and Resident tax; Activity is still the only one built.
+- Guide actions label views by name ("Explore sample MCP servers"), and "mcp" joins the sample-view routing patterns.
+
+Verification on the dev server through Orca Chromium: 1280, 390 and 320 CSS px with no page-level horizontal overflow, the claude.ai filter, the action notice, empty search, Usage's eight entries and no console errors. In one run, pointer clicks were ignored after a phone-emulated tab was resized to desktop without a reload. After a reload the same clicks worked, so this was the test setup, not the site.
+
 Production browser follow-up, 2026-11-15: direct Skills fragment, empty search, clear-on-view-change, usage selection and Overview reset all worked. Inspected desktop/narrow expanded states, checked native keyboard containment, Escape and focus return to Expand. Pointer project navigation also worked. No horizontal overflow across the reviewed 320/390/768/1440 layouts; axe found no modal violations. This verifies the chosen local explorer, not a remote host bridge, physical-device touch or live model-guided actions. The unavailable-browser statement above is the historical implementation record.

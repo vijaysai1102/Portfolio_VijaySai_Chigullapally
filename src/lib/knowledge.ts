@@ -12,7 +12,7 @@ const EMPLOYMENT_QUERY = /\b(experience|employ\w*|salary|hired|work history|care
 const EDUCATION_QUERY = /\b(education|degrees?|university|college|gpa|master[’']?s?|graduat\w*)\b|\b(where|what|which)\b.*\b(vijay|he|his)\b.*\b(study|studied|attend\w*)\b/i;
 /** Skills, tools and background questions are about Vijay; "skills" alone must not route to Megatron's Claude Code skills. */
 const PROFILE_QUERY = /\b(name|github|linkedin|contact|email|resume|certifications?|role|background|bio|skills?|tech(?:nical|nologies|nology)?|stack|languages?|frameworks?|tools?|know|knows|proficien\w*|familiar|expertise|strengths?|research|location|based|remote|relocat\w*)\b/i;
-const SAMPLE_EXPLORER_QUERY = /\bsample\b.*\b(skills|plugins|usage|overview)\b|\b(skills|plugins|usage|overview) view\b/i;
+const SAMPLE_EXPLORER_QUERY = /\bsample\b.*\b(skills|plugins|mcp|usage|overview)\b|\b(skills|plugins|mcp|usage|overview) view\b/i;
 const PERSON_QUERY = /\b(vijay|he|his|him)\b/i;
 const aliases: Record<string, string[]> = {
   megatron: ['megatron', 'plugin', 'plugins', 'usage', 'desktop', 'claude'],
@@ -34,7 +34,7 @@ export const knowledge: Evidence[] = [...projects, ...additionalWork].map(projec
     ...(project.role ? [project.role] : []),
     ...(project.metric ? [`Headline figure: ${project.metric.value} ${project.metric.label}.`] : []),
     `Technologies: ${project.stack.join(', ')}.`, `Source code: ${project.source}`, ...(project.website ? [`Live link: ${project.website}`] : []), ...project.sections.map(section => `${section.heading}: ${section.body}`),
-    ...(project.id === 'megatron' ? [`Portfolio sample explorer: This website includes an independent fictional Megatron illustration. It recreates the desktop app's layout with Skills, Plugins and Usage views, but every row and number is fictional and it accesses no local files or real usage records. ${Object.values(demoGuideSummary).join(' ')}`] : []),
+    ...(project.id === 'megatron' ? [`Portfolio sample explorer: This website includes an independent fictional Megatron illustration. It recreates the desktop app's layout with Skills, Plugins, MCP servers and Usage views, but every row and number is fictional and it accesses no local files or real usage records. ${Object.values(demoGuideSummary).join(' ')}`] : []),
   ].join('\n'),
   reviewedAt: project.id === 'living-campus' ? LIVING_CAMPUS_REVIEWED_AT : REVIEWED_AT,
 })).concat([{

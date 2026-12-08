@@ -21,6 +21,16 @@ export const AlertCircleIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...pro
 export const HelpCircleIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 16.5h.01" /></Icon>;
 export const PowerIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><path d="M12 3v8" /><path d="M7 6.5a7 7 0 1 0 10 0" /></Icon>;
 
+export const PlugIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0Z" /><path d="M12 17v4" /></Icon>;
+export const CloudIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9Z" /></Icon>;
+export const RadarIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="M12 12l5-5" /></Icon>;
+export const KeyIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M17 6l3 3" /></Icon>;
+export const XCircleIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6M15 9l-6 6" /></Icon>;
+export const AlertTriangleIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><path d="M12 4 2.5 20h19Z" /><path d="M12 10v4M12 17h.01" /></Icon>;
+export const ClockIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>;
+export const RefreshIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4" /></Icon>;
+export const PlusIcon = (props: SVGProps<SVGSVGElement>) => <Icon {...props}><path d="M12 5v14M5 12h14" /></Icon>;
+
 /** The Megatron mark: a lime tile holding an open ring. */
 export function MegatronMark() {
   return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" className="fill-accent" /><path d="M16.5 8.2A6 6 0 1 0 17.6 14" fill="none" strokeWidth={3} strokeLinecap="round" className="stroke-accent-ink" /></svg>;

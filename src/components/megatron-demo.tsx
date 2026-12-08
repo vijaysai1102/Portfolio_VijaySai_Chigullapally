@@ -1,13 +1,13 @@
 'use client';
 import { useId, useRef, useState, type ReactNode } from 'react';
 import {
-  activityHeatmap, DEFAULT_DEMO_VIEW, demoFragmentNames, filterDemo, PLUGIN_SECTIONS, pluginsInSection, residentSkillTokens,
+  activityHeatmap, DEFAULT_DEMO_VIEW, demoFragmentNames, filterDemo, MCP_SECTIONS, mcpServersInSection, PLUGIN_SECTIONS, pluginsInSection, residentSkillTokens,
   SKILL_SECTIONS, skillsInSection, USAGE_RANGE_LABELS, usageRanges, USAGE_SECTIONS, usageSummary, WEEKDAYS,
-  type DemoView, type PluginSection, type SamplePlugin, type SampleSkill, type SkillSection, type UsageRange,
+  type DemoView, type McpSection, type PluginSection, type SampleMcpServer, type SamplePlugin, type SampleSkill, type SkillSection, type UsageRange,
 } from '@/lib/demo';
 import {
-  ActivityIcon, AlertCircleIcon, CheckCircleIcon, FolderIcon, GlobeIcon, HelpCircleIcon, ListIcon, MegatronMark, PluginsIcon,
-  PowerIcon, SearchIcon, SettingsIcon, SkillsIcon, SparkIcon, UsageIcon, UserIcon,
+  ActivityIcon, AlertCircleIcon, AlertTriangleIcon, CheckCircleIcon, ClockIcon, CloudIcon, FolderIcon, GlobeIcon, HelpCircleIcon, KeyIcon, ListIcon,
+  MegatronMark, PlugIcon, PluginsIcon, PlusIcon, PowerIcon, RadarIcon, RefreshIcon, SearchIcon, SettingsIcon, SkillsIcon, SparkIcon, UsageIcon, UserIcon, XCircleIcon,
 } from './megatron-demo-icons';
 import { Eyebrow } from './primitives';
 import { setDemoView, useDemoView } from './use-demo-view';
@@ -18,21 +18,22 @@ const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus
 const RAIL_ITEMS: { view: DemoView; label: string; Icon: typeof SkillsIcon }[] = [
   { view: 'skills', label: 'Skills', Icon: SkillsIcon },
   { view: 'plugins', label: 'Plugins', Icon: PluginsIcon },
+  { view: 'mcp', label: 'MCP', Icon: PlugIcon },
   { view: 'usage', label: 'Usage', Icon: UsageIcon },
 ];
 // Heat cells darken with activity using the foreground token, so both themes keep the app's grayscale look.
 const HEAT_CELL_CLASSES = ['bg-surface', 'bg-fg/15', 'bg-fg/35', 'bg-fg/65', 'bg-fg/90'];
 const numberFormat = new Intl.NumberFormat('en-US');
 
-type Filters = { view: DemoView; query: string; skillSection: SkillSection; pluginSection: PluginSection };
-const filtersFor = (view: DemoView): Filters => ({ view, query: '', skillSection: 'all', pluginSection: 'all' });
+type Filters = { view: DemoView; query: string; skillSection: SkillSection; pluginSection: PluginSection; mcpSection: McpSection };
+const filtersFor = (view: DemoView): Filters => ({ view, query: '', skillSection: 'all', pluginSection: 'all', mcpSection: 'all' });
 
 type SurfaceProps = { view: DemoView; filters: Filters; range: UsageRange; onView: (view: DemoView) => void; onFilters: (patch: Partial<Filters>) => void; onRange: (range: UsageRange) => void };
 
 function Rail({ view, onView }: Pick<SurfaceProps, 'view' | 'onView'>) {
   return <nav aria-label="Sample explorer views" className="flex gap-1 border-b border-border p-2 md:flex-col md:items-center md:border-b-0 md:border-r md:py-3">
     {RAIL_ITEMS.map(({ view: item, label, Icon }) => <button key={item} type="button" aria-pressed={item === view} title={label} onClick={() => onView(item)}
-      className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-[13px] text-muted transition-colors hover:bg-surface-2 hover:text-fg aria-pressed:bg-surface-2 aria-pressed:text-fg motion-reduce:transition-none md:size-10 md:min-h-0 md:flex-none md:px-0 ${FOCUS_RING}`}>
+      className={`flex min-h-12 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[11px] text-muted transition-colors hover:bg-surface-2 hover:text-fg aria-pressed:bg-surface-2 aria-pressed:text-fg motion-reduce:transition-none md:size-10 md:min-h-0 md:flex-none md:flex-row md:px-0 ${FOCUS_RING}`}>
       <Icon width={18} height={18} /><span className="md:sr-only">{label}</span>
     </button>)}
     <span className="mt-auto hidden size-10 items-center justify-center text-faint md:flex" title="Settings are not part of the sample"><SettingsIcon width={18} height={18} /></span>
@@ -49,18 +50,22 @@ function SidebarButton({ active, onClick, icon, label, count }: { active: boolea
 
 const SKILL_SECTION_ICONS: Record<SkillSection, ReactNode> = { all: <ListIcon />, global: <GlobeIcon />, project: <FolderIcon />, plugin: <PluginsIcon /> };
 const PLUGIN_SECTION_ICONS: Record<PluginSection, ReactNode> = { all: <ListIcon />, User: <UserIcon />, Project: <FolderIcon /> };
+const MCP_SECTION_ICONS: Record<McpSection, ReactNode> = { all: <ListIcon />, User: <UserIcon />, Project: <FolderIcon />, Plugin: <PluginsIcon />, 'claude.ai': <CloudIcon />, Observed: <RadarIcon /> };
+const SECTION_GROUP_LABELS: Record<DemoView, string> = { skills: 'Skill sources', plugins: 'Plugin sources', mcp: 'MCP server sources', usage: 'Usage sections' };
 
 function Sidebar({ view, filters, onFilters }: Pick<SurfaceProps, 'view' | 'filters' | 'onFilters'>) {
   const sections = view === 'skills'
     ? SKILL_SECTIONS.map(section => <SidebarButton key={section.id} active={filters.skillSection === section.id} onClick={() => onFilters({ skillSection: section.id })} icon={SKILL_SECTION_ICONS[section.id]} label={section.label} count={section.id === 'all' ? undefined : skillsInSection(section.id).length} />)
     : view === 'plugins'
       ? PLUGIN_SECTIONS.map(section => <SidebarButton key={section.id} active={filters.pluginSection === section.id} onClick={() => onFilters({ pluginSection: section.id })} icon={PLUGIN_SECTION_ICONS[section.id]} label={section.label} count={section.id === 'all' ? undefined : pluginsInSection(section.id).length} />)
-      : USAGE_SECTIONS.map((label, index) => index === 0
+      : view === 'mcp'
+        ? MCP_SECTIONS.map(section => <SidebarButton key={section.id} active={filters.mcpSection === section.id} onClick={() => onFilters({ mcpSection: section.id })} icon={MCP_SECTION_ICONS[section.id]} label={section.label} count={mcpServersInSection(section.id).length} />)
+        : USAGE_SECTIONS.map((label, index) => index === 0
         ? <span key={label} className="flex min-h-10 shrink-0 items-center gap-2.5 rounded-lg bg-accent px-3 text-[14px] text-accent-ink md:w-full"><ActivityIcon />{label}</span>
         : <span key={label} aria-disabled="true" title="Not part of the sample" className="flex min-h-10 shrink-0 items-center gap-2.5 px-3 text-[14px] text-faint md:w-full">{label}</span>);
   return <div className="flex min-w-0 flex-col border-b border-border md:border-b-0">
     <p className="m-0 hidden items-center gap-2 px-4 pb-3 pt-5 text-[15px] font-semibold text-fg md:flex"><MegatronMark />Megatron</p>
-    <div role="group" aria-label={view === 'usage' ? 'Usage sections' : `${view === 'skills' ? 'Skill' : 'Plugin'} sources`} className="flex gap-1 overflow-x-auto p-2 md:flex-col md:overflow-visible md:px-2.5 md:py-0">{sections}</div>
+    <div role="group" aria-label={SECTION_GROUP_LABELS[view]} className="flex gap-1 overflow-x-auto p-2 md:flex-col md:overflow-visible md:px-2.5 md:py-0">{sections}</div>
     {view === 'usage' && <p className="m-0 hidden px-4 pt-3 text-[11px] leading-snug text-faint md:block">Activity is the only usage section in this sample.</p>}
     <p className="m-0 mt-auto hidden items-center gap-2 border-t border-border px-4 py-3 font-mono text-[11px] text-muted md:flex"><span className="size-1.5 rounded-full bg-green-500" aria-hidden="true" />{numberFormat.format(residentSkillTokens())} EST. tokens</p>
   </div>;
@@ -80,8 +85,12 @@ function SearchBox({ label, placeholder, query, onQuery }: { label: string; plac
   </div>;
 }
 
-function Chip({ icon, children, tone = 'default' }: { icon: ReactNode; children: ReactNode; tone?: 'default' | 'good' | 'bad' }) {
-  const iconTone = tone === 'good' ? 'text-green-600 dark:text-green-400' : tone === 'bad' ? 'text-red-600 dark:text-red-400' : 'text-muted';
+type ChipTone = 'default' | 'good' | 'warn' | 'bad';
+const CHIP_ICON_TONES: Record<ChipTone, string> = {
+  default: 'text-muted', good: 'text-green-600 dark:text-green-400', warn: 'text-amber-600 dark:text-amber-400', bad: 'text-red-600 dark:text-red-400',
+};
+function Chip({ icon, children, tone = 'default' }: { icon: ReactNode; children: ReactNode; tone?: ChipTone }) {
+  const iconTone = CHIP_ICON_TONES[tone];
   return <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-2.5 py-1 text-[12px] font-medium text-fg"><span className={`flex ${iconTone}`}>{icon}</span>{children}</span>;
 }
 
@@ -155,6 +164,59 @@ function PluginsPanel({ filters, onFilters }: { filters: Filters; onFilters: Sur
           <td className={`${TD} text-right font-mono text-muted`}>{plugin.skills}</td>
           <td className={TD}>{pluginStatusChip(plugin.status)}</td>
         </tr>) : <EmptyRow columns={6} label="plugins" query={filters.query} onClear={() => onFilters({ query: '' })} />}</tbody>
+      </table>
+    </div>
+  </>;
+}
+
+const CHIP_ICON_SIZE = { width: 13, height: 13 };
+const MCP_CONNECTION_CHIPS: Record<SampleMcpServer['connection'], { tone: ChipTone; icon: ReactNode }> = {
+  'Connected': { tone: 'good', icon: <CheckCircleIcon {...CHIP_ICON_SIZE} /> },
+  'Needs sign-in': { tone: 'warn', icon: <KeyIcon {...CHIP_ICON_SIZE} /> },
+  'Failed': { tone: 'bad', icon: <XCircleIcon {...CHIP_ICON_SIZE} /> },
+  'Tools failed': { tone: 'warn', icon: <AlertTriangleIcon {...CHIP_ICON_SIZE} /> },
+  'Pending approval': { tone: 'default', icon: <ClockIcon {...CHIP_ICON_SIZE} /> },
+  'Disabled': { tone: 'default', icon: <PowerIcon {...CHIP_ICON_SIZE} /> },
+  'Not configured': { tone: 'default', icon: <HelpCircleIcon {...CHIP_ICON_SIZE} /> },
+};
+const MCP_ACTION_NOTICES = {
+  check: 'Sample only: the desktop app checks connections by running Claude Code’s own “claude mcp list” after you confirm.',
+  add: 'Sample only: the desktop app adds servers through Claude Code’s own CLI, never by editing config files.',
+} as const;
+// On phones the two actions share one row, so they drop their icons and split the width.
+const HEADER_BUTTON = `inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-2 text-[12px] sm:min-h-10 sm:flex-none sm:px-3 sm:text-[13px] ${FOCUS_RING}`;
+const HEADER_ICON_CLASS = 'hidden sm:block';
+
+function McpPanel({ filters, onFilters }: { filters: Filters; onFilters: SurfaceProps['onFilters'] }) {
+  const [notice, setNotice] = useState<keyof typeof MCP_ACTION_NOTICES>();
+  const sectionServers = mcpServersInSection(filters.mcpSection);
+  const rows = filterDemo(sectionServers, filters.query);
+  const sectionLabel = filters.mcpSection === 'all' ? 'All MCP servers' : MCP_SECTIONS.find(section => section.id === filters.mcpSection)?.label;
+  return <>
+    <PanelHeader>
+      <h3 className="m-0 text-[15px] font-semibold text-fg">{sectionLabel} <span className="font-normal text-muted">· {sectionServers.length}</span></h3>
+      <span className="hidden text-[12px] text-muted xl:inline">Calls over 30 sample days</span>
+      <span className="flex w-full gap-2 sm:ml-auto sm:w-auto">
+        <button type="button" onClick={() => setNotice('check')} className={`${HEADER_BUTTON} border border-border text-fg hover:bg-surface-2`}><RefreshIcon className={HEADER_ICON_CLASS} />Check connections</button>
+        <button type="button" onClick={() => setNotice('add')} className={`${HEADER_BUTTON} bg-accent font-medium text-accent-ink hover:brightness-95`}><PlusIcon className={HEADER_ICON_CLASS} />Add server</button>
+      </span>
+      <SearchBox label="Search sample MCP servers" placeholder="Search" query={filters.query} onQuery={query => onFilters({ query })} />
+    </PanelHeader>
+    <p role="status" className={notice ? 'm-0 border-b border-border bg-accent-soft px-4 py-2.5 text-[13px] text-fg' : 'sr-only'}>{notice ? MCP_ACTION_NOTICES[notice] : ''}</p>
+    <div className="overflow-x-auto" aria-live="polite">
+      <table className="w-full min-w-[720px] border-collapse text-[14px]">
+        <caption className="sr-only">Fictional sample MCP servers</caption>
+        <thead><tr><th scope="col" className={TH}>Name</th><th scope="col" className={TH}>Source</th><th scope="col" className={TH}>Transport</th><th scope="col" className={`${TH} text-right`}>Calls</th><th scope="col" className={TH}>Connection</th><th scope="col" className={TH}>Status</th></tr></thead>
+        <tbody>{rows.length ? rows.map(server => <tr key={`${server.name}-${server.source}`} className={ROW}>
+          <th scope="row" className={`${TD} whitespace-nowrap text-left font-semibold text-fg`}>{server.name}</th>
+          <td className={`${TD} text-muted`}>{server.source}</td>
+          <td className={`${TD} font-mono text-muted`}>{server.transport}</td>
+          <td className={`${TD} text-right font-mono text-fg`}>{server.calls ? numberFormat.format(server.calls) : '–'}</td>
+          <td className={TD}><Chip tone={MCP_CONNECTION_CHIPS[server.connection].tone} icon={MCP_CONNECTION_CHIPS[server.connection].icon}>{server.connection}</Chip></td>
+          <td className={TD}>{server.status === 'OK'
+            ? <Chip tone="good" icon={<CheckCircleIcon {...CHIP_ICON_SIZE} />}>OK</Chip>
+            : <span title="A higher-precedence scope declares a server with the same name"><Chip icon={<AlertCircleIcon {...CHIP_ICON_SIZE} />}>Shadowed</Chip></span>}</td>
+        </tr>) : <EmptyRow columns={6} label="MCP servers" query={filters.query} onClear={() => onFilters({ query: '' })} />}</tbody>
       </table>
     </div>
   </>;
@@ -236,6 +298,7 @@ function DemoSurface({ view, filters, range, onView, onFilters, onRange }: Surfa
     <div className="m-0 min-w-0 overflow-hidden bg-surface md:my-2 md:mr-2 md:rounded-xl md:border md:border-border">
       {view === 'skills' && <SkillsPanel filters={filters} onFilters={onFilters} />}
       {view === 'plugins' && <PluginsPanel filters={filters} onFilters={onFilters} />}
+      {view === 'mcp' && <McpPanel filters={filters} onFilters={onFilters} />}
       {view === 'usage' && <UsagePanel range={range} onRange={onRange} />}
     </div>
   </div>;
