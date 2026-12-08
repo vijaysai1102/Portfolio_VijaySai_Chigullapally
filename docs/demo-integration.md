@@ -10,4 +10,16 @@ Allowlisted views: overview, skills, usage. Search filters only the current samp
 
 Verification: pure view/filter behavior tests plus actual production route HTTP. Browser unavailable: modal focus, Escape, reset clicks, narrow overflow and touch remain pending. These limits prevent claiming the full interactive ticket Done.
 
+## Replica redesign, 2026-12-08
+
+The card-list illustration did not resemble the product, so visitors got the wrong feel for it. Vijay approved rebuilding the explorer as a browser replica of the desktop app's real layout, checked against the app's own reference captures in the Megatron repository's `.fixtures/app-brand-direct/`: an icon rail, a sidebar with a lime active pill and estimated resident tokens, Skills and Plugins tables with status and source chips, and a Usage Activity panel with stat tiles, a by-day bar chart, a time-of-day heatmap and 24 hours/7 days/30 days ranges. It follows the site's light/dark theme, matching the app's two themes.
+
+- Allowlisted views are now `skills`, `plugins` and `usage`; `skills` is the default. The retired `#demo-overview` fragment remains an alias for Skills so old links and guide answers keep working, and the alias lookup uses an own-property check so `#demo-constructor` and similar names resolve to nothing.
+- Every row and number in `src/lib/demo.ts` is invented. The reference captures contain Vijay's real skills, repositories and usage; none of that is copied.
+- The sidebar sections (Global/Projects/Plugin, User/Projects) filter the current view. Search and section reset when the view changes; Reset also returns the range to 30 days. History, Tokens, Cost and Models appear only as labelled, inert sidebar entries: Activity is the only usage section in the sample.
+- The app's Ctrl+K search shortcut is deliberately left out because Ctrl+K opens the site's AI guide; a scoped copy opened the guide during verification.
+- Grounding now describes each view with `demoGuideSummary` instead of serializing the old card items.
+
+Verification, 2026-12-08 on the dev server: Chrome at 1536 CSS px covered the alias fragment, all three views, section filter, empty search and Clear search, Reset, range tabs, dark theme, the Expand dialog (focus on Close, Escape, focus returned to Expand) and a clean console. The site's `X-Frame-Options: DENY` blocks iframe checks, so Orca Chromium covered 320, 390 and 768 px: no page-level horizontal overflow; tables and the heatmap scroll inside their panel. Physical-device touch and screen-reader passes were not repeated.
+
 Production browser follow-up, 2026-11-15: direct Skills fragment, empty search, clear-on-view-change, usage selection and Overview reset all worked. Inspected desktop/narrow expanded states, checked native keyboard containment, Escape and focus return to Expand. Pointer project navigation also worked. No horizontal overflow across the reviewed 320/390/768/1440 layouts; axe found no modal violations. This verifies the chosen local explorer, not a remote host bridge, physical-device touch or live model-guided actions. The unavailable-browser statement above is the historical implementation record.

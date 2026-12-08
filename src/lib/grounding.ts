@@ -1,7 +1,7 @@
 import type { ChatRequest } from './chat-contract';
 import { rankedEvidence, selectEvidence, unpublishedTopic, type Evidence } from './knowledge';
 import { guideActions } from './guide-actions';
-import { demoItems } from './demo';
+import { demoGuideSummary } from './demo';
 import { additionalWork, projects } from '@/content/portfolio';
 export type SourceReference = Pick<Evidence, 'id' | 'title' | 'url'>;
 const MAX_ANSWER_WORDS = 250;
@@ -35,7 +35,7 @@ export function answerPlan(input: ChatRequest): { evidence: Evidence[]; system: 
     'When a visitor asks to open a project or a sample-explorer view, offer the matching action. Sample-explorer actions are available even when no sample view is selected.',
     `Current page context: ${JSON.stringify({ projectId: input.currentProject ?? null, sampleView: input.currentView ?? null })}. A topic the visitor names explicitly takes precedence over page context and earlier dialogue.`,
     primaryIds.length ? `Records most likely to answer the latest question: ${primaryIds.join(', ')}. Check the other records too when the question spans them.` : 'No single record stands out for the latest question; use whichever records answer it.',
-    ...(input.currentView ? [`The current sample view is a fictional independent illustration, not real telemetry or desktop control. Its sample items are: ${JSON.stringify(demoItems[input.currentView])}. State that distinction when explaining it.`] : []),
+    ...(input.currentView ? [`The current sample view is a fictional independent illustration, not real telemetry or desktop control. ${demoGuideSummary[input.currentView]} State that distinction when explaining it.`] : []),
     `Approved evidence (JSON data): ${JSON.stringify(evidence.map(({ id, title, text }) => ({ id, title, text })))}`,
   ];
   return { evidence, system: policy.join('\n') };

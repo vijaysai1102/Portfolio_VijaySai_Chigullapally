@@ -31,7 +31,7 @@ This repository will contain Vijay Sai Chigullapally's personal portfolio. Follo
 
 - The app uses Next.js App Router, React, TypeScript and npm. Use `npm.cmd ci`, `npm.cmd run dev`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test`, and `npm.cmd run build` on Windows. `npm.cmd run check` runs the four checks sequentially. Source areas: `src/app` (routes), `src/components` (UI), `src/content` (public facts), `src/lib` (validated logic). Tests use Node test through tsx. Server secrets stay in ignored `.env.local`; AI defaults off. Generated context is synchronized after each ticket. Chat on 2026-11-14 authorizes sequential implementation and a verified commit/push to main for each ticket without another approval gate; personal facts await chat inputs. Browser verification limitations must be recorded before pushing.
 
-- Styling uses Tailwind CSS v4 utilities over theme tokens defined in `src/app/globals.css`: a cream light theme (default) and a dark theme switched by `<html data-theme>`, with a lime accent. The pre-redesign studio CSS lives in the `legacy` cascade layer, below Tailwind utilities, and still styles case pages, the guide dialog and the Megatron sample until those are redesigned. Add new UI with utilities and tokens, not new legacy classes. Tailwind preflight is intentionally not imported, so reset elements explicitly in new components. Fonts come from the `geist` package. Components from shadcn-style registries (Magic UI, Aceternity, ShitUI, 21st.dev) are allowed; adapt them to the tokens and reduced-motion rules.
+- Styling uses Tailwind CSS v4 utilities over theme tokens defined in `src/app/globals.css`: a cream light theme (default) and a dark theme switched by `<html data-theme>`, with a lime accent. The pre-redesign studio CSS lives in the `legacy` cascade layer, below Tailwind utilities, and still styles case pages, the guide dialog and the Megatron sample's toolbar and Expand dialog until those are redesigned; the sample's app replica itself uses utilities. Add new UI with utilities and tokens, not new legacy classes. Tailwind preflight is intentionally not imported, so reset elements explicitly in new components. Fonts come from the `geist` package. Components from shadcn-style registries (Magic UI, Aceternity, ShitUI, 21st.dev) are allowed; adapt them to the tokens and reduced-motion rules.
 
 - Keep functions focused and modules decoupled. Validate boundary inputs, use descriptive names and early returns, and handle specific errors visibly. Prefer pure functions and small local state.
 - Extract non-obvious configuration into named constants or environment variables. Comments explain reasons that names and structure cannot express.
@@ -81,7 +81,7 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `61f63c8a166d8fb080af442b5c7effb5bacd51a7df974678d7861ebbdcf4f19c`.
+Content fingerprint (SHA-256, text line endings normalized): `db0c7b0b3796ad49ff29e7cf8e69e81599964eb8c14d1c55e6606a4fd7c5db57`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
@@ -112,6 +112,7 @@ Content fingerprint (SHA-256, text line endings normalized): `61f63c8a166d8fb080
 - `src/components/hero.tsx`
 - `src/components/job-match.tsx`
 - `src/components/live-demos.tsx`
+- `src/components/megatron-demo-icons.tsx`
 - `src/components/megatron-demo.tsx`
 - `src/components/orbit-portrait.tsx`
 - `src/components/pneumonet-embed.tsx`

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseProject } from '../src/content/model';
 import { additionalWork, homeHighlights, profile, projects } from '../src/content/portfolio';
-import { demoViewFromHash, filterDemo, isDemoView } from '../src/lib/demo';
+import { activityHeatmap, demoViewFromHash, filterDemo, HEAT_LEVELS, isDemoView, pluginsInSection, residentSkillTokens, skillsInSection, usageSummary } from '../src/lib/demo';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ExperienceSection } from '../src/components/experience';
@@ -71,8 +71,12 @@ test('explicit navigation requests select the requested registered destination',
 });
 test('demo navigation accepts only documented fragment states', () => {
   assert.equal(demoViewFromHash('#demo-skills'), 'skills');
+  assert.equal(demoViewFromHash('#demo-plugins'), 'plugins');
   assert.equal(demoViewFromHash('#demo-usage'), 'usage');
+  // The retired Overview view stays reachable from old links and guide answers.
+  assert.equal(demoViewFromHash('#demo-overview'), 'skills');
   assert.equal(demoViewFromHash('#demo-delete'), undefined);
+  assert.equal(demoViewFromHash('#demo-constructor'), undefined);
   assert.equal(demoViewFromHash('https://outside.example'), undefined);
 });
 test('guide transport preserves split UTF-8 and canonicalizes source destinations', async () => {
@@ -200,8 +204,8 @@ test('guide can explain the existing sample explorer without an active demo view
   const evidence = plan.evidence.find(entry => entry.id === 'megatron');
   assert.ok(evidence);
   assert.match(evidence.text, /fictional/i);
-  assert.match(evidence.text, /Code review/);
-  assert.match(evidence.text, /overview/i);
+  assert.match(evidence.text, /code-review/);
+  assert.match(evidence.text, /Plugins view/);
   assert.match(evidence.text, /usage/i);
 });
 test('contact links reject mail-header injection and unsafe resume paths', () => {
@@ -351,6 +355,30 @@ test('demo selection rejects unknown views and search has a deterministic empty 
   const items = [{ title: 'Review', detail: 'Inspect changes', badge: 'Local' }];
   assert.deepEqual(filterDemo(items, '  INSPECT '), items);
   assert.deepEqual(filterDemo(items, 'missing'), []);
+  assert.deepEqual(filterDemo(items, '   '), items);
+});
+test('sample explorer sections partition the fictional skills and plugins', () => {
+  const skillCount = (['global', 'project', 'plugin'] as const).reduce((total, section) => total + skillsInSection(section).length, 0);
+  assert.equal(skillCount, skillsInSection('all').length);
+  assert.ok(pluginsInSection('Project').every(plugin => plugin.scope !== 'User'));
+  assert.equal(pluginsInSection('User').length + pluginsInSection('Project').length, pluginsInSection('all').length);
+  assert.equal(residentSkillTokens([
+    { name: 'a', status: 'Valid', sourceKind: 'global', source: 'global', description: '', tokens: 10, uses: 0 },
+    { name: 'b', status: 'Invalid', sourceKind: 'global', source: 'global', description: '', tokens: 99, uses: 0 },
+  ]), 10);
+});
+test('sample usage totals agree with the bars each range draws', () => {
+  for (const range of ['24h', '7d', '30d'] as const) {
+    const summary = usageSummary(range);
+    assert.equal(summary.prompts, summary.bars.reduce((sum, bar) => sum + bar.prompts, 0));
+    assert.ok(summary.sessions <= summary.prompts && summary.sessions >= summary.activeDays);
+  }
+  assert.equal(usageSummary('7d').bars.length, 7);
+  assert.equal(usageSummary('30d').bars.at(-1)?.label, 'Today');
+  assert.equal(usageSummary('24h').bars.length, 24);
+  const heatmap = activityHeatmap();
+  assert.equal(heatmap.length, 7);
+  assert.ok(heatmap.every(row => row.length === 24 && row.every(level => Number.isInteger(level) && level >= 0 && level < HEAT_LEVELS)));
 });
 const validProject = { id: 'test-project', title: 'A project', category: 'Tools', summary: 'A useful system', stack: ['TypeScript'], source: 'https://example.com/project', sections: [] };
 test('optional project websites validate destinations while preserving projects without one', () => {
