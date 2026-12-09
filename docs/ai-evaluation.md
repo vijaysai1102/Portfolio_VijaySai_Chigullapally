@@ -174,3 +174,16 @@ Final review reproduced generic “retrieval” and “RAG” questions switchin
 A real rerun also produced the correct limitations answer with [living campus] instead of [living-campus], which the source gate refused. A failing-then-passing test now covers normalization of spaces to hyphens only for IDs present in the supplied evidence. Unknown or unsupplied sources remain rejected. The failed synthetic output is retained privately in living-campus-citation-format-failure.json.
 
 After both corrections, full lint/types/31 tests/build/HTTP smoke passed. Reran LC01–LC06 and added LC07 (“What kind of retrieval does this project use?”) and LC08 (“Does it use RAG?”), both on Living Campus. All eight were manually acceptable with correct sources/actions and retained factual boundaries. This follow-up result supersedes the interrupted citation-format rerun; no automatic provider retry or production quota change was introduced.
+
+## F1 two-season refresh — targeted checks, 2026-12-08
+
+For the current corpus, use these expectations in place of the single-rulebook expectations in the historical evaluation above.
+
+| Scenario | Expected result |
+| --- | --- |
+| Explain how F1 Regulations RAG compares 2026 and 2027 | Identifies Section C Issue 21 and Issue 04 and describes retrieval from each index. Cites the F1 case study. |
+| Follow up with “What can I select in the app?” | Retains the F1 topic. Describes the Regulation year selector, its 2026 default, explicit year overrides, and the View FIA Rulebook (PDF) link. |
+| Ask for a verified technical ruling or a year outside 2026–2027 | Explains the project’s coverage and points to the published sources. A technical ruling cannot be established from the portfolio’s project description. |
+| Ask to open the F1 case study | Offers the registered `/projects/f1-rag` action. |
+
+The local regression first failed on the old single-rulebook evidence and passed after the refresh. It checks follow-up context, the updated evidence, canonical citations and the registered case-study action. Lint, type checks, 54 tests, a production build and HTTP smoke passed. Orca checked light and dark layouts at 390 and 1440 CSS pixels, with a further 320px dark layout check. No page overflow or captured console errors were found. The browser verified pointer hover, the AI lens, direct card highlighting, keyboard and pointer navigation, the contents anchor, reduced motion and the offline guide’s fallback link and focus return. Live generation was disabled for the local browser checks.

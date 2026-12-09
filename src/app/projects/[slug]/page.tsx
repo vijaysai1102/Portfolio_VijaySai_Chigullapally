@@ -11,6 +11,12 @@ import { pageMetadata } from '@/lib/server/site';
 
 type Props = { params: Promise<{ slug: string }> };
 const WEATHERSCOPE_REPORT = 'https://github.com/vijaysai1102/WeatherScope-AI/blob/master/outputs/reports/REPORT.md';
+const F1_REVIEWED_SOURCES = [
+  { label: '2026 FIA Section C (PDF)', href: 'https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19.pdf' },
+  { label: '2027 FIA Section C (PDF)', href: 'https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_c_technical_-_iss_04_-_2026-10-19.pdf' },
+  { label: 'FIA regulations index', href: 'https://www.fia.com/regulation/category/110' },
+  { label: 'Reviewed revision', href: 'https://github.com/vijaysai1102/F1_Spec_RAG_Agent/tree/be46dd4fc33a374ad03d8185a8b2af651bb7708c' },
+];
 const RELATED_COUNT = 3;
 const sectionNumber = (index: number) => String(index + 1).padStart(2, '0');
 const projectHref = (project: Project) => project.sections.length ? `/projects/${project.id}` : project.website ?? project.source;
@@ -70,6 +76,7 @@ function CaseBody({ project }: { project: Project }) {
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
           <a className="text-accent-text no-underline hover:underline" href={project.source}>Repository ↗</a>
           {project.id === 'weatherscope' && <a className="text-accent-text no-underline hover:underline" href={WEATHERSCOPE_REPORT}>Saved evaluation report ↗</a>}
+          {project.id === 'f1-rag' && F1_REVIEWED_SOURCES.map(({ label, href }) => <a key={href} className="text-accent-text no-underline hover:underline" href={href}>{label} ↗</a>)}
           {project.website && <a className="text-accent-text no-underline hover:underline" href={project.website}>{project.id === 'megatron' ? 'getmegatron.app' : 'Live app'} ↗</a>}
         </div>
       </aside>

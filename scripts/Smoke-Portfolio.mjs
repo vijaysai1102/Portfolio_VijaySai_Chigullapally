@@ -83,6 +83,7 @@ try {
   assert.match(missingHtml, /Back to the studio/);
   checkDocument(missingHtml, '/no-such-page');
   assert.ok(html.includes('id="project-living-campus"'), 'Living Campus is discoverable from selected work');
+  assert.match(html, /<a\b(?=[^>]*\bid="project-f1-rag")(?=[^>]*\bhref="\/projects\/f1-rag")[^>]*>/, 'F1 is discoverable from selected work');
   for (const slug of ['megatron', 'weatherscope', 'f1-rag', 'living-campus']) {
     const project = await fetch(`${origin}/projects/${slug}`);
     assert.equal(project.status, 200, `${slug} route`);
@@ -90,6 +91,13 @@ try {
     assert.match(projectHtml, />Sources</, `${slug}: case study cites its sources`);
     assert.match(projectHtml, /In this case study/, `${slug}: case study has contents`);
     checkDocument(projectHtml, `/projects/${slug}`);
+    if (slug === 'f1-rag') {
+      assert.match(projectHtml, /2026 and 2027 FIA Formula 1 technical regulations/);
+      assert.match(projectHtml, /href="https:\/\/github\.com\/vijaysai1102\/F1_Spec_RAG_Agent"/);
+      assert.match(projectHtml, /href="https:\/\/www\.fia\.com\/[^\"]+fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19\.pdf"/);
+      assert.match(projectHtml, /href="https:\/\/www\.fia\.com\/[^\"]+fia_2027_f1_regulations_-_section_c_technical_-_iss_04_-_2026-10-19\.pdf"/);
+      assert.match(projectHtml, /href="https:\/\/github\.com\/vijaysai1102\/F1_Spec_RAG_Agent\/tree\/[a-f\d]{40}"/);
+    }
     if (slug === 'living-campus') {
       assert.ok(projectHtml.includes('https://github.com/vijaysai1102/Living-Campus'), 'Living Campus source resolves to the reviewed repository');
       assert.ok(projectHtml.includes('https://vijaysai1102-ai-npc-agent-app-fjs6j1.streamlit.app/'), 'Living Campus app link is published');

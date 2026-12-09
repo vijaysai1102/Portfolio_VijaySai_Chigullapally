@@ -4,7 +4,10 @@ import { ROLE_LENSES } from './role-lens';
 import { demoGuideSummary } from './demo';
 export type Evidence = { id: string; title: string; url: string; text: string; reviewedAt: string };
 const REVIEWED_AT = '2026-11-14';
-const LIVING_CAMPUS_REVIEWED_AT = '2026-11-15';
+const PROJECT_REVIEW_DATES: Readonly<Record<string, string>> = {
+  'f1-rag': '2026-12-08',
+  'living-campus': '2026-11-15',
+};
 const PROFILE_REVIEWED_AT = '2026-12-06';
 const PROFILE_ID = 'profile';
 const MAX_PRIMARY_SOURCES = 4;
@@ -36,7 +39,7 @@ export const knowledge: Evidence[] = [...projects, ...additionalWork].map(projec
     `Technologies: ${project.stack.join(', ')}.`, `Source code: ${project.source}`, ...(project.website ? [`Live link: ${project.website}`] : []), ...project.sections.map(section => `${section.heading}: ${section.body}`),
     ...(project.id === 'megatron' ? [`Portfolio sample explorer: This website includes an independent fictional Megatron illustration. It recreates the desktop app's layout with Skills, Plugins, MCP servers and Usage views, but every row and number is fictional and it accesses no local files or real usage records. ${Object.values(demoGuideSummary).join(' ')}`] : []),
   ].join('\n'),
-  reviewedAt: project.id === 'living-campus' ? LIVING_CAMPUS_REVIEWED_AT : REVIEWED_AT,
+  reviewedAt: PROJECT_REVIEW_DATES[project.id] ?? REVIEWED_AT,
 })).concat([{
   id: PROFILE_ID, title: 'About Vijay', url: '/#about', reviewedAt: PROFILE_REVIEWED_AT,
   text: [

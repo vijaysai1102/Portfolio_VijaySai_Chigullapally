@@ -114,6 +114,21 @@ test('Living Campus keeps its topic, source and explicit navigation through a fo
   assert.deepEqual(actionsFromAnswer('', 'Highlight Living Campus').map(action => action.href), ['/#project-living-campus']);
   assert.equal(guideAction('living-campus')?.href, '/projects/living-campus');
 });
+test('F1 guide follow-ups ground answers in both rulebooks and link to the case study', () => {
+  const conversation = conversationInput([
+    { role: 'user', text: 'How does F1 Regulations RAG compare seasons?' },
+    { role: 'assistant', text: 'It retrieves passages for each season.' },
+    { role: 'user', text: 'What can I select in the app?' },
+  ]);
+  assert.equal(conversation.currentProject, 'f1-rag');
+  const { evidence } = answerPlan(conversation);
+  const primary = evidence[0];
+  assert.equal(primary?.id, 'f1-rag');
+  assert.match(primary?.text ?? '', /2026.*Issue 21.*2027.*Issue 04/i);
+  assert.match(primary?.text ?? '', /Regulation year/);
+  assert.deepEqual(citedSources('The interface has a regulation year selector [f1-rag].', evidence).map(source => source.url), ['/projects/f1-rag']);
+  assert.deepEqual(actionsFromAnswer('', 'Open the F1 Regulations RAG case study.').map(action => action.href), ['/projects/f1-rag']);
+});
 test('Living Campus university questions stay distinct from approved personal education', () => {
   assert.equal(selectEvidence('Which university is Living Campus set in?')[0]?.id, 'living-campus');
   assert.equal(selectEvidence('Which university is this set in?', 'living-campus')[0]?.id, 'living-campus');
