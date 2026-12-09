@@ -21,14 +21,17 @@ export const profile = {
       'Ran 45+ systematic experiments on hyperparameter sensitivity and architectural bottlenecks, achieving an 18% gain over state-of-the-art benchmarks.',
     ] },
     { organization: 'Saras Analytics', title: 'Software Engineer', period: 'Aug 2022 – Jun 2024', location: 'Hyderabad, India', highlights: [
-      'Developed and scaled Node.js and TypeScript REST services for e-commerce integrations over 100M+ records.',
-      'Engineered reusable integrations for 20+ external APIs with pagination, retries, backoff, rate-limit handling and structured error recovery.',
-      'Built event-driven Kafka workflows and React/Redux interfaces on Snowflake data; Redis caching, batching and query tuning cut processing time by 30%.',
-      'Implemented automated testing, Docker deployments, logging, monitoring and CI/CD across 15+ production services.',
+      'Developed and scaled Node.js and TypeScript REST services for e-commerce integrations and production workflows over 100M+ records, making high-volume data exchange between external APIs and internal applications more reliable.',
+      'Engineered reusable integrations for 20+ external APIs with authentication, pagination, retries, exponential backoff, rate-limit handling and structured error recovery, reducing failures from unreliable third-party services.',
+      'Built event-driven backend workflows with Apache Kafka and asynchronous processing, decoupling high-volume ingestion from downstream transformation and application services to improve scalability and fault isolation across production e-commerce workloads.',
+      'Built React, Redux and TypeScript interfaces on backend APIs and Snowflake datasets, giving internal teams reusable components to access and analyze production commerce data across 100M+ records.',
+      'Optimized backend and data-processing services with Redis caching, asynchronous execution, batching and query optimization, cutting processing time for high-volume workloads by 30% and improving responsiveness.',
+      'Implemented automated testing, Docker-based deployments, centralized logging, monitoring and CI/CD across 15+ production services and utilities, improving deployment reliability and speeding diagnosis of backend, API-integration and application failures.',
     ] },
     { organization: 'Saras Analytics', title: 'Software Engineer Intern', period: 'Feb 2022 – Jul 2022', location: 'Hyderabad, India', highlights: [
-      'Developed Node.js, TypeScript and Python REST APIs for e-commerce workflows processing 1M+ records.',
-      'Built reusable backend utilities and React/TypeScript components across 10+ integration workflows, with 50+ unit and integration tests.',
+      'Developed Node.js, TypeScript and Python backend components and REST APIs for e-commerce workflows processing 1M+ records, with validation, transformation, pagination and structured error handling.',
+      'Built reusable backend utilities and React/TypeScript components across 10+ integration workflows, reducing repetitive engineering work and keeping frontend, API and downstream data-processing layers consistent.',
+      'Wrote 50+ unit and integration tests for backend services and data-processing components, catching edge cases such as malformed API responses, missing fields, duplicate records and inconsistent source data before production.',
     ] },
   ] as Experience[],
   education: [
