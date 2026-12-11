@@ -7,6 +7,7 @@ const LIVE_LINKS = [
   { id: 'megatron', label: 'Interactive product demo', note: 'The real Megatron interface with sample data, in your browser.' },
   { id: 'living-campus', label: 'Talk to the characters', note: 'Streamlit app; may need a moment to wake.' },
   { id: 'silver-predictor', label: 'Latest forecast dashboard', note: 'Rebuilt every weekday by GitHub Actions.' },
+  { id: 'f1-rag', label: 'Ask about F1 regulations', note: 'Compare the 2026 and 2027 technical rules with citations to the official FIA PDFs. Streamlit may take a moment to wake.' },
 ] as const;
 
 export function LiveDemos() {
