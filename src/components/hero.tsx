@@ -1,6 +1,18 @@
 import { profile } from '@/content/portfolio';
+import { emailHref, resumeHref } from '@/lib/contact';
 import { AskPanel } from './ask-panel';
+import { BUTTON_PRIMARY, BUTTON_SECONDARY } from './button-styles';
 import { OrbitPortrait } from './orbit-portrait';
+
+/** Direct actions come before the guide, so a visitor who does not want to chat still has a next step. */
+function HeroActions() {
+  return <div className="mt-8 flex flex-wrap gap-2.5">
+    <a className={BUTTON_PRIMARY} href="#work">See my work <span aria-hidden="true">↓</span></a>
+    {profile.resume && <a className={BUTTON_SECONDARY} href={resumeHref(profile.resume)}>Résumé</a>}
+    {profile.email && <a className={BUTTON_SECONDARY} href={emailHref(profile.email)}>Email me</a>}
+    <a className={BUTTON_SECONDARY} href={profile.linkedin}>LinkedIn ↗</a>
+  </div>;
+}
 
 export function Hero() {
   return <section id="home" className="relative overflow-hidden pb-16 pt-32 lg:pt-36">
@@ -17,6 +29,7 @@ export function Hero() {
         <p className="m-0 max-w-[560px] text-lg leading-relaxed text-muted">
           {profile.role}. Models, the systems around them, and the interfaces people use: production AI features at NovaChat AI, ML research at UNT, and open-source tools like Megatron.
         </p>
+        <HeroActions />
         <AskPanel />
       </div>
       <OrbitPortrait />

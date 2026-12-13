@@ -10,11 +10,10 @@ const ROTATING_PLACEHOLDERS = [
   'Where has Vijay worked?',
 ];
 const PLACEHOLDER_INTERVAL_MS = 3200;
+// Two prompts keep the panel secondary to the hero's direct actions; the rotating placeholder suggests more.
 const SUGGESTIONS = [
   { label: 'NovaChat impact', question: 'What did Vijay build at NovaChat AI?' },
   { label: 'Strongest ML project', question: 'What is the strongest machine learning project in this portfolio?' },
-  { label: 'How Megatron works', question: 'How does Megatron work?' },
-  { label: 'Research at UNT', question: 'What did Vijay do as a research assistant at UNT?' },
 ] as const;
 
 function SparkIcon() {
@@ -36,10 +35,10 @@ export function AskPanel() {
     askGuide(question);
     setDraft('');
   }
-  return <div className="mt-9 w-full max-w-[600px] rounded-2xl border border-border-strong bg-surface shadow-soft transition focus-within:border-accent-text focus-within:shadow-[0_0_0_4px_var(--accent-soft)]">
+  return <div className="mt-6 w-full max-w-[600px] rounded-2xl border border-border-strong bg-surface shadow-soft transition focus-within:border-accent-text focus-within:shadow-[0_0_0_4px_var(--accent-soft)]">
     <form className="relative flex items-center gap-2.5 py-2 pl-4 pr-2" onSubmit={event => { event.preventDefault(); submit(draft); }}>
       <span className="text-accent-text"><SparkIcon /></span>
-      <label htmlFor={inputId} className="sr-only">Ask the AI guide about Vijay’s work</label>
+      <label htmlFor={inputId} className="sr-only">Ask the AI guide about Vijay’s work; answers cite this site’s sources</label>
       <input id={inputId} value={draft} maxLength={MAX_MESSAGE_CHARS} autoComplete="off" onChange={event => setDraft(event.target.value)}
         className="h-11 min-w-0 flex-1 border-0 bg-transparent text-[15.5px] text-fg outline-none" />
       {!draft && <span key={placeholderIndex} aria-hidden="true" className="pointer-events-none absolute left-11 right-16 truncate text-[15.5px] text-faint motion-safe:animate-[placeholder-in_.35s_ease-out]">{ROTATING_PLACEHOLDERS[placeholderIndex]}</span>}
@@ -57,6 +56,5 @@ export function AskPanel() {
         {suggestion.label}
       </button>)}
     </div>
-    <p className="m-0 border-t border-border px-4 py-2.5 font-mono text-[11.5px] leading-normal text-faint">Grounded in this site’s evidence · answers cite their sources · powered by Gemini</p>
   </div>;
 }

@@ -332,10 +332,11 @@ test('portrait scan samples dots only where the cut-out is opaque, sized by dark
   assert.ok(light.tone > 0 && light.tone < 0.2, 'a near-white opaque pixel keeps a faint minimum dot');
   assert.throws(() => samplePortraitDots(new Uint8ClampedArray(4), 2, 1), /size/i);
 });
-test('portrait scan line loops through the frame and shows dots only in its band or the lens', () => {
+test('portrait scan line sweeps through the frame once and shows dots only in its band or the lens', () => {
   assert.equal(scanLineY(0, 7000, 100), -15);
   assert.equal(scanLineY(3500, 7000, 100), 50);
-  assert.equal(scanLineY(7000, 7000, 100), -15, 'the loop restarts every period');
+  assert.equal(Math.round(scanLineY(7000, 7000, 100)), 115, 'one sweep ends below the frame');
+  assert.equal(Math.round(scanLineY(20000, 7000, 100)), 115, 'the line stays parked below the frame instead of looping over the face');
   const scene = { lineY: 50, band: 10, pointer: { x: 20, y: 20 }, lensRadius: 5 };
   assert.equal(dotVisible(80, 52, scene), true, 'inside the band');
   assert.equal(dotVisible(80, 90, scene), false, 'outside band and lens');

@@ -22,9 +22,9 @@ export function samplePortraitDots(pixels: Uint8ClampedArray, columns: number, r
   return dots;
 }
 
-/** Vertical position of the scan line, in pixels of a frame `height` tall, looping every `periodMs`. */
+/** Vertical position of the scan line, in pixels of a frame `height` tall: one sweep over `periodMs`, then parked below the frame. */
 export function scanLineY(elapsedMs: number, periodMs: number, height: number): number {
-  const progress = (elapsedMs % periodMs) / periodMs;
+  const progress = Math.min(1, Math.max(0, elapsedMs / periodMs));
   return (progress * SCAN_TRAVEL - SCAN_LEAD_IN) * height;
 }
 

@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react';
 import { dotVisible, photoMask, samplePortraitDots, scanLineY, type PortraitDot, type ScanScene } from '@/lib/portrait-scan';
 
 const DOT_COLUMNS = 74;
-const SCAN_PERIOD_MS = 7000;
+// A single intro sweep: a looping band kept crossing the face, which reads as a censor bar in a first impression.
+const SCAN_PERIOD_MS = 3200;
 const BAND_SHARE = 0.07;          // half-height of the scan band, as a share of the portrait height
 const LENS_RADIUS = 46;
 const MAX_PIXEL_RATIO = 2;
@@ -36,7 +37,7 @@ function sampleImage(image: HTMLImageElement): PortraitDot[] {
   catch (error) { console.warn('Portrait scan disabled: the image could not be sampled.', error); return []; }
 }
 
-/** The cut-out portrait with a looping scan band and a pointer lens that reveal its halftone dot layer. */
+/** The cut-out portrait with a one-time scan band and a pointer lens that reveal its halftone dot layer. */
 export function ScannedPortrait({ src, alt, width, height, sizes }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -50,7 +51,7 @@ export function ScannedPortrait({ src, alt, width, height, sizes }: Props) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const pointer = { x: OFFSCREEN, y: OFFSCREEN };
-    const start = performance.now();
+    let start = performance.now();
     let dots: PortraitDot[] = [], dotColour = readDotColour();
     let boxWidth = 0, boxHeight = 0, frame = 0, visible = true;
 
@@ -85,9 +86,16 @@ export function ScannedPortrait({ src, alt, width, height, sizes }: Props) {
       context.globalAlpha = 1;
       drawLine(scene.lineY + band * 0.4);
     };
-    const loop = (now: number) => { draw(now); if (visible) frame = requestAnimationFrame(loop); };
+    const sweepRunning = (now: number) => now - start < SCAN_PERIOD_MS;
+    const pointerInside = () => pointer.x !== OFFSCREEN;
+    // After the sweep the loop idles; pointer movement wakes it for the lens, and leaving clears the last frame.
+    const loop = (now: number) => {
+      draw(now);
+      if (visible && (sweepRunning(now) || pointerInside())) frame = requestAnimationFrame(loop);
+    };
     const restart = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(loop); };
-    const begin = () => { dots = sampleImage(image); resize(); restart(); };
+    // The sweep starts when the photo is ready, so a slow image load does not swallow it.
+    const begin = () => { dots = sampleImage(image); resize(); start = performance.now(); restart(); };
 
     if (image.complete && image.naturalWidth) begin(); else image.addEventListener('load', begin, { once: true });
     const resizeObserver = new ResizeObserver(resize);
@@ -96,8 +104,12 @@ export function ScannedPortrait({ src, alt, width, height, sizes }: Props) {
     visibility.observe(wrapper);
     const themeObserver = new MutationObserver(() => { dotColour = readDotColour(); });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    const onMove = (event: PointerEvent) => { const bounds = wrapper.getBoundingClientRect(); pointer.x = event.clientX - bounds.left; pointer.y = event.clientY - bounds.top; };
-    const onLeave = () => { pointer.x = OFFSCREEN; pointer.y = OFFSCREEN; };
+    const onMove = (event: PointerEvent) => {
+      const bounds = wrapper.getBoundingClientRect(), wasInside = pointerInside();
+      pointer.x = event.clientX - bounds.left; pointer.y = event.clientY - bounds.top;
+      if (!wasInside) restart();
+    };
+    const onLeave = () => { pointer.x = OFFSCREEN; pointer.y = OFFSCREEN; restart(); };
     wrapper.addEventListener('pointermove', onMove);
     wrapper.addEventListener('pointerleave', onLeave);
     return () => {
