@@ -1,5 +1,6 @@
 import type { Project } from '@/content/model';
 import { additionalWork, projects } from '@/content/portfolio';
+import { PneumoNetEmbed } from './pneumonet-embed';
 import { ProjectArt } from './project-art';
 import { SectionHeading } from './section-heading';
 import { SpotlightCard } from './spotlight-card';
@@ -21,8 +22,19 @@ const LAYOUT: { id: string; span: string; art?: boolean }[] = [
   { id: 'newgrad-job-scanner', span: 'lg:col-span-2' },
 ];
 
+function primaryAction(project: Project) {
+  if (project.sections.length) return 'Read the case study';
+  return project.website ? 'Open the live project' : 'View the source';
+}
+
 function Arrow() {
   return <span aria-hidden="true" className="absolute right-5 top-5 grid size-8 place-items-center rounded-lg border border-border text-muted transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">↗</span>;
+}
+
+function LiveBadge() {
+  return <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22c55e]/40 px-2 py-0.5 text-[10.5px] normal-case tracking-normal text-muted">
+    <span aria-hidden="true" className="size-1.5 rounded-full bg-[#22c55e]" />Live
+  </span>;
 }
 
 function PneumoComparison() {
@@ -36,9 +48,11 @@ function PneumoComparison() {
 }
 
 function ProjectCard({ project, span, art }: { project: Project; span: string; art?: boolean }) {
-  const caseStudy = project.sections.length > 0;
-  return <SpotlightCard id={`project-${project.id}`} href={projectHref(project)} roles={project.roles} className={`min-h-[230px] ${span}`}>
-    <span className="relative font-mono text-[11.5px] uppercase tracking-[0.08em] text-faint">{project.id === 'megatron' ? 'Featured · ' : ''}{project.category}</span>
+  const action = primaryAction(project);
+  // A case study is the card's main link, so its live app gets a separate link; otherwise the card already opens it.
+  const separateLiveLink = project.sections.length > 0 && project.website;
+  return <SpotlightCard id={`project-${project.id}`} href={projectHref(project)} label={`${project.title}: ${action.toLowerCase()}`} roles={project.roles} className={`min-h-[230px] ${span}`}>
+    <span className="relative flex flex-wrap items-center gap-2 pr-10 font-mono text-[11.5px] uppercase tracking-[0.08em] text-faint">{project.id === 'megatron' ? 'Featured · ' : ''}{project.category}{project.website && <LiveBadge />}</span>
     <Arrow />
     <h3 className="relative m-0 mt-2 text-[22px] font-semibold tracking-[-0.02em] text-fg">{project.title}</h3>
     <p className="relative m-0 mt-2 max-w-[560px] text-[14.5px] leading-relaxed text-muted">{project.summary}</p>
@@ -46,8 +60,24 @@ function ProjectCard({ project, span, art }: { project: Project; span: string; a
     {art && <div className={`bento-art bento-art-${project.id} relative mt-5 flex-1 overflow-hidden rounded-xl`}><ProjectArt id={project.id} /></div>}
     {project.id === 'pneumonet' && <PneumoComparison />}
     {project.metric && project.id !== 'pneumonet' && !art && <p className="relative m-0 mt-auto flex items-baseline gap-2 pt-5"><b className="text-[28px] font-semibold tracking-[-0.03em] text-fg">{project.metric.value}</b><span className="text-[12.5px] text-muted">{project.metric.label}</span></p>}
-    <span className="relative mt-4 text-[13px] font-medium text-accent-text">{caseStudy ? 'Read the case study' : project.website ? 'Open the live project' : 'View the source'} →</span>
+    <div className="relative mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium">
+      <span aria-hidden="true" className="text-accent-text">{action} →</span>
+      {separateLiveLink && <a href={project.website} className="relative z-[2] text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent-text">Live demo ↗<span className="sr-only"> for {project.title}</span></a>}
+    </div>
   </SpotlightCard>;
+}
+
+/** PneumoNet runs in the page; the other live apps are linked from their cards above. */
+function PneumoNetTryIt() {
+  const pneumonet = byId('pneumonet');
+  return <div id="demos" className="mt-3.5 scroll-mt-28 rounded-2xl border border-border bg-surface p-5 shadow-soft">
+    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+      <h3 className="m-0 text-[19px] font-semibold tracking-[-0.015em] text-fg">Try PneumoNet in your browser <span className="font-mono text-[11.5px] font-normal uppercase tracking-[0.08em] text-faint">· ResNet50 · Grad-CAM</span></h3>
+      {pneumonet?.metric && <p className="m-0 text-[13px] text-muted"><b className="text-fg">{pneumonet.metric.value}</b> {pneumonet.metric.label}</p>}
+    </div>
+    <PneumoNetEmbed />
+    <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-faint">An educational model, not a medical device. Don’t use it for diagnosis.</p>
+  </div>;
 }
 
 export function Work() {
@@ -55,7 +85,7 @@ export function Work() {
   const shown = [...LAYOUT.map(item => byId(item.id)), pingback].filter((project): project is Project => Boolean(project));
   const counts = Object.fromEntries(PROJECT_ROLES.map(role => [role, projectsForLens(shown, role).length])) as Record<ProjectRole, number>;
   return <section id="work" className="scroll-mt-24 pt-28">
-    <SectionHeading eyebrow="02 / Selected work" title={<>Things I’ve built,<br />and what they measured.</>} aside="Each card opens a case study, a live demo or the source, with the numbers and the limits." />
+    <SectionHeading eyebrow="02 / Selected work" title={<>Things I’ve built,<br />and what they measured.</>} aside="Each card opens a case study, a live app or the source, with the numbers and the limits." />
     <WorkLens counts={counts} total={shown.length}>
     <div className="grid grid-cols-1 gap-3.5 lg:auto-rows-[minmax(230px,auto)] lg:grid-cols-6">
       {LAYOUT.map(item => { const project = byId(item.id); return project ? <ProjectCard key={project.id} project={project} span={item.span} art={item.art} /> : null; })}
@@ -67,5 +97,6 @@ export function Work() {
       <span aria-hidden="true" className="text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text">↗</span>
     </a>}
     </WorkLens>
+    <PneumoNetTryIt />
   </section>;
 }

@@ -13,7 +13,7 @@ const card = 'rounded-2xl border border-border bg-surface p-6 shadow-soft md:p-7
 export function About() {
   return <>
     <section id="about" className="scroll-mt-24 pt-28">
-      <SectionHeading eyebrow="04 / About" title={<>Curiosity, with <em className="font-serif font-normal text-accent-text">a practical side.</em></>} aside={profile.location} />
+      <SectionHeading eyebrow="03 / About" title={<>Curiosity, with <em className="font-serif font-normal text-accent-text">a practical side.</em></>} aside={profile.location} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className={card}>
           <p className="m-0 text-[17px] leading-relaxed text-fg">{profile.bio}</p>

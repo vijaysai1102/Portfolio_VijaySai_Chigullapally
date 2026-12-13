@@ -22,7 +22,7 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `725444ebe168f25da0656fa5f6d75d8fdb48f333f710c6e5ea33efbbbe5c6193`.
+Content fingerprint (SHA-256, text line endings normalized): `45a481baeaa8bb3826845789c362a78169df3ac3ac7ef9e4a90bd8c5d1dc975f`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
@@ -53,7 +53,6 @@ Content fingerprint (SHA-256, text line endings normalized): `725444ebe168f25da0
 - `src/components/header.tsx`
 - `src/components/hero.tsx`
 - `src/components/job-match.tsx`
-- `src/components/live-demos.tsx`
 - `src/components/megatron-demo-icons.tsx`
 - `src/components/megatron-demo.tsx`
 - `src/components/orbit-portrait.tsx`

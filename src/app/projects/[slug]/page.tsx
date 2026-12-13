@@ -89,7 +89,7 @@ function RelatedWork({ current }: { current: Project }) {
   return <section className="border-t border-border py-16">
     <p className="m-0 flex items-center gap-3 font-mono text-[11.5px] font-medium uppercase leading-none tracking-[0.1em] text-accent-text before:h-px before:w-6 before:bg-current">Keep exploring</p>
     <div className="mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-      {related.map(item => <SpotlightCard key={item.id} href={projectHref(item)} className="min-h-[200px]">
+      {related.map(item => <SpotlightCard key={item.id} href={projectHref(item)} label={item.title} className="min-h-[200px]">
         <span className="relative font-mono text-[11px] uppercase tracking-[0.08em] text-faint">{item.category}</span>
         <h3 className="relative m-0 mt-2 text-[20px] font-semibold tracking-[-0.02em] text-fg">{item.title} <span aria-hidden="true" className="text-muted transition group-hover:text-accent-text">↗</span></h3>
         <p className="relative m-0 mt-2 line-clamp-3 text-[14px] leading-relaxed text-muted">{item.summary}</p>
