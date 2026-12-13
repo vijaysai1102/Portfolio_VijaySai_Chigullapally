@@ -303,13 +303,19 @@ test('core stack is a curated subset of the supplied skills, with no duplicates'
   for (const skill of profile.coreSkills) assert.ok(supplied.has(skill), `${skill} must come from the supplied skills`);
   assert.equal(new Set(profile.coreSkills).size, profile.coreSkills.length);
 });
+/** A disclosure's toggle sits after its last folded item, so "Show less" ends the expanded list instead of splitting it. */
+function assertToggleFollows(html: string, lastFoldedText: string, collapsedLabel: string) {
+  const toggle = html.search(/<button[^>]*aria-expanded="false"/);
+  assert.ok(toggle >= 0, 'a collapsed toggle button exists');
+  assert.match(html.slice(toggle), new RegExp(`^<button[^>]*aria-controls="[^"]+"[^>]*>[^]*?${collapsedLabel}`), 'the toggle names what it reveals and the region it controls');
+  assert.ok(html.indexOf(lastFoldedText) < toggle, 'the toggle comes after the last folded item');
+}
 test('compact credentials fold the tail behind a disclosure but keep every entry in the markup', () => {
   const entries = Array.from({ length: 6 }, (_, index) => ({ title: `Fixture certificate ${index + 1}`, issuer: 'Fixture issuer' }));
   const html = renderToStaticMarkup(createElement(CredentialSection, { title: 'Certifications', entries, compact: true, visible: 4 }));
-  assert.match(html, /<details/);
-  assert.match(html, /Show 2 more/);
+  assertToggleFollows(html, 'Fixture certificate 6', 'Show 2 more');
   for (const entry of entries) assert.ok(html.includes(entry.title), entry.title);
-  assert.equal(renderToStaticMarkup(createElement(CredentialSection, { title: 'Certifications', entries, compact: true })).includes('<details'), false, 'no folding unless asked');
+  assert.equal(renderToStaticMarkup(createElement(CredentialSection, { title: 'Certifications', entries, compact: true })).includes('aria-expanded'), false, 'no folding unless asked');
 });
 test('figure segments emphasize numbers without swallowing sentence punctuation', () => {
   const figures = (text: string) => figureSegments(text).filter(segment => segment.figure).map(segment => segment.text);
@@ -321,11 +327,10 @@ test('figure segments emphasize numbers without swallowing sentence punctuation'
 test('experience keeps every highlight in the markup, folding extras behind a disclosure', () => {
   const highlights = ['One.', 'Two.', 'Three.', 'Four hidden.', 'Five hidden.'];
   const html = renderToStaticMarkup(createElement(ExperienceSection, { entries: [{ organization: 'Fixture org', title: 'Fixture role', highlights }] }));
-  assert.match(html, /<details/);
-  assert.match(html, /Show 2 more/);
+  assertToggleFollows(html, 'Five hidden.', 'Show 2 more');
   for (const highlight of highlights) assert.ok(html.includes(highlight), highlight);
   const short = renderToStaticMarkup(createElement(ExperienceSection, { entries: [{ organization: 'Fixture org', title: 'Fixture role', highlights: highlights.slice(0, 4) }] }));
-  assert.equal(short.includes('<details'), false, 'a single extra highlight is shown rather than hidden behind a click');
+  assert.equal(short.includes('aria-expanded'), false, 'a single extra highlight is shown rather than hidden behind a click');
 });
 test('supplied certifications, graduation and contact answer from profile evidence', () => {
   const certifications = answerPlan({ messages: [{ role: 'user', text: 'Which certifications does he hold?' }] });
