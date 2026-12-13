@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { askGuide } from '@/lib/guide-bridge';
 import { THEME_STORAGE_KEY, parseTheme, type Theme } from '@/lib/theme';
+import { SparkIcon } from './spark-icon';
 
 const NAV_LINKS = [
   { href: '/#experience', label: 'Experience', matchesProjects: false },
@@ -11,10 +12,6 @@ const NAV_LINKS = [
   { href: '/#about', label: 'About', matchesProjects: false },
   { href: '/#contact', label: 'Contact', matchesProjects: false },
 ] as const;
-
-function SparkIcon({ size = 14 }: { size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m12 3 1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z" /></svg>;
-}
 
 /* The <html data-theme> attribute is the single source of truth: the boot script sets it before paint. */
 function subscribeToTheme(onChange: () => void) {

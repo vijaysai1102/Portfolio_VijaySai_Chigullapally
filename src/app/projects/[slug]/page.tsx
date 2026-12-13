@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Project } from '@/content/model';
-import { additionalWork, getProject, projects } from '@/content/portfolio';
+import { additionalWork, getProject, projectHref, projects } from '@/content/portfolio';
 import { ProjectArt } from '@/components/project-art';
 import { MegatronDemo } from '@/components/megatron-demo';
 import { AskGuideButton } from '@/components/ask-guide-button';
+import { BUTTON_ACCENT, BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/components/button-styles';
 import { SpotlightCard } from '@/components/spotlight-card';
 import { pageMetadata } from '@/lib/server/site';
 
@@ -19,7 +20,6 @@ const F1_REVIEWED_SOURCES = [
 ];
 const RELATED_COUNT = 3;
 const sectionNumber = (index: number) => String(index + 1).padStart(2, '0');
-const projectHref = (project: Project) => project.sections.length ? `/projects/${project.id}` : project.website ?? project.source;
 
 export const dynamicParams = false;
 export function generateStaticParams() { return projects.filter(project => project.sections.length).map(project => ({ slug: project.id })); }
@@ -28,8 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return project ? pageMetadata(project.title, project.summary, `/projects/${project.id}`) : {};
 }
 
-const button = 'inline-flex h-11 items-center gap-2 rounded-xl border px-[18px] text-[14px] font-medium no-underline transition hover:-translate-y-px';
-
 function CaseHeader({ project }: { project: Project }) {
   return <header className="grid grid-cols-1 items-end gap-10 pb-12 pt-6 lg:grid-cols-[minmax(0,1fr)_320px]">
     <div>
@@ -37,9 +35,9 @@ function CaseHeader({ project }: { project: Project }) {
       <h1 className="m-0 mt-5 text-[clamp(44px,7vw,84px)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg">{project.title}</h1>
       <p className="m-0 mt-5 max-w-[640px] text-[19px] leading-relaxed text-muted">{project.summary}</p>
       <div className="mt-7 flex flex-wrap gap-2.5">
-        <a className={`${button} border-fg bg-fg text-bg`} href={project.source}>View the source ↗</a>
-        {project.website && <a className={`${button} border-border-strong text-fg`} href={project.website}>{project.id === 'megatron' ? 'Product website' : 'Open the app'} ↗</a>}
-        <AskGuideButton className={`${button} border-accent-text/40 bg-accent-soft text-accent-text`} question={`Explain ${project.title} in two sentences.`}>✦ Ask the guide</AskGuideButton>
+        <a className={BUTTON_PRIMARY} href={project.source}>View the source ↗</a>
+        {project.website && <a className={BUTTON_SECONDARY} href={project.website}>{project.id === 'megatron' ? 'Product website' : 'Open the app'} ↗</a>}
+        <AskGuideButton className={BUTTON_ACCENT} question={`Explain ${project.title} in two sentences.`}>✦ Ask the guide</AskGuideButton>
       </div>
     </div>
     <aside className="rounded-2xl border border-border bg-surface p-6 shadow-soft">

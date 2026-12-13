@@ -1,4 +1,4 @@
-import { parseProject, publicUrl, type Credential, type Experience } from './model';
+import { parseProject, publicUrl, type Credential, type Experience, type Project } from './model';
 
 export const profile = {
   name: 'Vijay Sai Chigullapally', shortName: 'Vijay Sai', role: 'AI Full Stack Engineer',
@@ -108,6 +108,8 @@ export const projects = [
 ].map(parseProject);
 
 export const getProject = (id: string) => projects.find(project => project.id === id);
+/** Where a project card leads: its case study when one exists, otherwise the live app, otherwise the source. */
+export const projectHref = (project: Project) => project.sections.length ? `/projects/${project.id}` : project.website ?? project.source;
 export const additionalWork = [
   { id: 'pneumonet', title: 'PneumoNet', roles: ['ml'], category: 'Machine learning',
     summary: 'Pneumonia detection from chest X-rays: a fine-tuned ResNet50 compared against a from-scratch CNN, explained with Grad-CAM, SHAP and LIME, and deployed as a live demo.',

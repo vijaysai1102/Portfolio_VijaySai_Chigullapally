@@ -2,6 +2,7 @@
 import { useEffect, useId, useState } from 'react';
 import { MAX_MESSAGE_CHARS } from '@/lib/chat-contract';
 import { askGuide, openJobMatch } from '@/lib/guide-bridge';
+import { SparkIcon } from './spark-icon';
 
 const ROTATING_PLACEHOLDERS = [
   'Ask what Vijay built at NovaChat…',
@@ -15,10 +16,6 @@ const SUGGESTIONS = [
   { label: 'NovaChat impact', question: 'What did Vijay build at NovaChat AI?' },
   { label: 'Strongest ML project', question: 'What is the strongest machine learning project in this portfolio?' },
 ] as const;
-
-function SparkIcon() {
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m12 3 1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z" /></svg>;
-}
 
 /** Hero entry point to the grounded guide: questions open the guide dialog, which owns the conversation. */
 export function AskPanel() {
@@ -37,7 +34,7 @@ export function AskPanel() {
   }
   return <div className="mt-6 w-full max-w-[600px] rounded-2xl border border-border-strong bg-surface shadow-soft transition focus-within:border-accent-text focus-within:shadow-[0_0_0_4px_var(--accent-soft)]">
     <form className="relative flex items-center gap-2.5 py-2 pl-4 pr-2" onSubmit={event => { event.preventDefault(); submit(draft); }}>
-      <span className="text-accent-text"><SparkIcon /></span>
+      <span className="text-accent-text"><SparkIcon size={18} /></span>
       <label htmlFor={inputId} className="sr-only">Ask the AI guide about Vijay’s work; answers cite this site’s sources</label>
       <input id={inputId} value={draft} maxLength={MAX_MESSAGE_CHARS} autoComplete="off" onChange={event => setDraft(event.target.value)}
         className="h-11 min-w-0 flex-1 border-0 bg-transparent text-[15.5px] text-fg outline-none" />
