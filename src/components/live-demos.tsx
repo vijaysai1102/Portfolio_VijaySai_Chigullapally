@@ -14,7 +14,7 @@ export function LiveDemos() {
   const all = [...projects, ...additionalWork];
   const pneumonet = all.find(project => project.id === 'pneumonet');
   return <section id="demos" className="scroll-mt-24 pt-28">
-    <SectionHeading eyebrow="02 / Try it live" title={<>Don’t take my word for it. <em className="font-serif font-normal text-accent-text">Run it.</em></>} aside="Real deployments, not screenshots. Each one runs on its own hosting." />
+    <SectionHeading eyebrow="03 / Try it live" title={<>Don’t take my word for it. <em className="font-serif font-normal text-accent-text">Run it.</em></>} aside="Real deployments, not screenshots. Each one runs on its own hosting." />
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="rounded-2xl border border-border bg-surface p-5 shadow-soft">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">

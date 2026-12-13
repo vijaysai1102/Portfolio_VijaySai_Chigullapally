@@ -1,5 +1,4 @@
 import { profile } from '@/content/portfolio';
-import { ExperienceSection } from './experience';
 import { CredentialSection } from './credentials';
 import { SectionHeading } from './section-heading';
 
@@ -13,10 +12,6 @@ const card = 'rounded-2xl border border-border bg-surface p-6 shadow-soft md:p-7
 
 export function About() {
   return <>
-    <section id="experience" className="scroll-mt-24 pt-28">
-      <SectionHeading eyebrow="03 / Experience" title="Where the work happened." aside="Production AI systems, machine learning research, and the data plumbing in between." />
-      <ExperienceSection entries={profile.experience} />
-    </section>
     <section id="about" className="scroll-mt-24 pt-28">
       <SectionHeading eyebrow="04 / About" title={<>Curiosity, with <em className="font-serif font-normal text-accent-text">a practical side.</em></>} aside={profile.location} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">

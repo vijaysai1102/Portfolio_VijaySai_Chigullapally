@@ -11,6 +11,7 @@ import { activityHeatmap, demoViewFromHash, filterDemo, HEAT_LEVELS, isDemoView,
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ExperienceSection } from '../src/components/experience';
+import { figureSegments, groupByOrganization } from '../src/lib/experience';
 import { CredentialSection } from '../src/components/credentials';
 import { OrbitPortrait } from '../src/components/orbit-portrait';
 import { dotVisible, photoMask, samplePortraitDots, scanLineY } from '../src/lib/portrait-scan';
@@ -269,6 +270,29 @@ test('experience omits empty data and renders every supplied highlight', () => {
   assert.match(html, /Synthetic fixture organization/);
   assert.match(html, /First development-only highlight/);
   assert.match(html, /Second development-only highlight/);
+});
+test('consecutive roles at one organization share a block, in order', () => {
+  const role = (organization: string, title: string) => ({ organization, title, highlights: ['x'] });
+  const groups = groupByOrganization([role('A', 'Lead'), role('B', 'Engineer'), role('B', 'Intern'), role('A', 'Earlier')]);
+  assert.deepEqual(groups.map(group => [group.organization, group.roles.map(item => item.title)]), [['A', ['Lead']], ['B', ['Engineer', 'Intern']], ['A', ['Earlier']]]);
+  assert.deepEqual(groupByOrganization([]), []);
+  assert.deepEqual(groupByOrganization(profile.experience).map(group => group.organization), ['NovaChat AI', 'University of North Texas', 'Saras Analytics']);
+});
+test('figure segments emphasize numbers without swallowing sentence punctuation', () => {
+  const figures = (text: string) => figureSegments(text).filter(segment => segment.figure).map(segment => segment.text);
+  assert.deepEqual(figures('Convert at 42%, against 6.6% at 12× the revenue, across 40+ accounts.'), ['42%', '6.6%', '12×', '40+']);
+  assert.deepEqual(figures('A 214K-row ledger over 100M+ records and 500GB+ of data, about 1,460 runs.'), ['214K', '100M+', '500GB+', '1,460']);
+  assert.deepEqual(figures('No figures here.'), []);
+  assert.equal(figureSegments('Shipped 265 merged pull requests.').map(segment => segment.text).join(''), 'Shipped 265 merged pull requests.', 'segments rebuild the original text');
+});
+test('experience keeps every highlight in the markup, folding extras behind a disclosure', () => {
+  const highlights = ['One.', 'Two.', 'Three.', 'Four hidden.', 'Five hidden.'];
+  const html = renderToStaticMarkup(createElement(ExperienceSection, { entries: [{ organization: 'Fixture org', title: 'Fixture role', highlights }] }));
+  assert.match(html, /<details/);
+  assert.match(html, /Show 2 more/);
+  for (const highlight of highlights) assert.ok(html.includes(highlight), highlight);
+  const short = renderToStaticMarkup(createElement(ExperienceSection, { entries: [{ organization: 'Fixture org', title: 'Fixture role', highlights: highlights.slice(0, 4) }] }));
+  assert.equal(short.includes('<details'), false, 'a single extra highlight is shown rather than hidden behind a click');
 });
 test('supplied certifications, graduation and contact answer from profile evidence', () => {
   const certifications = answerPlan({ messages: [{ role: 'user', text: 'Which certifications does he hold?' }] });

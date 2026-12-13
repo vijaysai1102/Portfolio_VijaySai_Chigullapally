@@ -54,8 +54,8 @@ export function Work() {
   const pingback = byId('pingback');
   const shown = [...LAYOUT.map(item => byId(item.id)), pingback].filter((project): project is Project => Boolean(project));
   const counts = Object.fromEntries(PROJECT_ROLES.map(role => [role, projectsForLens(shown, role).length])) as Record<ProjectRole, number>;
-  return <section id="work" className="scroll-mt-24 pt-24">
-    <SectionHeading eyebrow="01 / Selected work" title={<>Things I’ve built,<br />and what they measured.</>} aside="Each card opens a case study, a live demo or the source, with the numbers and the limits." />
+  return <section id="work" className="scroll-mt-24 pt-28">
+    <SectionHeading eyebrow="02 / Selected work" title={<>Things I’ve built,<br />and what they measured.</>} aside="Each card opens a case study, a live demo or the source, with the numbers and the limits." />
     <WorkLens counts={counts} total={shown.length}>
     <div className="grid grid-cols-1 gap-3.5 lg:auto-rows-[minmax(230px,auto)] lg:grid-cols-6">
       {LAYOUT.map(item => { const project = byId(item.id); return project ? <ProjectCard key={project.id} project={project} span={item.span} art={item.art} /> : null; })}
