@@ -82,6 +82,14 @@ try {
   const missingHtml = await missing.text();
   assert.match(missingHtml, /Back to the studio/);
   checkDocument(missingHtml, '/no-such-page');
+  // A published résumé is linked from the page and served as a PDF; without one the route is absent, never a dead link.
+  const resumeRoute = await fetch(`${origin}/resume`, { redirect: 'manual' });
+  if (html.includes('href="/resume"')) {
+    assert.equal(resumeRoute.status, 307, 'résumé route redirects');
+    const resumeFile = await fetch(new URL(resumeRoute.headers.get('location'), origin));
+    assert.equal(resumeFile.status, 200, 'résumé file is served');
+    assert.match(resumeFile.headers.get('content-type') ?? '', /application\/pdf/, 'résumé is a PDF');
+  } else assert.equal(resumeRoute.status, 404, 'no résumé route until one is published');
   assert.ok(html.includes('id="project-living-campus"'), 'Living Campus is discoverable from selected work');
   // Cards hold a full-card overlay link as their first child, so they can also carry a separate live-demo link.
   assert.match(html, /<div\b[^>]*\bid="project-f1-rag"[^>]*>\s*<a\b[^>]*\bhref="\/projects\/f1-rag"/, 'F1 is discoverable from selected work');

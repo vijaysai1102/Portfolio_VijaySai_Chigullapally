@@ -9,6 +9,8 @@ import { Guide } from '@/components/guide';
 import { JobMatch } from '@/components/job-match';
 import { pageMetadata } from '@/lib/server/site';
 import { themeBootScript } from '@/lib/theme';
+import { profile } from '@/content/portfolio';
+import { RESUME_ROUTE } from '@/lib/resume';
 
 export const metadata: Metadata = {
   ...pageMetadata('Vijay Sai Chigullapally — AI Full Stack Engineer', 'AI Full Stack Engineer building LLM products end to end: production AI features at NovaChat AI, ML research at UNT, and open-source developer tools like Megatron.', '/'),
@@ -18,6 +20,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" data-theme="light" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: themeBootScript }} /></head>
-    <body className="font-sans"><Header />{children}<Footer /><Guide /><JobMatch /><Analytics /></body>
+    <body className="font-sans"><Header resumeHref={profile.resume ? RESUME_ROUTE : undefined} />{children}<Footer /><Guide /><JobMatch /><Analytics /></body>
   </html>;
 }

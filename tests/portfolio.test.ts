@@ -16,7 +16,8 @@ import { CredentialSection } from '../src/components/credentials';
 import { OrbitPortrait } from '../src/components/orbit-portrait';
 import { dotVisible, photoMask, samplePortraitDots, scanLineY } from '../src/lib/portrait-scan';
 import { emailHref, resumeHref } from '../src/lib/contact';
-import { knowledge, selectEvidence } from '../src/lib/knowledge';
+import { knowledge, selectEvidence, unpublishedTopic } from '../src/lib/knowledge';
+import { RESUME_ROUTE, resumeResponse } from '../src/lib/resume';
 import { parseChatRequest } from '../src/lib/chat-contract';
 import { streamGemini } from '../src/lib/server/gemini';
 import { readChatRequest } from '../src/lib/server/request';
@@ -225,6 +226,24 @@ test('guide can explain the existing sample explorer without an active demo view
   assert.match(evidence.text, /code-review/);
   assert.match(evidence.text, /Plugins view/);
   assert.match(evidence.text, /usage/i);
+});
+test('the stable résumé route redirects to the published PDF, and is absent until one exists', async () => {
+  assert.equal(RESUME_ROUTE, '/resume');
+  const missing = resumeResponse(undefined);
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get('location'), null);
+  const local = resumeResponse('/vijay-resume-2026-12.pdf');
+  assert.equal(local.status, 307);
+  assert.equal(local.headers.get('location'), '/vijay-resume-2026-12.pdf');
+  assert.equal(resumeResponse('https://example.com/cv.pdf').headers.get('location'), 'https://example.com/cv.pdf');
+  assert.throws(() => resumeResponse('//outside.example/resume.pdf'), /resume/i, 'unsafe destinations are rejected, not redirected');
+  if (profile.resume) assert.equal(resumeResponse(profile.resume).status, 307, 'the configured résumé is a valid destination');
+});
+test('résumé questions are recognized with or without accents, and as CV', () => {
+  for (const question of ['Can I see his resume?', 'Can I see his résumé?', 'Does he have a CV?']) assert.equal(unpublishedTopic(question), !profile.resume, question);
+  assert.equal(unpublishedTopic('Has he resumed work on Megatron?'), false, 'other words are not résumé requests');
+  assert.equal(guideAction('resume')?.href, profile.resume ? RESUME_ROUTE : undefined, 'the guide offers the résumé only once it is published');
+  assert.deepEqual(actionsFromAnswer('', 'Open his résumé').map(action => action.href), profile.resume ? [RESUME_ROUTE] : []);
 });
 test('contact links reject mail-header injection and unsafe resume paths', () => {
   assert.throws(() => emailHref('person@example.com?bcc=other@example.com'), /email/i);

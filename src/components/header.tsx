@@ -34,7 +34,8 @@ function useTheme() {
 
 const pill = 'inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-[13.5px] no-underline transition-colors';
 
-export function Header() {
+/** `resumeHref` is passed in rather than read from content, so the whole portfolio stays out of this client bundle. */
+export function Header({ resumeHref }: { resumeHref?: string }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -59,13 +60,15 @@ export function Header() {
   const links = NAV_LINKS.map(link => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}
     aria-current={link.matchesProjects && pathname.startsWith('/projects') ? 'page' : undefined}
     className={`${pill} text-muted hover:text-fg aria-[current=page]:bg-surface-2 aria-[current=page]:text-fg`}>{link.label}</Link>);
+  // A plain anchor: the route redirects to a PDF, which client-side navigation cannot render.
+  const resumeLink = (className: string) => resumeHref && <a href={resumeHref} onClick={() => setOpen(false)} className={`${pill} text-muted hover:text-fg ${className}`}>Résumé</a>;
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="pointer-events-none fixed inset-x-0 top-4 z-40 flex justify-center px-4">
       <nav aria-label="Main navigation" className="pointer-events-auto relative flex items-center gap-1 rounded-full border border-border bg-surface/80 p-1.5 shadow-soft backdrop-blur-xl backdrop-saturate-150">
         <Link href="/#home" className={`${pill} font-semibold text-fg`} aria-label="Vijay Sai — home">vijay<span className="-ml-2 text-accent-text">.</span></Link>
-        <div className="hidden items-center gap-1 sm:flex">{links}</div>
+        <div className="hidden items-center gap-1 sm:flex">{links}{resumeLink('hidden md:inline-flex')}</div>
         <button ref={menuButton} type="button" className={`${pill} text-muted hover:text-fg sm:hidden`} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         <button type="button" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg [&>svg]:max-w-none">
           {theme === 'dark'
@@ -76,7 +79,7 @@ export function Header() {
           <SparkIcon />Ask AI<kbd className="hidden rounded border border-bg/30 px-1.5 font-mono text-[11px] opacity-75 md:inline">⌘K</kbd>
         </button>
         <div id="site-menu" hidden={!open} className="absolute inset-x-0 top-[calc(100%+8px)] rounded-2xl border border-border bg-surface p-2 shadow-soft sm:hidden">
-          <div className="flex flex-col">{links}</div>
+          <div className="flex flex-col">{links}{resumeLink('')}</div>
         </div>
       </nav>
     </header>

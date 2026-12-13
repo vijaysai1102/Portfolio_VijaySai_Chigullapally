@@ -1,14 +1,15 @@
 import { profile } from '@/content/portfolio';
-import { emailHref, resumeHref } from '@/lib/contact';
+import { emailHref } from '@/lib/contact';
 import { AskPanel } from './ask-panel';
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from './button-styles';
+import { ResumeButton } from './resume-button';
 import { OrbitPortrait } from './orbit-portrait';
 
 /** Direct actions come before the guide, so a visitor who does not want to chat still has a next step. */
 function HeroActions() {
   return <div className="mt-8 flex flex-wrap gap-2.5">
     <a className={BUTTON_PRIMARY} href="#work">See my work <span aria-hidden="true">↓</span></a>
-    {profile.resume && <a className={BUTTON_SECONDARY} href={resumeHref(profile.resume)}>Résumé</a>}
+    {profile.resume && <ResumeButton />}
     {profile.email && <a className={BUTTON_SECONDARY} href={emailHref(profile.email)}>Email me</a>}
     <a className={BUTTON_SECONDARY} href={profile.linkedin}>LinkedIn ↗</a>
   </div>;

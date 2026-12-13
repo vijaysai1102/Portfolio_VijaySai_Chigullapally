@@ -81,7 +81,7 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `3fe670212464e9230db4584bb87bb187351427d11abf28640ba1d6ed7bb0bb18`.
+Content fingerprint (SHA-256, text line endings normalized): `6e4577f53acfdf95cd31f1089b689395458c1b28366f5431edd189acebfb1c50`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
@@ -96,6 +96,7 @@ Content fingerprint (SHA-256, text line endings normalized): `3fe670212464e9230d
 - `src/app/not-found.tsx`
 - `src/app/page.tsx`
 - `src/app/projects/[slug]/page.tsx`
+- `src/app/resume/route.ts`
 - `src/app/robots.ts`
 - `src/app/share/route.tsx`
 - `src/app/sitemap.ts`
@@ -118,6 +119,7 @@ Content fingerprint (SHA-256, text line endings normalized): `3fe670212464e9230d
 - `src/components/pneumonet-embed.tsx`
 - `src/components/primitives.tsx`
 - `src/components/project-art.tsx`
+- `src/components/resume-button.tsx`
 - `src/components/scanned-portrait.tsx`
 - `src/components/section-heading.tsx`
 - `src/components/show-more.tsx`
@@ -146,6 +148,7 @@ Content fingerprint (SHA-256, text line endings normalized): `3fe670212464e9230d
 - `src/lib/match-contract.ts`
 - `src/lib/match.ts`
 - `src/lib/portrait-scan.ts`
+- `src/lib/resume.ts`
 - `src/lib/role-lens.ts`
 - `src/lib/server/ai.ts`
 - `src/lib/server/gemini.ts`

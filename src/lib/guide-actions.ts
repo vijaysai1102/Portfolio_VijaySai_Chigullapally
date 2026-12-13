@@ -1,11 +1,13 @@
-import { additionalWork, projects } from '@/content/portfolio';
+import { additionalWork, profile, projects } from '@/content/portfolio';
 import { DEMO_VIEW_LABELS, demoViews } from './demo';
+import { RESUME_QUERY, RESUME_ROUTE } from './resume';
 export type GuideAction = Readonly<{ id: string; label: string; href: string }>;
 export const guideActions: readonly GuideAction[] = [
   { id: 'work', label: 'Explore all work', href: '/#work' },
   { id: 'about', label: 'About Vijay', href: '/#about' },
   { id: 'demos', label: 'Try PneumoNet live', href: '/#demos' },
   { id: 'contact', label: 'Open contact links', href: '/#contact' },
+  ...(profile.resume ? [{ id: 'resume', label: 'Open the résumé (PDF)', href: RESUME_ROUTE }] : []),
   ...projects.flatMap(project => [
     { id: project.id, label: `Open ${project.title}`, href: `/projects/${project.id}` },
     { id: `highlight-${project.id}`, label: `Highlight ${project.title}`, href: `/#project-${project.id}` },
@@ -33,6 +35,7 @@ function requestedActions(question: string, currentProject?: string): GuideActio
   const views = demoViews.filter(view => words.has(view));
   const sampleRequested = project?.id === 'megatron' || (!project && (currentProject === 'megatron' || words.has('sample') || words.has('demo')));
   if (views.length && sampleRequested) return registeredActions(views.map(view => `demo-${view}`));
+  if (RESUME_QUERY.test(request)) return registeredActions(['resume']);
   if (project) return registeredActions([words.has('highlight') ? `highlight-${project.id}` : project.id]);
   if (words.has('work') || words.has('projects')) return registeredActions(['work']);
   if (words.has('contact') || words.has('connect')) return registeredActions(['contact']);

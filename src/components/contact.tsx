@@ -1,7 +1,8 @@
 import { profile } from '@/content/portfolio';
-import { emailHref, resumeHref } from '@/lib/contact';
+import { emailHref } from '@/lib/contact';
 import { AskGuideButton, JobMatchButton } from './ask-guide-button';
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from './button-styles';
+import { ResumeButton } from './resume-button';
 
 const quietAction = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-[13px] text-muted transition hover:border-border-strong hover:text-fg';
 
@@ -17,7 +18,7 @@ export function Contact() {
         {profile.email && <a className={BUTTON_PRIMARY} href={emailHref(profile.email)}>Email me</a>}
         <a className={profile.email ? BUTTON_SECONDARY : BUTTON_PRIMARY} href={profile.linkedin}>LinkedIn ↗</a>
         <a className={BUTTON_SECONDARY} href={profile.github}>GitHub ↗</a>
-        {profile.resume && <a className={BUTTON_SECONDARY} href={resumeHref(profile.resume)}>Résumé</a>}
+        {profile.resume && <ResumeButton />}
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-5">
         <span className="mr-1 text-[13px] text-faint">Prefer to check first?</span>

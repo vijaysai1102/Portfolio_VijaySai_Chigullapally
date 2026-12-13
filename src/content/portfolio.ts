@@ -66,6 +66,8 @@ export const profile = {
   ],
   /** Shown first on the page: the skills the experience and projects above actually demonstrate. The full list stays below and in the guide. */
   coreSkills: ['Python', 'TypeScript', 'SQL', 'LLM agents', 'RAG', 'Model Context Protocol', 'Gemini', 'PyTorch', 'scikit-learn', 'XGBoost', 'Apache Spark', 'Kafka', 'PostgreSQL', 'Redis', 'Snowflake', 'React', 'Next.js', 'Node.js', 'Electron', 'Docker', 'GitHub Actions'] as readonly string[],
+  // A PDF under public/ (for example '/vijay-sai-chigullapally-resume-2026-12.pdf') or an HTTPS URL. Setting it shows the
+  // Résumé buttons and header link, enables /resume and tells the guide. Give each new version a new file name: the CDN caches by URL.
   resume: undefined as string | undefined,
   email: 'vijaysaichigullapally1@gmail.com' as string | undefined,
   // A transparent cut-out of the supplied studio headshot; its intrinsic size reserves the frame before it loads.

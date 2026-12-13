@@ -2,6 +2,7 @@ import { additionalWork, homeHighlights, profile, projects } from '@/content/por
 import type { ProjectRole } from '@/content/model';
 import { ROLE_LENSES } from './role-lens';
 import { demoGuideSummary } from './demo';
+import { RESUME_QUERY, RESUME_ROUTE } from './resume';
 export type Evidence = { id: string; title: string; url: string; text: string; reviewedAt: string };
 const REVIEWED_AT = '2026-11-14';
 const PROJECT_REVIEW_DATES: Readonly<Record<string, string>> = {
@@ -51,7 +52,7 @@ export const knowledge: Evidence[] = [...projects, ...additionalWork].map(projec
     ...profile.education.map(entry => `Education: ${entry.title}${entry.issuer ? `, ${entry.issuer}` : ''}${entry.date ? `; recorded study dates: ${entry.date}` : ''}${entry.gpa ? `; GPA: ${entry.gpa}` : ''}${entry.status ? `; status: ${entry.status}` : '. Current enrollment status is not supplied by this dated record'}.${entry.details ? ` ${entry.details}` : ''}`),
     ...profile.certifications.map(entry => `Certification: ${entry.title}${entry.issuer ? `, ${entry.issuer}` : ''}${entry.date ? `, ${entry.date}` : ''}.`),
     ...(profile.email ? [`Public email: ${profile.email}.`] : []),
-    ...(profile.resume ? [`Public resume: ${profile.resume}.`] : []),
+    ...(profile.resume ? [`Public résumé (PDF): ${RESUME_ROUTE}.`] : []),
   ].join('\n'),
 }]);
 const profileEvidence = () => knowledge.filter(entry => entry.id === PROFILE_ID);
@@ -66,7 +67,7 @@ export function unpublishedTopic(query: string, currentProject?: string): boolea
     [EDUCATION_QUERY, profile.education.length === 0 && !fictionalCampusContext(query, currentProject)],
     [/\b(certifications?|credentials?|certified)\b/i, profile.certifications.length === 0],
     [/\bemail\b/i, !profile.email],
-    [/\bresume\b/i, !profile.resume],
+    [RESUME_QUERY, !profile.resume],
     [/\bportrait\b/i, !profile.portrait],
   ];
   return missingTopics.some(([pattern, missing]) => missing && pattern.test(query));
@@ -85,7 +86,7 @@ export function selectEvidence(query: string, currentProject?: string): Evidence
   const named = namedProjects(query);
   const current = knowledge.find(entry => entry.id === currentProject);
   // On a project page, "what stack does this use?" is about the page; it is about Vijay only when he is named or implied.
-  const aboutVijay = EMPLOYMENT_QUERY.test(query) || (PROFILE_QUERY.test(query) && (!current || PERSON_QUERY.test(query)));
+  const aboutVijay = EMPLOYMENT_QUERY.test(query) || ((PROFILE_QUERY.test(query) || RESUME_QUERY.test(query)) && (!current || PERSON_QUERY.test(query)));
   if (named.length) return [...named.slice(0, MAX_PRIMARY_SOURCES - 1), ...(aboutVijay ? profileEvidence() : [])];
   if (aboutVijay) return [...profileEvidence(), ...(current ? [current] : [])];
   if (current) return [current];
