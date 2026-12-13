@@ -67,9 +67,17 @@
   @media (prefers-reduced-motion: reduce) { [data-lens] [data-roles] { transition: none; } }
 }
 
-/* Theme bridge: maps hard-coded cream colors in legacy guide/case styles onto theme tokens until those
-   surfaces are redesigned. Sits above the legacy layer so both light and dark themes stay legible. */
+/* Project artwork palettes. Each illustration keeps its own hue (lilac campus, teal weather, olive F1) and gets a
+   dark counterpart, so the pastel panels no longer glare in dark mode. Sits above the legacy layer's fixed colours. */
 @layer components {
+  .campus-art { --art-bg: #ede8f2; --art-edge: #d8cfe1; --art-ink: #625075; --art-line: #c9bfd5; --art-fill: #e1d9e9; --art-node: #f8f5fa; --art-node-edge: #b2a3bf; --art-pill: #625075; --art-pill-ink: #f8f5fa; }
+  .weather-art { --art-bg: #e6edef; --art-edge: #d7e0e0; --art-ink: #46646a; --art-line: #cad7d8; --art-fill: #8eb2ba; --art-strong: #456d77; --art-soft: #91aab0; }
+  .f1-art { --art-bg: #e7eadd; --art-edge: #d5dbc8; --art-ink: #456436; --art-line: #c9d0bb; --art-strong: #52713e; --art-node: #f5f3ee; }
+  [data-theme=dark] .campus-art { --art-bg: #1a1720; --art-edge: #2c2634; --art-ink: #cdbde0; --art-line: #4b4058; --art-fill: #2a2433; --art-node: #211c28; --art-node-edge: #75648a; --art-pill: #cdbde0; --art-pill-ink: #1a1720; }
+  [data-theme=dark] .weather-art { --art-bg: #121a1c; --art-edge: #22302f; --art-ink: #a3c4cb; --art-line: #26373a; --art-fill: #8eb2ba; --art-strong: #8fc3cf; --art-soft: #5d7f87; }
+  [data-theme=dark] .f1-art { --art-bg: #151910; --art-edge: #262d1f; --art-ink: #bcd598; --art-line: #2d3625; --art-strong: #93b56e; --art-node: #0f120c; }
+  :is(.campus-art, .weather-art, .f1-art) { background: var(--art-bg); border-top-color: var(--art-edge); }
+  :is(.campus-art, .weather-art, .f1-art) :is(.art-caption, .art-chart-key) { color: var(--art-ink); }
 }
 
 @layer legacy {
