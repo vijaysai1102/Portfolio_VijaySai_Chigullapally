@@ -2,6 +2,7 @@ import { profile } from '@/content/portfolio';
 import { publicUrl, type Experience } from '@/content/model';
 import { figureSegments, groupByOrganization } from '@/lib/experience';
 import { SectionHeading } from './section-heading';
+import { ShowMore } from './show-more';
 import { TimelineRail } from './timeline-rail';
 
 /** Highlights shown before the disclosure; the rest stay in the markup for search, print and the guide. */
@@ -29,13 +30,9 @@ function Role({ role }: { role: Experience }) {
       {role.period && <p className="m-0 font-mono text-[12.5px] leading-normal text-faint">{role.period}</p>}
     </div>
     <ul className={listClass}>{visible.map(highlight => <Highlight key={highlight} text={highlight} />)}</ul>
-    {folded.length > 0 && <details className="group mt-2">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-[13px] font-medium text-accent-text hover:underline [&::-webkit-details-marker]:hidden">
-        <span className="group-open:hidden">Show {folded.length} more</span><span className="hidden group-open:inline">Show less</span>
-        <span aria-hidden="true" className="transition group-open:rotate-180">↓</span>
-      </summary>
+    {folded.length > 0 && <ShowMore count={folded.length} className="mt-2">
       <ul className={`${listClass} mt-2`}>{folded.map(highlight => <Highlight key={highlight} text={highlight} />)}</ul>
-    </details>}
+    </ShowMore>}
   </div>;
 }
 

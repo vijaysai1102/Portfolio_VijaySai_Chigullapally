@@ -3,7 +3,7 @@ import { DEMO_VIEW_LABELS, demoViews } from './demo';
 export type GuideAction = Readonly<{ id: string; label: string; href: string }>;
 export const guideActions: readonly GuideAction[] = [
   { id: 'work', label: 'Explore all work', href: '/#work' },
-  { id: 'about', label: 'Explore the approach', href: '/#about' },
+  { id: 'about', label: 'About Vijay', href: '/#about' },
   { id: 'demos', label: 'Try PneumoNet live', href: '/#demos' },
   { id: 'contact', label: 'Open contact links', href: '/#contact' },
   ...projects.flatMap(project => [

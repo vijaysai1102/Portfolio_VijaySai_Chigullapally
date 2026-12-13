@@ -81,7 +81,7 @@ Lockfiles: package-lock.json. Use the matching package manager; investigate mixe
 
 ## Code and configuration inventory
 
-Content fingerprint (SHA-256, text line endings normalized): `2b3f63b11ac78eabcc8ed2d4771a52926c0884f22ab84987441b5b50299b363f`.
+Content fingerprint (SHA-256, text line endings normalized): `dbfb0874b5777b6ba0a6e1000fe39c938540f1ed85aedbbebfc01a734c042efd`.
 
 - `docs/homepage-concept.html`
 - `eslint.config.mjs`
@@ -120,6 +120,7 @@ Content fingerprint (SHA-256, text line endings normalized): `2b3f63b11ac78eabcc
 - `src/components/project-art.tsx`
 - `src/components/scanned-portrait.tsx`
 - `src/components/section-heading.tsx`
+- `src/components/show-more.tsx`
 - `src/components/spotlight-card.tsx`
 - `src/components/stat-ticker.tsx`
 - `src/components/stats.tsx`

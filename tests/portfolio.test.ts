@@ -278,6 +278,20 @@ test('consecutive roles at one organization share a block, in order', () => {
   assert.deepEqual(groupByOrganization([]), []);
   assert.deepEqual(groupByOrganization(profile.experience).map(group => group.organization), ['NovaChat AI', 'University of North Texas', 'Saras Analytics']);
 });
+test('core stack is a curated subset of the supplied skills, with no duplicates', () => {
+  const supplied = new Set(profile.skills.flatMap(group => group.items));
+  assert.ok(profile.coreSkills.length > 0);
+  for (const skill of profile.coreSkills) assert.ok(supplied.has(skill), `${skill} must come from the supplied skills`);
+  assert.equal(new Set(profile.coreSkills).size, profile.coreSkills.length);
+});
+test('compact credentials fold the tail behind a disclosure but keep every entry in the markup', () => {
+  const entries = Array.from({ length: 6 }, (_, index) => ({ title: `Fixture certificate ${index + 1}`, issuer: 'Fixture issuer' }));
+  const html = renderToStaticMarkup(createElement(CredentialSection, { title: 'Certifications', entries, compact: true, visible: 4 }));
+  assert.match(html, /<details/);
+  assert.match(html, /Show 2 more/);
+  for (const entry of entries) assert.ok(html.includes(entry.title), entry.title);
+  assert.equal(renderToStaticMarkup(createElement(CredentialSection, { title: 'Certifications', entries, compact: true })).includes('<details'), false, 'no folding unless asked');
+});
 test('figure segments emphasize numbers without swallowing sentence punctuation', () => {
   const figures = (text: string) => figureSegments(text).filter(segment => segment.figure).map(segment => segment.text);
   assert.deepEqual(figures('Convert at 42%, against 6.6% at 12× the revenue, across 40+ accounts.'), ['42%', '6.6%', '12×', '40+']);

@@ -64,6 +64,8 @@ export const profile = {
     { group: 'Cloud & DevOps', items: ['AWS', 'GCP', 'Azure', 'Docker', 'GitHub Actions', 'CI/CD', 'Linux'] },
     { group: 'Visualization', items: ['Tableau', 'Power BI', 'Plotly', 'Matplotlib', 'Streamlit'] },
   ],
+  /** Shown first on the page: the skills the experience and projects above actually demonstrate. The full list stays below and in the guide. */
+  coreSkills: ['Python', 'TypeScript', 'SQL', 'LLM agents', 'RAG', 'Model Context Protocol', 'Gemini', 'PyTorch', 'scikit-learn', 'XGBoost', 'Apache Spark', 'Kafka', 'PostgreSQL', 'Redis', 'Snowflake', 'React', 'Next.js', 'Node.js', 'Electron', 'Docker', 'GitHub Actions'] as readonly string[],
   resume: undefined as string | undefined,
   email: 'vijaysaichigullapally1@gmail.com' as string | undefined,
   // A transparent cut-out of the supplied studio headshot; its intrinsic size reserves the frame before it loads.
