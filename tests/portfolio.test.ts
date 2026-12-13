@@ -471,6 +471,22 @@ test('content rejects malformed IDs, missing fields and unsafe destinations', ()
   assert.throws(() => parseProject({ ...validProject, source: 'javascript:alert(1)' }), /https/i);
   assert.throws(() => parseProject({ ...validProject, source: 'https://user:pass@example.com' }), /credentials/i);
 });
+test('in-page demos validate their kind and embed destination', () => {
+  const embed = { kind: 'embed', embedUrl: 'https://demo.example/?embed=true', prompt: 'Try the fixture', note: 'Fixture hosting note.' };
+  assert.deepEqual(parseProject({ ...validProject, demo: embed }).demo, embed);
+  assert.deepEqual(parseProject({ ...validProject, demo: { kind: 'sample' } }).demo, { kind: 'sample' });
+  assert.throws(() => parseProject({ ...validProject, demo: { ...embed, embedUrl: 'http://demo.example/' } }), /https/i);
+  assert.throws(() => parseProject({ ...validProject, demo: { ...embed, prompt: '' } }), /prompt/i);
+  assert.throws(() => parseProject({ ...validProject, demo: { kind: 'video' } }), /demo kind/i);
+});
+test('every project with a live app has a case study that runs its demo in the page', () => {
+  for (const project of [...projects, ...additionalWork].filter(item => item.website)) {
+    assert.ok(project.sections.length > 0, `${project.id} has a case study`);
+    assert.ok(project.demo, `${project.id} has an in-page demo`);
+    assert.equal(guideAction(`try-${project.id}`)?.href, `/projects/${project.id}#demo`, `${project.id}: the guide can open its demo`);
+  }
+  assert.equal(guideAction('demos'), undefined, 'no homepage-wide demo anchor remains');
+});
 test('public projection excludes private notes and keeps empty sections valid', () => {
   assert.deepEqual(parseProject({ ...validProject, privateNotes: 'never publish' }), validProject);
 });

@@ -5,12 +5,12 @@ export type GuideAction = Readonly<{ id: string; label: string; href: string }>;
 export const guideActions: readonly GuideAction[] = [
   { id: 'work', label: 'Explore all work', href: '/#work' },
   { id: 'about', label: 'About Vijay', href: '/#about' },
-  { id: 'demos', label: 'Try PneumoNet live', href: '/#demos' },
   { id: 'contact', label: 'Open contact links', href: '/#contact' },
   ...(profile.resume ? [{ id: 'resume', label: 'Open the résumé (PDF)', href: RESUME_ROUTE }] : []),
   ...projects.flatMap(project => [
     { id: project.id, label: `Open ${project.title}`, href: `/projects/${project.id}` },
     { id: `highlight-${project.id}`, label: `Highlight ${project.title}`, href: `/#project-${project.id}` },
+    ...(project.demo ? [{ id: `try-${project.id}`, label: `Try ${project.title} live`, href: `/projects/${project.id}#demo` }] : []),
   ]),
   ...additionalWork.map(project => ({ id: project.id, label: `View ${project.title} source`, href: project.source })),
   ...demoViews.map(view => ({ id: `demo-${view}`, label: `Explore sample ${DEMO_VIEW_LABELS[view]}`, href: `/projects/megatron#demo-${view}` })),

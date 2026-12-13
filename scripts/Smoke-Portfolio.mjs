@@ -93,12 +93,16 @@ try {
   assert.ok(html.includes('id="project-living-campus"'), 'Living Campus is discoverable from selected work');
   // Cards hold a full-card overlay link as their first child, so they can also carry a separate live-demo link.
   assert.match(html, /<div\b[^>]*\bid="project-f1-rag"[^>]*>\s*<a\b[^>]*\bhref="\/projects\/f1-rag"/, 'F1 is discoverable from selected work');
-  for (const slug of ['megatron', 'weatherscope', 'f1-rag', 'living-campus']) {
+  assert.equal(html.includes('id="demos"'), false, 'live demos run in their case studies, not on the homepage');
+  const liveProjects = new Set(['megatron', 'f1-rag', 'living-campus', 'pneumonet', 'silver-predictor']);
+  for (const slug of ['megatron', 'weatherscope', 'f1-rag', 'living-campus', 'pneumonet', 'silver-predictor']) {
     const project = await fetch(`${origin}/projects/${slug}`);
     assert.equal(project.status, 200, `${slug} route`);
     const projectHtml = await project.text();
     assert.match(projectHtml, />Sources</, `${slug}: case study cites its sources`);
     assert.match(projectHtml, /In this case study/, `${slug}: case study has contents`);
+    assert.equal(projectHtml.includes('id="demo"'), liveProjects.has(slug), `${slug}: in-page demo matches whether it runs live`);
+    assert.equal(html.includes(`href="/projects/${slug}#demo"`), liveProjects.has(slug), `${slug}: home card links its demo only when it runs live`);
     checkDocument(projectHtml, `/projects/${slug}`);
     if (slug === 'f1-rag') {
       assert.match(projectHtml, /2026 and 2027 FIA Formula 1 technical regulations/);

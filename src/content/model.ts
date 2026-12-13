@@ -1,9 +1,14 @@
 export const PROJECT_ROLES = ['ml', 'ai', 'fullstack'] as const;
 export type ProjectRole = (typeof PROJECT_ROLES)[number];
+/**
+ * How a case study runs its project in the page: `embed` loads the deployed app in a frame on request,
+ * `sample` is a built-in interactive replica (Megatron, a desktop app that cannot be embedded).
+ */
+export type ProjectDemo = { kind: 'embed'; embedUrl: string; prompt: string; note: string } | { kind: 'sample' };
 export type Project = {
   id: string; title: string; category: string; summary: string;
   stack: string[]; source: string; website?: string; sections: { heading: string; body: string }[];
-  metric?: { value: string; label: string }; role?: string; roles?: ProjectRole[];
+  metric?: { value: string; label: string }; role?: string; roles?: ProjectRole[]; demo?: ProjectDemo;
 };
 export type Experience = { organization: string; title: string; period?: string; location?: string; highlights: string[]; url?: string };
 export type Credential = { title: string; issuer?: string; date?: string; gpa?: string; status?: string; details?: string; url?: string };
@@ -30,6 +35,12 @@ function parseRoles(value: unknown): ProjectRole[] {
     return role as ProjectRole;
   });
 }
+function parseDemo(value: unknown): ProjectDemo {
+  const input = record(value);
+  if (input.kind === 'sample') return { kind: 'sample' };
+  if (input.kind !== 'embed') throw new Error(`Unknown demo kind: ${String(input.kind)}`);
+  return { kind: 'embed', embedUrl: publicUrl(input.embedUrl), prompt: text(input.prompt, 'demo prompt'), note: text(input.note, 'demo note') };
+}
 export function parseProject(value: unknown): Project {
   const input = record(value);
   const id = text(input.id, 'id');
@@ -42,6 +53,7 @@ export function parseProject(value: unknown): Project {
     ...(input.website === undefined ? {} : { website: publicUrl(input.website) }),
     ...(input.role === undefined ? {} : { role: text(input.role, 'role') }),
     ...(input.roles === undefined ? {} : { roles: parseRoles(input.roles) }),
+    ...(input.demo === undefined ? {} : { demo: parseDemo(input.demo) }),
     ...(input.metric === undefined ? {} : { metric: { value: text(record(input.metric).value, 'metric value'), label: text(record(input.metric).label, 'metric label') } }),
     stack: input.stack.map(item => text(item, 'stack item')),
     sections: input.sections.map(item => {
