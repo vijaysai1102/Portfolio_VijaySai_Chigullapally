@@ -2,7 +2,8 @@
 
 ## Profile, experience and redesign facts — supplied and approved in chat, 2026-12-06
 
-- **Role and positioning:** Vijay is an AI Full Stack Engineer at NovaChat AI (remote, since October 2026). He is open to ML, AI and full-stack roles. LinkedIn: the supplied profile URL.
+- **Role and positioning:** Vijay is an AI Full Stack Engineer at NovaChat AI (remote, since July 2026). He is open to ML, AI and full-stack roles. LinkedIn: the supplied profile URL.
+  - **Start-date correction, 2026-12-18:** Vijay confirmed he joined NovaChat in July 2026, not October. July–September was ramp-up on the repositories and the team; his pull-request activity starts in mid-October. Do not infer the start date from commit history. Because the 265-PR count covers only that later stretch, the PR bullet no longer states a time window.
 - **Experience:** the UNT Research Assistant and Saras Analytics entries are taken from his resume text, with its figures kept as written.
   - **Saras Analytics correction, 2026-12-08:** the first version cut the Software Engineer role from six résumé bullets to four (merging the Kafka, React/Snowflake and Redis points) and the internship from three to two. Vijay supplied the full résumé text again. Both roles now carry every bullet, tool and figure; only repeated résumé phrasing was trimmed, as he approved. The location stays "Hyderabad, India" to match the site's format (the résumé says "Hyderabad, TS, India"). Do not drop or merge supplied bullets for layout parity.
 - **NovaChat figures:** the PRs, creators, messages, runs, review coverage and alert numbers are aggregate counts as of 2026-12-06. Vijay approved publishing them and naming Fanvue. NovaChat internals (prompts, architecture, schemas, code, customer data) are confidential and must never be published here. The feature is called "Mass Messages" everywhere, not "Mass Messages V1", because it is fully built.
