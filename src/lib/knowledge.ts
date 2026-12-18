@@ -12,7 +12,7 @@ const PROJECT_REVIEW_DATES: Readonly<Record<string, string>> = {
 const PROFILE_REVIEWED_AT = '2026-12-06';
 const PROFILE_ID = 'profile';
 const MAX_PRIMARY_SOURCES = 4;
-const EMPLOYMENT_QUERY = /\b(experience|employ\w*|salary|hired|work history|career|companies|employers?|job titles?|novachat|fanvue|saras|research assistant|internships?|human review|mass messages|account analytics|fans page|telegram)\b|\bwhere\b.*\b(worked|working|works)\b/i;
+const EMPLOYMENT_QUERY = /\b(experience|employ\w*|salary|hired|work history|career|companies|employers?|job titles?|novachat|fanvue|saras|research assistant|internships?|human review|mass messages|ai voice|voice notes?|account analytics|fans page|telegram)\b|\bwhere\b.*\b(worked|working|works)\b/i;
 const EDUCATION_QUERY = /\b(education|degrees?|university|college|gpa|master[’']?s?|graduat\w*)\b|\b(where|what|which)\b.*\b(vijay|he|his)\b.*\b(study|studied|attend\w*)\b/i;
 /** Skills, tools and background questions are about Vijay; "skills" alone must not route to Megatron's Claude Code skills. */
 const PROFILE_QUERY = /\b(name|github|linkedin|contact|email|resume|certifications?|role|background|bio|skills?|tech(?:nical|nologies|nology)?|stack|languages?|frameworks?|tools?|know|knows|proficien\w*|familiar|expertise|strengths?|research|location|based|remote|relocat\w*)\b/i;

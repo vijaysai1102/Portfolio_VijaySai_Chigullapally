@@ -202,6 +202,13 @@ test('knowledge selects project evidence and refuses missing personal facts', ()
   assert.match(employment[0].text, /Saras Analytics/);
   assert.equal(JSON.stringify(selectEvidence('all projects')).includes('privateNotes'), false);
 });
+test('guide routes NovaChat feature questions about AI voice to the experience entry', () => {
+  for (const question of ['How does AI Voice work?', 'Who sends the voice notes?']) {
+    const evidence = selectEvidence(question, 'megatron');
+    assert.equal(evidence[0]?.id, 'profile', question);
+    assert.match(evidence[0].text, /AI Voice/, question);
+  }
+});
 test('guide quality covers known identity and refuses career paraphrases despite project context', () => {
   assert.equal(answerPlan({ messages: [{ role: 'user', text: 'What is Vijay’s name?' }] }).evidence[0]?.id, 'profile');
   const career = answerPlan({ messages: [{ role: 'user', text: 'Where has he worked?' }], currentProject: 'megatron' });
