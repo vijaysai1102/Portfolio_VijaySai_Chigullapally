@@ -6,7 +6,7 @@ export const profile = {
   github: publicUrl('https://github.com/vijaysai1102'),
   linkedin: publicUrl('https://www.linkedin.com/in/vijay-sai-chigullapally-63558521b/'),
   experience: [
-    { organization: 'NovaChat AI', title: 'AI Full Stack Engineer', period: 'Jul 2026 – Present', location: 'Remote', highlights: [
+    { organization: 'NovaChat AI', title: 'AI Full Stack Engineer', period: 'May 2026 – Present', location: 'Remote', highlights: [
       'Own AI features end to end, from LLM workflows and Python backend services to PostgreSQL data pipelines and a TypeScript/Next.js dashboard, for an AI chat platform serving 700+ Fanvue creators.',
       'Built the Human Review console, where reviewers step into AI conversations with AI-drafted replies, translation, saved scripts and timed per-fan AI pauses. Paid messages sent from review convert at 42%, against 6.6% for AI-only offers over the same weeks, at about twice the average price and 12× the revenue per message, across 40+ creator accounts.',
       'Built Mass Messages end to end: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages across 4,400+ automated runs and growing from 3 to about 1,460 runs a week in five weeks.',
