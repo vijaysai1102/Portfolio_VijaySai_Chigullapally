@@ -8,6 +8,11 @@ export const profile = {
   experience: [
     { organization: 'NovaChat AI', title: 'AI Full Stack Engineer', period: 'May 2026 – Present', location: 'Remote', highlights: [
       'Own AI features end to end, from LLM workflows and Python backend services to PostgreSQL data pipelines and a TypeScript/Next.js dashboard, for an AI chat platform serving 700+ Fanvue creators.',
+      'Improved AI-written fan messages through prompt engineering, context engineering and automated LLM evaluation, cutting formulaic openings from 41% to 13% across 5,000+ production messages.',
+      'Built features for a multi-agent conversational AI platform (LangGraph, LangChain, Python) running about 270K AI replies a week across 145 creator accounts, including human-in-the-loop controls that change how the AI behaves with each fan.',
+      'Built LLM-drafted replies for human reviewers, grounded in creator persona, fan facts and chat history, with humanization and compliance agents, automatic model failover, and Redis caching for live chat status.',
+      'Contributed to long-term AI agent memory using retrieval-augmented generation (RAG), embeddings and semantic search with Pinecone (vector database), Redis and PostgreSQL, storing 220K+ facts on 3,100+ fans across 177 creators so replies recall past conversations.',
+      'Built LLM guardrails using LLM-as-a-judge and structured outputs to catch off-platform contact, payment and privacy risks in reviewer messages and mass-message wording that sounds automated, cutting missed wording issues from 65% to 5% in held-out tests.',
       'Built the Human Review console, where reviewers step into AI conversations with AI-drafted replies, translation, saved scripts and timed per-fan AI pauses. Paid messages sent from review convert at 42%, against 6.6% for AI-only offers over the same weeks, at about twice the average price and 12× the revenue per message, across 40+ creator accounts.',
       'Built Mass Messages end to end: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages across 4,400+ automated runs and growing from 3 to about 1,460 runs a week in five weeks.',
       'Built AI Voice, a voice-cloning and text-to-speech feature that lets reviewers send fans voice notes in a creator\'s own AI voice, typed with expression cues or spoken and converted through speech-to-speech. Creators set up a voice by recording, uploading clips or describing one. Launched as a production pilot for 6 agencies (26 creator accounts), with 14 creator voices set up in the first two days.',
@@ -57,16 +62,16 @@ export const profile = {
   bio: 'I build end-to-end intelligent systems: agentic AI and autonomous LLM workflows, deep learning models, and the data pipelines and product surfaces that keep them reliable in production. Today that means shipping AI features at NovaChat AI; before that, neural-network optimization research at UNT and high-volume e-commerce backends at Saras Analytics.',
   skills: [
     { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Java', 'C++', 'R'] },
-    { group: 'AI & LLMs', items: ['LLM agents', 'RAG', 'LangChain', 'Model Context Protocol', 'Prompt engineering', 'NLP', 'Gemini', 'Groq'] },
+    { group: 'AI & LLMs', items: ['LLM agents', 'RAG', 'LangChain', 'LangGraph', 'Model Context Protocol', 'Prompt engineering', 'LLM evaluation', 'AI guardrails', 'NLP', 'Gemini', 'Groq'] },
     { group: 'Machine learning', items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Quantization & pruning'] },
     { group: 'Data engineering', items: ['Apache Spark', 'Kafka', 'Airflow', 'dbt', 'ETL/ELT pipelines'] },
-    { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Snowflake', 'BigQuery', 'Supabase', 'Redis'] },
+    { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Snowflake', 'BigQuery', 'Supabase', 'Redis', 'Pinecone'] },
     { group: 'Full stack', items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'Flask', 'REST APIs', 'Electron'] },
     { group: 'Cloud & DevOps', items: ['AWS', 'GCP', 'Azure', 'Docker', 'GitHub Actions', 'CI/CD', 'Linux'] },
     { group: 'Visualization', items: ['Tableau', 'Power BI', 'Plotly', 'Matplotlib', 'Streamlit'] },
   ],
   /** Shown first on the page: the skills the experience and projects above actually demonstrate. The full list stays below and in the guide. */
-  coreSkills: ['Python', 'TypeScript', 'SQL', 'LLM agents', 'RAG', 'Model Context Protocol', 'Gemini', 'PyTorch', 'scikit-learn', 'XGBoost', 'Apache Spark', 'Kafka', 'PostgreSQL', 'Redis', 'Snowflake', 'React', 'Next.js', 'Node.js', 'Electron', 'Docker', 'GitHub Actions'] as readonly string[],
+  coreSkills: ['Python', 'TypeScript', 'SQL', 'LLM agents', 'RAG', 'LangGraph', 'Model Context Protocol', 'Gemini', 'PyTorch', 'scikit-learn', 'XGBoost', 'Apache Spark', 'Kafka', 'PostgreSQL', 'Redis', 'Pinecone', 'Snowflake', 'React', 'Next.js', 'Node.js', 'Electron', 'Docker', 'GitHub Actions'] as readonly string[],
   // A PDF under public/ (for example '/vijay-sai-chigullapally-resume-2026-12.pdf') or an HTTPS URL. Setting it shows the
   // Résumé buttons and header link, enables /resume and tells the guide. Give each new version a new file name: the CDN caches by URL.
   resume: undefined as string | undefined,
