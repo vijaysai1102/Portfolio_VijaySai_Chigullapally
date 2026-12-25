@@ -7,17 +7,16 @@ export const profile = {
   linkedin: publicUrl('https://www.linkedin.com/in/vijay-sai-chigullapally-63558521b/'),
   experience: [
     { organization: 'NovaChat AI', title: 'AI Full Stack Engineer', period: 'May 2026 – Present', location: 'Remote', highlights: [
-      'Own AI features end to end, from LLM workflows and Python services to PostgreSQL and a TypeScript/Next.js dashboard, for an AI chat platform serving 700+ Fanvue creators.',
+      'Own AI features end to end, from LLM workflows and Python services to PostgreSQL and a TypeScript/Next.js dashboard, for an AI chat platform serving 350+ Fanvue creator accounts.',
       'Improved AI-written fan messages through prompt engineering, context engineering and automated LLM evaluation, cutting formulaic openings from 41% to 13% across 5,000+ production messages.',
-      'Built features for a multi-agent conversational AI platform (LangGraph, LangChain, Python) running about 270K AI replies a week across 145 creator accounts, including human-in-the-loop controls that change how the AI behaves with each fan.',
+      'Built features for a multi-agent conversational AI platform (LangGraph, LangChain, Python) running about 270K AI replies a week, including human-in-the-loop controls that change how the AI behaves with each fan.',
       'Built LLM-drafted replies for human reviewers, grounded in creator persona, fan facts and chat history, with humanization and compliance agents, automatic model failover, and Redis caching for live chat status.',
-      'Contributed to long-term AI agent memory using retrieval-augmented generation (RAG), embeddings and semantic search with Pinecone (vector database), Redis and PostgreSQL, storing 220K+ facts on 3,100+ fans across 177 creators so replies recall past conversations.',
+      'Contributed to long-term AI agent memory using retrieval-augmented generation (RAG), embeddings and semantic search with Pinecone (vector database), Redis and PostgreSQL, storing 220K+ facts on 3,100+ fans so replies recall past conversations.',
       'Built LLM guardrails using LLM-as-a-judge and structured outputs to catch off-platform contact, payment and privacy risks in reviewer messages and mass-message wording that sounds automated, cutting missed wording issues from 65% to 5% in held-out tests.',
       'Built the Human Review console, where reviewers step into AI conversations. Paid messages sent from it convert at 42%, against 6.6% for AI-only offers over the same weeks, with 12× the revenue per message across 40+ creator accounts.',
       'Built Mass Messages: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages and growing from 3 to about 1,460 runs a week in five weeks.',
       'Built AI Voice, using voice cloning, text-to-speech and speech-to-speech to send voice notes in a creator\'s own AI voice, piloted in production with 6 agencies (26 creator accounts).',
-      'Built Account Analytics and rebuilt the Fans page on PostgreSQL, keeping a 214K-row sales ledger current for 270+ creator accounts and syncing 35K+ subscribers and 95K+ followers.',
-      'Hardened Telegram alert delivery to a failure rate of about 0.7% across 20.7K creator alerts.',
+      'Built Account Analytics and rebuilt the Fans page on PostgreSQL, keeping a 214K-row sales ledger current and syncing 35K+ subscribers and 95K+ followers, and hardened Telegram alert delivery to a failure rate of about 0.7% across 20.7K alerts.',
     ] },
     { organization: 'University of North Texas', title: 'Research Assistant – Machine Learning', period: 'Jan 2025 – May 2026', location: 'Denton, TX', highlights: [
       'Designed and optimized CNN and Transformer architectures in PyTorch, increasing predictive accuracy by 15% over baseline models.',
