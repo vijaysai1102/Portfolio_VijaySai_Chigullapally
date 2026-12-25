@@ -7,17 +7,16 @@ export const profile = {
   linkedin: publicUrl('https://www.linkedin.com/in/vijay-sai-chigullapally-63558521b/'),
   experience: [
     { organization: 'NovaChat AI', title: 'AI Full Stack Engineer', period: 'May 2026 – Present', location: 'Remote', highlights: [
-      'Own AI features end to end, from LLM workflows and Python backend services to PostgreSQL data pipelines and a TypeScript/Next.js dashboard, for an AI chat platform serving 700+ Fanvue creators.',
+      'Own AI features end to end, from LLM workflows and Python services to PostgreSQL and a TypeScript/Next.js dashboard, for an AI chat platform serving 700+ Fanvue creators.',
       'Improved AI-written fan messages through prompt engineering, context engineering and automated LLM evaluation, cutting formulaic openings from 41% to 13% across 5,000+ production messages.',
       'Built features for a multi-agent conversational AI platform (LangGraph, LangChain, Python) running about 270K AI replies a week across 145 creator accounts, including human-in-the-loop controls that change how the AI behaves with each fan.',
       'Built LLM-drafted replies for human reviewers, grounded in creator persona, fan facts and chat history, with humanization and compliance agents, automatic model failover, and Redis caching for live chat status.',
       'Contributed to long-term AI agent memory using retrieval-augmented generation (RAG), embeddings and semantic search with Pinecone (vector database), Redis and PostgreSQL, storing 220K+ facts on 3,100+ fans across 177 creators so replies recall past conversations.',
       'Built LLM guardrails using LLM-as-a-judge and structured outputs to catch off-platform contact, payment and privacy risks in reviewer messages and mass-message wording that sounds automated, cutting missed wording issues from 65% to 5% in held-out tests.',
-      'Built the Human Review console, where reviewers step into AI conversations with AI-drafted replies, translation, saved scripts and timed per-fan AI pauses. Paid messages sent from review convert at 42%, against 6.6% for AI-only offers over the same weeks, at about twice the average price and 12× the revenue per message, across 40+ creator accounts.',
-      'Built Mass Messages end to end: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages across 4,400+ automated runs and growing from 3 to about 1,460 runs a week in five weeks.',
-      'Built AI Voice, a voice-cloning and text-to-speech feature that lets reviewers send fans voice notes in a creator\'s own AI voice, typed with expression cues or spoken and converted through speech-to-speech. Creators set up a voice by recording, uploading clips or describing one. Launched as a production pilot for 6 agencies (26 creator accounts), with 14 creator voices set up in the first two days.',
-      'Built Account Analytics on bounded Postgres functions: an hourly earnings sync that keeps a 214K-row sales ledger current with a proven "data through" time for 270+ creator accounts, and a read-only reconcile check that proves the cards, chart and lists agree.',
-      'Rebuilt the Fans page around a new Fanvue fan sync (35K+ subscribers and 95K+ followers across 350+ creator accounts), with the per-fan AI on/off switch working for every fan type; 1,500+ fans now have their own AI setting.',
+      'Built the Human Review console, where reviewers step into AI conversations. Paid messages sent from it convert at 42%, against 6.6% for AI-only offers over the same weeks, with 12× the revenue per message across 40+ creator accounts.',
+      'Built Mass Messages: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages and growing from 3 to about 1,460 runs a week in five weeks.',
+      'Built AI Voice, using voice cloning, text-to-speech and speech-to-speech to send voice notes in a creator\'s own AI voice, piloted in production with 6 agencies (26 creator accounts).',
+      'Built Account Analytics and rebuilt the Fans page on PostgreSQL, keeping a 214K-row sales ledger current for 270+ creator accounts and syncing 35K+ subscribers and 95K+ followers.',
       'Hardened Telegram alert delivery to a failure rate of about 0.7% across 20.7K creator alerts.',
     ] },
     { organization: 'University of North Texas', title: 'Research Assistant – Machine Learning', period: 'Jan 2025 – May 2026', location: 'Denton, TX', highlights: [
