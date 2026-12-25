@@ -16,7 +16,7 @@ export const profile = {
       'Built the Human Review console, where reviewers step into AI conversations. Paid messages sent from it convert at 42%, against 6.6% for AI-only offers over the same weeks, with 12× the revenue per message across 40+ creator accounts.',
       'Built Mass Messages: scheduled, AI-written fan messages adopted by 29 creators, delivering about 2.9M messages and growing from 3 to about 1,460 runs a week in five weeks.',
       'Built AI Voice, using voice cloning, text-to-speech and speech-to-speech to send voice notes in a creator\'s own AI voice, piloted in production with 6 agencies (26 creator accounts).',
-      'Built Account Analytics and rebuilt the Fans page on PostgreSQL, keeping a 214K-row sales ledger current and syncing 35K+ subscribers and 95K+ followers, and hardened Telegram alert delivery to a failure rate of about 0.7% across 20.7K alerts.',
+      'Built Account Analytics and rebuilt the Fans page on PostgreSQL (35K+ subscribers, 95K+ followers), and hardened Telegram alerts to a failure rate of about 0.7%.',
     ] },
     { organization: 'University of North Texas', title: 'Research Assistant – Machine Learning', period: 'Jan 2025 – May 2026', location: 'Denton, TX', highlights: [
       'Designed and optimized CNN and Transformer architectures in PyTorch, increasing predictive accuracy by 15% over baseline models.',
